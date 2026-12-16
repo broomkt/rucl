@@ -1,0 +1,15 @@
+{
+  "name": "RUCL · 전국 마라톤 일정",
+  "short_name": "RUCL",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1d28f4",
+  "theme_color": "#1d28f4",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "1080x1080",
+      "type": "image/png"
+    }
+  ]
+}
