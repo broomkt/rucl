@@ -641,6 +641,20 @@
     </section>
 
     <section class="section-block" style="margin-top:20px;">
+      <span class="sec-badge open" style="background:var(--ink);">하이브리드</span>
+      <h2 class="sec-h2">이제는 하이브리드!<br>하이록스</h2>
+      <form class="hero-search" style="margin-bottom:14px;" onsubmit="onHyroxSearch(event)">
+        <span style="color:var(--ink-3);font-size:16px;flex-shrink:0;">🔍</span>
+        <input id="hyroxQuery" type="search" placeholder="하이록스, 로어그릿, 인천, 홍콩, 오사카 검색">
+        <button type="submit" aria-label="하이록스 검색">→</button>
+      </form>
+      <div class="list-box">
+        <div class="list-bar"><span>국내·아시아 하이록스 &amp; 로어그릿 <strong id="homeHyroxCnt">0개</strong></span><button class="list-more" onclick="goQuick('all','하이록스')">전체보기 →</button></div>
+        <div class="race-grid" id="homeHyroxGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-block" style="margin-top:16px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
         <span style="font-size:13px;font-weight:800;color:var(--brand);">📌 RUCL PICK · 주목해야 할 대회</span>
         <span style="font-size:11.5px;color:var(--ink-3);">상단 고정 슬롯</span>
@@ -673,20 +687,6 @@
       <div class="list-box">
         <div class="list-bar up"><span>2026.12.17 기준 접수 예정 <strong id="homeUpCnt">0개</strong></span><button class="list-more" style="color:var(--blue)" onclick="goTab('upcoming')">전체보기 →</button></div>
         <div class="race-grid" id="homeUpGrid"></div>
-      </div>
-    </section>
-
-    <section class="section-block">
-      <span class="sec-badge open" style="background:var(--ink);">하이브리드</span>
-      <h2 class="sec-h2">이제는 하이브리드!<br>하이록스</h2>
-      <form class="hero-search" style="margin-bottom:14px;" onsubmit="onHyroxSearch(event)">
-        <span style="color:var(--ink-3);font-size:16px;flex-shrink:0;">🔍</span>
-        <input id="hyroxQuery" type="search" placeholder="하이록스, 로어그릿, 인천, 홍콩, 오사카 검색">
-        <button type="submit" aria-label="하이록스 검색">→</button>
-      </form>
-      <div class="list-box">
-        <div class="list-bar"><span>국내·아시아 하이록스 &amp; 로어그릿 <strong id="homeHyroxCnt">0개</strong></span><button class="list-more" onclick="goQuick('all','하이록스')">전체보기 →</button></div>
-        <div class="race-grid" id="homeHyroxGrid"></div>
       </div>
     </section>
 
