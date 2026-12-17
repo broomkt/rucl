@@ -685,6 +685,16 @@
       </div>
     </section>
 
+    <section class="section-block" id="crewSection" style="margin-top:24px;">
+      <span class="sec-badge open" style="background:#4f46e5;">러닝 크루</span>
+      <h2 class="sec-h2">내 동네에서 함께 뛰는,<br>지역별 러닝 크루 · 인스타</h2>
+      <div class="chips" id="crewRegionChips" style="padding:0 0 12px;"></div>
+      <div class="list-box">
+        <div class="list-bar"><span>공식 인스타 연동 크루 <strong id="homeCrewCnt">0곳</strong></span><span style="font-size:11.5px;color:var(--ink-3);">누르면 인스타로 연결</span></div>
+        <div class="race-grid" id="homeCrewGrid"></div>
+      </div>
+    </section>
+
     <section class="section-block" style="margin-top:16px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
         <span style="font-size:13px;font-weight:800;color:var(--brand);">📌 RUCL PICK · 주목해야 할 대회</span>
@@ -3803,6 +3813,99 @@ function renderHomeEditorial() {
       </div>
     `).join("");
   }
+  renderHomeCrews();
+}
+
+const CREWS = [
+  { region: "서울", day: "주간 오픈런", name: "PRRC (Private Road Running Club)", place: "한남·이태원·서울 전역", handle: "prrc1936", desc: "2013년 시작된 서울 대표 러닝 크루. 주간 오픈런(7~12km)과 트랙·트레일 팀을 운영합니다." },
+  { region: "서울", day: "정기런", name: "EES (Eighty Eight Seoul)", place: "서울", handle: "eightyeightseoul", desc: "2015년 창단된 서울 기반 크리에이티브 러닝 크루." },
+  { region: "서울", day: "매주 금 19:50", name: "JSRC 잠실러닝클럽", place: "잠실·올림픽공원 평화의광장", handle: "jsrc_official", desc: "매주 금요일 저녁 올림픽공원 일대를 달리는 잠실 대표 크루. 인스타 프로필 링크로 게스트 신청." },
+  { region: "서울", day: "정기런", name: "UCON 서울", place: "서울 주요 코스", handle: "ucon.seoul", desc: "달린 거리만큼 기부하는 선한 영향력의 기부 러닝 크루." },
+  { region: "서울", day: "매주 목 20:00", name: "홍제천러닝클럽 BRRC", place: "서대문구 카페폭포·홍제천", handle: "brrc_seoul", desc: "서대문구 홍제천을 달리는 커뮤니티 크루. 인스타 DM 및 오픈채팅 가입." },
+  { region: "서울", day: "매주 목 20:00", name: "404러너즈", place: "강남·한강·석촌호수·남산", handle: "404__runners", desc: "매주 목요일 밤 서울 곳곳을 달리는 유니크한 러닝 크루." },
+  { region: "경기", day: "정기런", name: "더뉴런 (THE NEW RUN CLUB)", place: "성남 탄천 종합운동장 인근", handle: "thenewrun", desc: "서울·경기 수도권 탄천을 중심으로 활동하는 러닝 클럽." },
+  { region: "부산", day: "정기런", name: "OVD Running Club (오이소보이소달리소)", place: "광안리·수영강 일대", handle: "ovdrunningclub", desc: "2016년 창단된 부산 대표 로컬 러닝 크루. 광안대교와 수영강 코스를 달립니다." },
+  { region: "부산", day: "매주 월", name: "Gorilla Running Club", place: "광안리 고릴라 브루잉 비치점", handle: "gorillarunningclub", desc: "매주 월요일 초급/상급 그룹 런 후 탭룸에서 함께 어울리는 부산 크루(첫 참가 수제맥주 1잔)." },
+  { region: "부산", day: "월·화·목", name: "부산러닝크루 BRC", place: "동래 온천천·사직 보조경기장", handle: "brc_busan_runningcrew", desc: "조별(S~E조) 페이스 훈련과 온천천 저녁런을 운영하는 부산 대표 크루." },
+  { region: "부산", day: "둘째 주 수", name: "DSRC 달려야산다", place: "부산", handle: "dalsan_run", desc: "초보 러너 환영! 매월 둘째 주 수요일 정기런과 챌린지를 진행합니다." },
+  { region: "대구", day: "정기런", name: "UCON 대구", place: "대구 신천·두류공원", handle: "ucondaegu", desc: "신천과 두류공원을 달리며 기부를 실천하는 UCON 대구 챕터." },
+  { region: "대구", day: "매주 목·일", name: "케이러너 (K-Runner)", place: "대구 달서구 두류공원", handle: "krunner_daegu", desc: "2018년부터 이어온 대구 두류공원 기반 정기런 크루." },
+  { region: "대구", day: "매주 일", name: "바나나런", place: "대구 중구 일대", handle: "bananarun053", desc: "20~60대 다양한 연령대가 매주 일요일 함께 달리는 대구 크루." },
+  { region: "대전", day: "목 20시·일 9시", name: "러너스하이 대전", place: "대전 서구 엑스포시민광장", handle: "rhrc_dj", desc: "100명 이상 활동 중인 대전 대표 2030 러닝 크루." },
+  { region: "대전", day: "목 20시·일 19시", name: "042DRC", place: "대전 엑스포시민광장 인근", handle: "042drc", desc: "엑스포시민광장을 거점으로 주 2회 정기런을 여는 대전 크루." },
+  { region: "광주", day: "수 20시·토 8시", name: "YOLO RUNNING CREW (YRC 광주)", place: "광주 서구 상무시민공원", handle: "yolorunningcrew", desc: "입문자 환영! 수요일 트랙 정기런과 토요일 첨단시민의숲 LSD를 진행합니다." },
+  { region: "광주", day: "화·목 20:30", name: "러너스하이 광주", place: "광주 시내 주요 코스", handle: "runners_high_gwangju", desc: "화·목요일 밤 광주 시내 여러 장소를 달리는 크루." },
+  { region: "강원", day: "매주 화·목", name: "연어런클럽 SRC", place: "강원 양양 일대", handle: "salmonrunclub_yangyang", desc: "양양 바다와 자연을 배경으로 화·목요일 달리는 강원 대표 크루." },
+  { region: "제주", day: "매주 수", name: "서귀포 RC", place: "서귀포 새연교 일대", handle: "seogwiporc", desc: "2017년 제주 최초 러닝 크루. 매주 수요일 여행하듯 함께 달립니다." },
+  { region: "제주", day: "정기런", name: "이런크루 (2RUNCREW)", place: "제주시 시내권", handle: "2runcrew_", desc: "제주시내권을 중심으로 달리는 제주 러닝 크루." },
+  { region: "제주", day: "정기런", name: "와우러닝크루 (W.A.A.W)", place: "제주시 해안도로", handle: "waaw_crew", desc: "제주 해안도로를 달리며 즐거움을 나누는 크루." }
+];
+let crewRegion = "전체";
+function setCrewRegion(reg) {
+  crewRegion = reg;
+  renderHomeCrews();
+}
+function renderHomeCrews() {
+  const chipsEl = document.getElementById("crewRegionChips");
+  const gridEl = document.getElementById("homeCrewGrid");
+  if (!chipsEl || !gridEl) return;
+  const regs = ["전체", "서울", "경기", "부산", "대구", "대전", "광주", "강원", "제주"];
+  chipsEl.innerHTML = regs.map(r => `<button class="chip ${crewRegion === r ? 'active' : ''}" onclick="setCrewRegion('${r}')">${r}</button>`).join("");
+  const list = crewRegion === "전체" ? CREWS : CREWS.filter(c => c.region === crewRegion);
+  document.getElementById("homeCrewCnt").textContent = `${list.length}곳`;
+  gridEl.innerHTML = list.map((c) => {
+    const idx = CREWS.indexOf(c);
+    return `
+      <div class="race-item" onclick="openCrewModal(${idx})">
+        <div class="r-date">
+          <span class="r-md" style="font-size:21px;white-space:nowrap;color:#4f46e5;">${c.region}</span>
+          <span class="r-day" style="white-space:nowrap;">${c.day}</span>
+        </div>
+        <div class="r-body">
+          <div class="r-top">
+            <span class="tag" style="background:#eef2ff;color:#4f46e5;">@${c.handle}</span>
+            <h3 class="r-title">${c.name}</h3>
+          </div>
+          <div class="r-meta"><span>📍 ${c.place}</span></div>
+        </div>
+        <a href="https://www.instagram.com/${c.handle}/" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="flex-shrink:0;padding:6px 10px;border-radius:999px;background:#4f46e5;color:#fff;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;">인스타 ↗</a>
+      </div>
+    `;
+  }).join("");
+}
+function openCrewModal(idx) {
+  const c = CREWS[idx];
+  if (!c) return;
+  modalRaceId = null;
+  document.getElementById("mBadges").innerHTML = `<span class="tag" style="background:#4f46e5;color:#fff;">${c.region} 러닝크루</span><span class="tag dday">@${c.handle}</span>`;
+  document.getElementById("mTitle").textContent = c.name;
+  document.getElementById("mDesc").textContent = c.desc;
+  document.getElementById("mTable").innerHTML = `
+    <div class="m-row"><span class="m-k">지역</span><span class="m-v">${c.region}</span></div>
+    <div class="m-row"><span class="m-k">정기런</span><span class="m-v">${c.day}</span></div>
+    <div class="m-row"><span class="m-k">주요 코스·집결지</span><span class="m-v">${c.place}</span></div>
+    <div class="m-row"><span class="m-k">인스타그램</span><span class="m-v">@${c.handle}</span></div>
+  `;
+  const mapRow = document.querySelector("#modalBg .map-row");
+  if (mapRow) mapRow.style.display = "none";
+  const mUrl = document.getElementById("mUrl");
+  if (mUrl) {
+    mUrl.href = `https://www.instagram.com/${c.handle}/`;
+    mUrl.textContent = `@${c.handle} 인스타그램 바로가기 ↗`;
+  }
+  const rel = document.getElementById("mRelated");
+  if (rel) {
+    let rList = RACES.filter(x => x.status !== "closed" && x.region === c.region).slice(0, 2);
+    if (rList.length < 2) rList = RACES.filter(x => x.status === "open").slice(0, 2);
+    rel.innerHTML = rList.map(x => `
+      <div class="rel-item" onclick="openModal('${x.id}')">
+        <span>${x.name}</span><span style="color:var(--ink-3)">${x.md}</span>
+      </div>
+    `).join("");
+  }
+  const saveBtn = document.getElementById("mSaveBtn");
+  if (saveBtn) saveBtn.style.display = "none";
+  document.getElementById("modalBg").classList.add("open");
 }
 
 function openEditorialModal(kind, idx) {
