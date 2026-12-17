@@ -641,6 +641,13 @@
           </div>
           <span style="color:var(--blue);">→</span>
         </div>
+        <div class="live-banner" id="homeInstallBanner" onclick="openInstallGuide()">
+          <div class="live-banner-left">
+            <span class="live-banner-ico" style="background:#eef2ff;">📱</span>
+            <div><b>매번 링크 누르기 귀찮다면? 앱으로 꺼내두세요</b><span>홈 화면에 RUCL 아이콘 추가 방법 보기</span></div>
+          </div>
+          <span style="color:var(--brand);font-weight:700;">→</span>
+        </div>
       </div>
     </section>
 
@@ -3900,9 +3907,91 @@ renderBio();
     <button class="drawer-item" data-tab="calendar" onclick="drawerGo('calendar')"><span>📥 내 캘린더 추가 (.ics)</span></button>
     <button class="drawer-item" data-tab="bio" onclick="drawerGo('bio')"><span>🔗 바이오 링크</span></button>
     <button class="drawer-item" data-tab="saved" onclick="drawerGo('saved')"><span>★ 내 북마크</span><span class="drawer-cnt" id="dCntSaved">0</span></button>
+    <button class="drawer-item" onclick="closeDrawer(); openInstallGuide();"><span>📱 내 폰에 앱으로 추가</span><span style="font-size:12px; color:var(--brand); font-weight:700;">안내</span></button>
     <div class="drawer-div"></div>
     <a class="drawer-item" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener"><span>📸 @rucl.kr 인스타그램</span><span style="font-size:12px; color:var(--ink-3);">↗</span></a>
   </div>
 </div>
+
+<div class="modal-bg" id="installBg" onclick="closeInstallGuide(event)">
+  <div class="modal">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+      <span class="tag open">앱 설치 안내</span>
+      <button class="m-close" onclick="closeInstallGuide()">✕</button>
+    </div>
+    <h2 style="margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:-0.02em;">내 폰 바탕화면에 RUCL 꺼내두기</h2>
+    <p style="margin:0 0 14px;font-size:13px;color:var(--ink-2);line-height:1.5;">딱 한 번만 추가해 두시면 매번 인스타 링크를 누르지 않고 진짜 앱처럼 바로 열 수 있어요.</p>
+    <div id="installSteps" style="display:grid;gap:10px;"></div>
+    <button id="androidInstallBtn" class="btn-primary hidden" style="width:100%;margin-top:12px;" onclick="triggerAndroidInstall()">📲 지금 바로 앱 설치하기</button>
+  </div>
+</div>
+
+<script>
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+  const b = document.getElementById("homeInstallBanner");
+  if (b) b.classList.add("hidden");
+}
+function openInstallGuide() {
+  const ua = navigator.userAgent || "";
+  const isInApp = /KAKAOTALK|Instagram|FBAN|FBAV|NAVER|Line/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const box = document.getElementById("installSteps");
+  const abtn = document.getElementById("androidInstallBtn");
+  abtn.classList.add("hidden");
+  let steps = [];
+  if (isInApp && isIOS) {
+    steps = [
+      ["1. Safari로 먼저 열기", "화면 오른쪽 아래(또는 위) <b>나침반 아이콘</b>이나 <b>···</b>을 눌러 <b>Safari로 열기</b>를 선택하세요."],
+      ["2. 공유 버튼(□↑) 누르기", "Safari가 열리면 화면 맨 아래 가운데 <b>네모+화살표(□↑)</b> 버튼을 누르세요."],
+      ["3. 홈 화면에 추가", "메뉴를 살짝 올려 <b>'홈 화면에 추가'</b> → 오른쪽 위 <b>'추가'</b>를 누르면 완료!"]
+    ];
+  } else if (isIOS) {
+    steps = [
+      ["1. 공유 버튼(□↑) 누르기", "Safari 화면 맨 아래 가운데 <b>네모+화살표(□↑)</b> 버튼을 누르세요."],
+      ["2. 홈 화면에 추가", "메뉴를 살짝 올려 <b>'홈 화면에 추가'</b>를 선택하세요."],
+      ["3. 완료!", "오른쪽 위 <b>'추가'</b>를 누르면 바탕화면에 파란 <b>RUCL</b> 앱이 생깁니다."]
+    ];
+  } else if (deferredInstallPrompt) {
+    steps = [
+      ["원클릭 설치 가능!", "아래 파란 <b>'지금 바로 앱 설치하기'</b> 버튼을 누르면 바탕화면에 바로 추가됩니다."]
+    ];
+    abtn.classList.remove("hidden");
+  } else if (isInApp) {
+    steps = [
+      ["1. Chrome / 기본 브라우저로 열기", "화면 오른쪽 위/아래 <b>⋮</b> 또는 <b>···</b>을 눌러 <b>다른 브라우저로 열기</b>를 선택하세요."],
+      ["2. 앱 설치 / 홈 화면에 추가", "브라우저 메뉴(⋮)에서 <b>'앱 설치'</b> 또는 <b>'홈 화면에 추가'</b>를 누르면 완료!"]
+    ];
+  } else {
+    steps = [
+      ["1. 브라우저 메뉴 열기", "오른쪽 위 <b>⋮</b>(Chrome) 또는 하단 <b>공유(□↑)</b>(Safari) 버튼을 누르세요."],
+      ["2. 홈 화면에 추가", "<b>'앱 설치'</b> 또는 <b>'홈 화면에 추가'</b>를 선택하면 바탕화면에 아이콘이 생깁니다."]
+    ];
+  }
+  box.innerHTML = steps.map(([t, d]) => `
+    <div style="background:var(--surface-2);border-radius:14px;padding:12px 14px;">
+      <div style="font-size:14px;font-weight:800;color:var(--brand);margin-bottom:3px;">${t}</div>
+      <div style="font-size:13px;color:var(--ink);line-height:1.5;">${d}</div>
+    </div>
+  `).join("");
+  document.getElementById("installBg").classList.add("open");
+}
+function closeInstallGuide(e) {
+  if (!e || e.target.id === "installBg") {
+    document.getElementById("installBg").classList.remove("open");
+  }
+}
+async function triggerAndroidInstall() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  closeInstallGuide();
+}
+</script>
 </body>
 </html>
