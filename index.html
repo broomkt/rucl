@@ -137,8 +137,13 @@
   .drawer-item.active .drawer-cnt { background: var(--brand); color: #fff; }
   .drawer-div { height: 1px; background: var(--line); margin: 6px 0; }
   .nav-tabs {
-    display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
-    padding-bottom: 8px; min-width: 0;
+    display: none;
+  }
+  @media (min-width: 760px) {
+    .nav-tabs {
+      display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+      padding-bottom: 8px; min-width: 0;
+    }
   }
   .nav-tabs::-webkit-scrollbar { display: none; }
   .nav-tab {
@@ -505,9 +510,9 @@
   .footer-brand { font-size: 22px; font-weight: 900; color: var(--brand); margin-bottom: 10px; }
   .footer-lines { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--ink-2); margin-bottom: 22px; }
   .footer-cols {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 16px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 16px;
   }
-  @media (min-width: 720px) { .footer-cols { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 720px) { .footer-cols { grid-template-columns: repeat(3, 1fr); } }
   .footer-col h4 {
     margin: 0 0 10px; font-size: 12px; font-weight: 800; color: var(--brand); letter-spacing: 0.06em;
   }
@@ -597,7 +602,7 @@
 
     <section class="section-block">
       <span class="sec-badge open">접수중</span>
-      <h2 class="sec-h2">지금 바로 신청 가능한 대회</h2>
+      <h2 class="sec-h2">지금 접수 중인<br>마라톤 대회를 확인하세요!</h2>
       <div class="list-box">
         <div class="list-bar"><span>2026.12.17 기준 접수 중 <strong id="homeOpenCnt">0개</strong></span><button class="list-more" onclick="goTab('open')">전체보기 →</button></div>
         <div class="race-grid" id="homeOpenGrid"></div>
@@ -609,16 +614,16 @@
       <h3>인스타그램에서도 만나요!</h3>
       <div class="promo-tags">
         <span class="promo-tag">📢 새로운 대회 소식</span>
-        <span class="promo-tag">📅 접수 오픈 일정</span>
+        <span class="promo-tag">📅 접수 일정</span>
       </div>
       <a class="promo-cta" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">인스타그램 보러 가기 →</a>
     </div>
 
     <section class="section-block">
       <span class="sec-badge up">접수예정</span>
-      <h2 class="sec-h2">접수 임박! 알람 필수 대회</h2>
+      <h2 class="sec-h2">곧 접수가 시작되는<br>마라톤 대회를 확인하세요!</h2>
       <div class="list-box">
-        <div class="list-bar up"><span>접수 오픈 임박 순 <strong id="homeUpCnt">0개</strong></span><button class="list-more" style="color:var(--blue)" onclick="goTab('upcoming')">전체보기 →</button></div>
+        <div class="list-bar up"><span>2026.12.17 기준 접수 예정 <strong id="homeUpCnt">0개</strong></span><button class="list-more" style="color:var(--blue)" onclick="goTab('upcoming')">전체보기 →</button></div>
         <div class="race-grid" id="homeUpGrid"></div>
       </div>
     </section>
@@ -627,38 +632,38 @@
       <div class="promo-pill">📅 RUCL CALENDAR</div>
       <h3>대회 일정을 내 캘린더에 담으세요!</h3>
       <div class="promo-tags">
-        <span class="promo-tag">📆 대회 날짜·장소</span>
-        <span class="promo-tag">⏰ 접수 시작일</span>
+        <span class="promo-tag">📆 대회 날짜와 시간</span>
+        <span class="promo-tag">📍 대회 장소</span>
       </div>
       <a class="promo-cta blue" href="/rucl-races.ics" download="rucl-races.ics">내 캘린더에 일정 추가 (.ics) →</a>
     </div>
 
     <section class="section-block">
       <span class="sec-badge tba">접수미정</span>
-      <h2 class="sec-h2">오픈 날짜 기다리는 대회</h2>
+      <h2 class="sec-h2">접수 일정을 기다리는<br>마라톤 대회를 확인하세요!</h2>
       <div class="list-box">
-        <div class="list-bar tba"><span>일정 공개 · 접수일 대기 <strong id="homeTbaCnt">0개</strong></span><button class="list-more" style="color:var(--green)" onclick="goTab('tba')">전체보기 →</button></div>
+        <div class="list-bar tba"><span>2026.12.17 기준 접수 미정 <strong id="homeTbaCnt">0개</strong></span><button class="list-more" style="color:var(--green)" onclick="goTab('tba')">전체보기 →</button></div>
         <div class="race-grid" id="homeTbaGrid"></div>
       </div>
     </section>
 
     <section class="section-block">
-      <span class="sec-badge open" style="background:var(--ink);">12월</span>
-      <h2 class="sec-h2">이번 달에 열리는 마라톤</h2>
+      <span class="sec-badge open">12월</span>
+      <h2 class="sec-h2">12월에 열리는<br>마라톤 대회를 확인하세요!</h2>
       <div class="list-box">
-        <div class="list-bar"><span>2026년 12월 개최 <strong id="homeDecCnt">0개</strong></span><button class="list-more" onclick="goTab('monthly')">전체보기 →</button></div>
+        <div class="list-bar"><span>2026.12.17 기준 12월 대회 <strong id="homeDecCnt">0개</strong></span><button class="list-more" onclick="goMonth('2026.12')">전체보기 →</button></div>
         <div class="race-grid" id="homeDecGrid"></div>
       </div>
     </section>
 
-    <div class="promo-banner">
-      <div class="promo-pill">🏃 RUNPLEE MAGAZINE</div>
-      <h3>러닝 뉴스·신제품 소식도 놓치지 마세요!</h3>
+    <div class="promo-banner warm">
+      <div class="promo-pill">🔔 RUNPLEE × RUCL</div>
+      <h3>러닝 소식을 놓치지 마세요!</h3>
       <div class="promo-tags">
-        <span class="promo-tag">👟 러닝화 신작</span>
-        <span class="promo-tag">🔥 러너 트렌드</span>
+        <span class="promo-tag">📅 새로운 대회 일정</span>
+        <span class="promo-tag">👟 러닝화·트렌드</span>
       </div>
-      <a class="promo-cta dark" href="https://www.instagram.com/run_playlist" target="_blank" rel="noopener">런플리 매거진 보러 가기 →</a>
+      <a class="promo-cta dark" href="https://www.instagram.com/run_playlist" target="_blank" rel="noopener">런플리 매거진 보기 →</a>
     </div>
 
     <footer class="site-footer">
@@ -666,7 +671,7 @@
       <div class="footer-lines">
         <span>🏃 대회 찾는 건 러클이, 달리는 건 여러분이!</span>
         <span>📅 대회 날 까먹기 전에, 내 캘린더에 쏙!</span>
-        <span>🔔 인기 대회 접수 오픈, @rucl.kr에서 가장 먼저!</span>
+        <span>🔔 접수 시작 놓치기 전에, @rucl.kr 팔로우!</span>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
@@ -692,6 +697,21 @@
             <button class="footer-link" onclick="goTab('upcoming')">접수예정</button>
             <button class="footer-link" onclick="goTab('tba')">접수미정</button>
             <button class="footer-link" onclick="goTab('monthly')">월별보기</button>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>SUPPORT</h4>
+          <div class="footer-links">
+            <a class="footer-link" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">등록문의</a>
+            <a class="footer-link" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">수정요청</a>
+            <a class="footer-link" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">제휴·광고 문의</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>POLICY</h4>
+          <div class="footer-links">
+            <button class="footer-link" onclick="goTab('bio')">소개</button>
+            <button class="footer-link" onclick="goTab('calendar')">캘린더 안내</button>
           </div>
         </div>
         <div class="footer-col">
