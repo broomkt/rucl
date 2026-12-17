@@ -369,17 +369,20 @@
   .star-btn.saved { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
 
   /* Filter Chips */
+  .chips-wrap { display: flex; flex-direction: column; gap: 6px; padding: 10px 0 12px; }
   .chips {
-    display: flex; gap: 6px; overflow-x: auto; padding: 12px 0;
+    display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 2px 0;
     scrollbar-width: none; min-width: 0;
   }
   .chips::-webkit-scrollbar { display: none; }
+  .chip-label { font-size: 11.5px; font-weight: 800; color: var(--ink-3); flex-shrink: 0; margin-right: 2px; }
   .chip {
     flex-shrink: 0; border: 1px solid var(--line); background: var(--surface);
     color: var(--ink-2); border-radius: 999px; padding: 6px 12px;
     font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
   .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip.dist-active { background: var(--brand); color: #fff; border-color: var(--brand); }
 
   /* Calendar View */
   .cal-card {
@@ -739,7 +742,7 @@
       <input id="listQuery" type="search" placeholder="예: 서울 10km, 부산, 트레일" oninput="renderList()">
       <button type="submit">검색</button>
     </form>
-    <div class="chips" id="filterChips"></div>
+    <div class="chips-wrap" id="filterChips"></div>
     <div class="list-box">
       <div class="list-bar"><span id="listSummary">0개 대회</span></div>
       <div class="race-grid" id="mainListGrid"></div>
@@ -3336,6 +3339,7 @@ const RACES = [
 
 let currentTab = "home";
 let currentChip = "all";
+let currentDist = "all";
 let modalRaceId = null;
 
 function isSaved(id) { return localStorage.getItem("rucl_saved_" + id) === "1"; }
@@ -3388,7 +3392,7 @@ function renderCard(r) {
           <span class="tag ${r.status}">${label}</span>
           <h3 class="r-title">${r.name}</h3>
         </div>
-        <div class="r-meta"><span>📍 ${r.region}</span><span>🏷️ ${r.dist}</span><span class="tag dday">${r.dday}</span></div>
+        <div class="r-meta"><span>📍 ${r.region}</span><span class="tag dday">${r.dday}</span><span style="overflow:hidden;text-overflow:ellipsis;">🏷️ ${r.dist}</span></div>
       </div>
       <button class="star-btn ${saved ? 'saved' : ''}" onclick="toggleSave('${r.id}', event)">${saved ? '★' : '☆'}</button>
     </div>
@@ -3440,17 +3444,30 @@ function goMonth(m) {
 
 function renderChips() {
   const box = document.getElementById("filterChips");
+  const allRegions = ["all", "서울", "경기", "인천", "부산", "울산", "경남", "대구", "경북", "대전", "세종", "충남", "충북", "광주", "전북", "전남", "강원", "제주", "전국"];
+  const dists = ["all", "FULL", "HALF", "10KM", "5KM", "트레일", "울트라"];
   if (currentTab === "monthly") {
     const months = [...new Set(RACES.map(r => r.month))].sort();
-    box.innerHTML = months.map(m => `<button class="chip ${currentChip===m?'active':''}" onclick="setChip('${m}')">${m.replace('.','년 ')}월</button>`).join("");
+    box.innerHTML = `
+      <div class="chips"><span class="chip-label">월</span>${months.map(m => `<button class="chip ${currentChip===m?'active':''}" onclick="setChip('${m}')">${m.replace('.','년 ')}월</button>`).join("")}</div>
+      <div class="chips"><span class="chip-label">종목</span>${dists.map(d => `<button class="chip ${currentDist===d?'dist-active':''}" onclick="setDist('${d}')">${d==='all'?'전체':d}</button>`).join("")}</div>
+    `;
   } else {
-    const regions = ["all", "서울", "경기", "부산", "울산", "트레일", "HALF", "10KM"];
-    box.innerHTML = regions.map(c => `<button class="chip ${currentChip===c?'active':''}" onclick="setChip('${c}')">${c==='all'?'전체':c}</button>`).join("");
+    box.innerHTML = `
+      <div class="chips"><span class="chip-label">지역</span>${allRegions.map(c => `<button class="chip ${currentChip===c?'active':''}" onclick="setChip('${c}')">${c==='all'?'전체':(c==='전국'?'전국(버추얼)':c)}</button>`).join("")}</div>
+      <div class="chips"><span class="chip-label">종목</span>${dists.map(d => `<button class="chip ${currentDist===d?'dist-active':''}" onclick="setDist('${d}')">${d==='all'?'전체':d}</button>`).join("")}</div>
+    `;
   }
 }
 
 function setChip(c) {
   currentChip = c;
+  renderChips();
+  renderList();
+}
+
+function setDist(d) {
+  currentDist = d;
   renderChips();
   renderList();
 }
@@ -3472,8 +3489,21 @@ function renderList() {
     if (currentTab === "saved" && !isSaved(r.id)) return false;
     if (currentTab === "monthly" && r.month !== currentChip) return false;
     if (currentTab !== "monthly" && currentChip !== "all") {
-      const hay = `${r.region} ${r.place} ${r.dist} ${r.name}`.toLowerCase();
-      if (!hay.includes(currentChip.toLowerCase())) return false;
+      if (r.region !== currentChip) return false;
+    }
+    if (currentDist !== "all") {
+      const distHay = `${r.dist} ${r.name}`.toLowerCase();
+      if (currentDist === "트레일") {
+        if (!/트레일|trail|산악/.test(distHay)) return false;
+      } else if (currentDist === "울트라") {
+        if (!/울트라|ultra|50k|100k|100mile|200km|종주/.test(distHay)) return false;
+      } else if (currentDist === "10KM") {
+        if (!/10k/i.test(distHay)) return false;
+      } else if (currentDist === "5KM") {
+        if (!/5k/i.test(distHay)) return false;
+      } else if (!distHay.includes(currentDist.toLowerCase())) {
+        return false;
+      }
     }
     if (tokens.length) {
       const hay = `${r.name} ${r.region} ${r.place} ${r.dist} ${r.reg}`.toLowerCase();
