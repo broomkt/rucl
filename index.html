@@ -335,8 +335,8 @@
   .sec-badge.tba { background: var(--green); color: #fff; }
   .sec-h2 {
     font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(26px, 6.8vw, 44px); font-weight: 800;
-    line-height: 1.18; letter-spacing: -0.03em; margin: 4px 0 14px;
+    font-size: clamp(28px, 7.2vw, 46px); font-weight: 800;
+    line-height: 1.16; letter-spacing: -0.03em; margin: 4px 0 14px;
   }
 
   .list-box {
@@ -385,7 +385,7 @@
   .tag.tba { background: var(--green); color: #fff; }
   .tag.dday { background: var(--surface-2); color: var(--ink-2); font-family: 'Pretendard Variable', sans-serif; font-size: 11.5px; font-weight: 700; padding: 2px 7px; }
   .r-title {
-    font-size: 17.5px; font-weight: 700; margin: 0; line-height: 1.4;
+    font-size: 18.5px; font-weight: 800; margin: 0; line-height: 1.38;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0;
   }
   .r-meta { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-2); line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -662,6 +662,24 @@
       <div class="list-box">
         <div class="list-bar"><span>국내·아시아 하이록스 &amp; 로어그릿 <strong id="homeHyroxCnt">0개</strong></span><button class="list-more" onclick="goQuick('all','하이록스')">전체보기 →</button></div>
         <div class="race-grid" id="homeHyroxGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-block" style="margin-top:24px;">
+      <span class="sec-badge upcoming" style="background:#0f766e;">세션 · 팝업</span>
+      <h2 class="sec-h2">이번 주 달려볼 만한,<br>러닝 세션 · 팝업 행사</h2>
+      <div class="list-box">
+        <div class="list-bar"><span>서울·성수·서촌 러닝 스팟 &amp; 체험 <strong id="homeSessionCnt">0건</strong></span></div>
+        <div class="race-grid" id="homeSessionGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-block" style="margin-top:24px;">
+      <span class="sec-badge open" style="background:var(--brand);">러닝 기어</span>
+      <h2 class="sec-h2">러너들이 주목하는,<br>러닝화 · 신상 제품 이슈</h2>
+      <div class="list-box">
+        <div class="list-bar"><span>2026.12 최신 발매 &amp; 신작 <strong id="homeGearCnt">0건</strong></span></div>
+        <div class="race-grid" id="homeGearGrid"></div>
       </div>
     </section>
 
@@ -3630,9 +3648,179 @@ function renderHome() {
   document.getElementById("homeUpGrid").innerHTML = upR.slice(0, 6).map(renderCard).join("");
   document.getElementById("homeTbaGrid").innerHTML = tbaR.slice(0, 4).map(renderCard).join("");
   renderHomeHyrox();
+  renderHomeEditorial();
   const decR = RACES.filter(r => r.month === "2026.12" && r.status !== "closed");
   document.getElementById("homeDecCnt").textContent = `${decR.length}개`;
   document.getElementById("homeDecGrid").innerHTML = decR.slice(0, 4).map(renderCard).join("");
+}
+
+const SESSIONS = [
+  {
+    badge: "팝업 · ~12.23",
+    date: "12.03~23",
+    sub: "매일 11~21시",
+    title: "무신사 런 서울숲 '윈터 러닝 세일' 팝업",
+    place: "서울 성수 서울숲2길 22-1",
+    meta: "나이키·아디다스·호카·노말 최대 70% 할인",
+    desc: "방한 러닝 의류와 용품을 한자리에서 입어보고 고를 수 있는 윈터 팝업. 최대 70% 할인 + 15만/25만 원 이상 영수증 추가 할인 및 체크인 포인트 이벤트 진행 중.",
+    url: "https://www.musinsa.com/content/1576779441399390262"
+  },
+  {
+    badge: "무료 시착",
+    date: "12월 상시",
+    sub: "11~18시",
+    title: "아디다스 퍼포먼스 서촌 '러닝화 렌탈'",
+    place: "서울 종로구 자하문로 10길 7",
+    meta: "아디오스 프로 5 · 하이퍼부스트 2시간 대여",
+    desc: "아디클럽 회원 인증 후 아디오스 프로 5와 하이퍼부스트를 최대 2시간 무료 대여해 서촌 추천 코스를 달릴 수 있어요. 아디다스 러닝앱 완주 인증 시 생수·스페셜 기프트 제공.",
+    url: "https://www.adidas.co.kr/blog/%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4-%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4-%EC%84%9C%EC%B4%8C%EC%A0%90-%EB%9F%AC%EB%8B%9D%ED%99%94-%EB%A0%8C%ED%83%88-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%88%EB%82%B4"
+  },
+  {
+    badge: "신규 오픈",
+    date: "12월 오픈",
+    sub: "국내 1호",
+    title: "온(On) 도산 플래그십 스토어",
+    place: "서울 강남구 압구정 도산공원",
+    meta: "국내 첫 단독 매장 · 4층 430㎡ 규모",
+    desc: "스위스 퍼포먼스 브랜드 온(On)이 도산공원에 연 국내 첫 직영 플래그십 스토어. 최신 러닝화 전 라인업과 시그니처 러닝 기어를 한 번에 만나볼 수 있습니다.",
+    url: "https://www.on.com/ko-kr/"
+  },
+  {
+    badge: "팝업",
+    date: "12월 진행",
+    sub: "강남점",
+    title: "나이키 × 갸쿠소우 2025 윈터 컬렉션 팝업",
+    place: "서울 강남구 나이키 강남점",
+    meta: "5년 만의 복귀 · 에어로로프트·써마핏",
+    desc: "언더커버(준 타카하시) 협업 갸쿠소우가 5년 만에 돌아왔습니다. 보메로 플러스 SP, 페가수스 41 및 겨울 러닝 재킷·베스트를 강남점 팝업에서 실물로 볼 수 있어요.",
+    url: "https://www.pap-magazine.com/article/gyakusou-returns-to-seoul-after-five-years"
+  },
+  {
+    badge: "트레일 거점",
+    date: "상시 운영",
+    sub: "북촌·서촌",
+    title: "나이키 ACG 북촌 마루 & 살로몬 인왕산 세션",
+    place: "서울 종로구 북촌 · 서촌",
+    meta: "북악·인왕산 트레일러닝 거점 & 정기 모임",
+    desc: "북악산·인왕산 초입에 자리한 브랜드 오프라인 거점. 트레일러닝화·기어 체험과 함께 서촌 살로몬 정기 러닝 모임·코스 안내가 운영되고 있습니다.",
+    url: "https://www.mk.co.kr/news/business/12234705"
+  }
+];
+
+const GEAR_ISSUES = [
+  {
+    badge: "오늘 발매",
+    date: "12.17",
+    sub: "149,000원",
+    title: "홈런 × 나이키 에어 트레이너 SC 로우",
+    place: "10:00 SNKRS · 15:00 홈런",
+    meta: "오늘 국내 공식 발매 · 협업 로우",
+    desc: "12월 17일 오늘 국내 정식 발매되는 홈런 × 나이키 협업 에디션. 오전 10시 SNKRS에 이어 오후 3시 홈런 채널에서도 발매됩니다.",
+    url: "https://www.nike.com/kr/launch"
+  },
+  {
+    badge: "어제 출시",
+    date: "12.16",
+    sub: "349,000원",
+    title: "스튜디오 니콜슨 × 아식스 하이퍼싱크",
+    place: "국내 공식 출시",
+    meta: "349,000원 · 프리미엄 러닝 협업",
+    desc: "미니멀 테일러링 브랜드 스튜디오 니콜슨과 아식스의 하이퍼싱크 협업 모델이 12월 16일 국내 정식 출시됐습니다.",
+    url: "https://www.asics.co.kr/"
+  },
+  {
+    badge: "국내 출시",
+    date: "12월",
+    sub: "199,000원대",
+    title: "아디다스 아디제로 EVO SL 2",
+    place: "국내 온·오프라인",
+    meta: "데일리 템포·경량 트레이너 후속작",
+    desc: "러너들 사이에서 데일리·템포화로 폭발적인 인기를 끈 EVO SL의 차기작. 국내 공식 판매가 시작되며 전작 대비 경량성과 반발력에 관심이 쏠리고 있어요.",
+    url: "https://www.adidas.co.kr/"
+  },
+  {
+    badge: "2027 신작",
+    date: "TRE 2026",
+    sub: "14종 공개",
+    title: "호카(HOKA) 2027 신제품 14종 라인업",
+    place: "글로벌 러닝 박람회 공개",
+    meta: "마파테 X 2 · 차기 데일리/트레일 공개",
+    desc: "북미 러닝 박람회 TRE 2026에서 공개된 호카의 2027년 14종 신작 라인업. 마파테 X 2를 비롯한 로드·트레일 주력 모델들이 대거 예고됐습니다.",
+    url: "https://www.hoka.com/ko/kr/"
+  },
+  {
+    badge: "차세대 레이서",
+    date: "TRE 2026",
+    sub: "라이트스프레이",
+    title: "온(On) LightSpray Cloudboom Volt",
+    place: "온 차세대 레이싱화",
+    meta: "스프레이 일체형 어퍼 초경량 레이서",
+    desc: "로봇 분사 기술 LightSpray 어퍼를 적용한 온(On)의 차세대 마라톤 레이싱화. 극한의 경량화와 핏으로 2027 시즌 기대작으로 꼽힙니다.",
+    url: "https://www.on.com/ko-kr/"
+  }
+];
+
+function renderHomeEditorial() {
+  const sGrid = document.getElementById("homeSessionGrid");
+  const gGrid = document.getElementById("homeGearGrid");
+  if (sGrid) {
+    document.getElementById("homeSessionCnt").textContent = `${SESSIONS.length}건`;
+    sGrid.innerHTML = SESSIONS.map((it, i) => `
+      <div class="race-item" onclick="openEditorialModal('session', ${i})">
+        <div class="r-date">
+          <span class="r-md upcoming" style="font-size:18px;">${it.date}</span>
+          <span class="r-day">${it.sub}</span>
+        </div>
+        <div class="r-body">
+          <div class="r-top">
+            <span class="tag upcoming" style="background:#ccfbf1;color:#0f766e;">${it.badge}</span>
+            <h3 class="r-title">${it.title}</h3>
+          </div>
+          <div class="r-meta"><span>📍 ${it.place}</span><span style="overflow:hidden;text-overflow:ellipsis;">✨ ${it.meta}</span></div>
+        </div>
+        <span style="color:var(--ink-3);font-weight:700;font-size:16px;">→</span>
+      </div>
+    `).join("");
+  }
+  if (gGrid) {
+    document.getElementById("homeGearCnt").textContent = `${GEAR_ISSUES.length}건`;
+    gGrid.innerHTML = GEAR_ISSUES.map((it, i) => `
+      <div class="race-item" onclick="openEditorialModal('gear', ${i})">
+        <div class="r-date">
+          <span class="r-md open" style="font-size:18px;">${it.date}</span>
+          <span class="r-day">${it.sub}</span>
+        </div>
+        <div class="r-body">
+          <div class="r-top">
+            <span class="tag open">${it.badge}</span>
+            <h3 class="r-title">${it.title}</h3>
+          </div>
+          <div class="r-meta"><span>🏷️ ${it.place}</span><span style="overflow:hidden;text-overflow:ellipsis;">👟 ${it.meta}</span></div>
+        </div>
+        <span style="color:var(--ink-3);font-weight:700;font-size:16px;">→</span>
+      </div>
+    `).join("");
+  }
+}
+
+function openEditorialModal(kind, idx) {
+  const it = (kind === "session" ? SESSIONS : GEAR_ISSUES)[idx];
+  if (!it) return;
+  modalRaceId = null;
+  document.getElementById("mBadges").innerHTML = `<span class="tag ${kind === 'session' ? 'upcoming' : 'open'}">${it.badge}</span><span class="tag dday">${it.date}</span>`;
+  document.getElementById("mTitle").textContent = it.title;
+  document.getElementById("mDesc").textContent = it.desc;
+  document.getElementById("mTable").innerHTML = `
+    <div class="m-row"><span class="m-k">일정 / 가격</span><span class="m-v">${it.date} · ${it.sub}</span></div>
+    <div class="m-row"><span class="m-k">장소 / 채널</span><span class="m-v">${it.place}</span></div>
+    <div class="m-row"><span class="m-k">핵심 포인트</span><span class="m-v">${it.meta}</span></div>
+  `;
+  const mapRow = document.getElementById("mMapRow");
+  if (mapRow) mapRow.classList.add("hidden");
+  document.getElementById("mLink").href = it.url;
+  document.getElementById("mLink").textContent = "공식 페이지 / 기사 보기 ↗";
+  document.getElementById("mSaveBtn").classList.add("hidden");
+  document.getElementById("modalBg").classList.add("open");
 }
 
 function renderHeroLiveSearch() {
@@ -3785,6 +3973,8 @@ function openModal(id) {
   const r = RACES.find(x => x.id === id);
   if (!r) return;
   modalRaceId = id;
+  document.getElementById("mSaveBtn").classList.remove("hidden");
+  document.getElementById("mLink").textContent = "공식 페이지 바로가기 ↗";
   const label = r.status === "open" ? "접수중" : r.status === "upcoming" ? "접수예정" : "접수미정";
   document.getElementById("mBadges").innerHTML = `<span class="tag ${r.status}">${label}</span><span class="tag dday">${r.dday}</span>`;
   document.getElementById("mTitle").textContent = r.name;
