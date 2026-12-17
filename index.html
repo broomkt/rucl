@@ -666,7 +666,7 @@
     </section>
 
     <section class="section-block" style="margin-top:24px;">
-      <span class="sec-badge upcoming" style="background:#0f766e;">세션 · 팝업</span>
+      <span class="sec-badge upcoming" style="background:#00C896;color:#fff;">세션 · 팝업</span>
       <h2 class="sec-h2">이번 주 달려볼 만한,<br>러닝 세션 · 팝업 행사</h2>
       <div class="list-box">
         <div class="list-bar"><span>서울·성수·서촌 러닝 스팟 &amp; 체험 <strong id="homeSessionCnt">0건</strong></span></div>
@@ -3768,12 +3768,12 @@ function renderHomeEditorial() {
     sGrid.innerHTML = SESSIONS.map((it, i) => `
       <div class="race-item" onclick="openEditorialModal('session', ${i})">
         <div class="r-date">
-          <span class="r-md upcoming" style="font-size:21px;white-space:nowrap;">${it.date}</span>
+          <span class="r-md" style="font-size:21px;white-space:nowrap;color:#00B88D;">${it.date}</span>
           <span class="r-day" style="white-space:nowrap;">${it.sub}</span>
         </div>
         <div class="r-body">
           <div class="r-top">
-            <span class="tag upcoming" style="background:#ccfbf1;color:#0f766e;">${it.badge}</span>
+            <span class="tag" style="background:#00C896;color:#fff;">${it.badge}</span>
             <h3 class="r-title">${it.title}</h3>
           </div>
           <div class="r-meta"><span>📍 ${it.place}</span><span style="overflow:hidden;text-overflow:ellipsis;">✨ ${it.meta}</span></div>
