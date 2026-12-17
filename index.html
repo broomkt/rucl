@@ -677,6 +677,11 @@
             <button class="footer-link" onclick="goMonth('2027.03')">2027년 3월</button>
             <button class="footer-link" onclick="goMonth('2027.04')">2027년 4월</button>
             <button class="footer-link" onclick="goMonth('2027.05')">2027년 5월</button>
+            <button class="footer-link" onclick="goMonth('2027.06')">2027년 6월</button>
+            <button class="footer-link" onclick="goMonth('2027.07')">2027년 7월</button>
+            <button class="footer-link" onclick="goMonth('2027.08')">2027년 8월</button>
+            <button class="footer-link" onclick="goMonth('2027.09')">2027년 9월</button>
+            <button class="footer-link" onclick="goMonth('2027.10')">2027년 10월</button>
           </div>
         </div>
         <div class="footer-col">
@@ -3419,7 +3424,7 @@ function goMonth(m) {
 function renderChips() {
   const box = document.getElementById("filterChips");
   if (currentTab === "monthly") {
-    const months = ["2027.01", "2027.02", "2027.03", "2027.04", "2027.05", "2027.10"];
+    const months = [...new Set(RACES.map(r => r.month))].sort();
     box.innerHTML = months.map(m => `<button class="chip ${currentChip===m?'active':''}" onclick="setChip('${m}')">${m.replace('.','년 ')}월</button>`).join("");
   } else {
     const regions = ["all", "서울", "경기", "부산", "울산", "트레일", "HALF", "10KM"];
