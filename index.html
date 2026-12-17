@@ -925,9 +925,10 @@
       <a class="map-btn" id="mNaverMap" href="#" target="_blank" rel="noopener">📍 네이버 지도</a>
       <a class="map-btn" id="mKakaoMap" href="#" target="_blank" rel="noopener">🗺️ 카카오맵</a>
     </div>
-    <div class="m-actions">
+    <div class="m-actions" style="flex-wrap:wrap;">
       <button class="btn-sub" id="mSaveBtn" onclick="toggleModalSave()">☆ 북마크</button>
-      <a class="btn-main" id="mUrl" href="#" target="_blank" rel="noopener">공식 사이트 바로가기 →</a>
+      <button class="btn-sub" id="mCalBtn" onclick="downloadRaceIcs()" style="background:#eef2ff;color:#4f46e5;border-color:#c7d2fe;">📅 캘린더 · 알람 추가</button>
+      <a class="btn-main" id="mUrl" href="#" target="_blank" rel="noopener" style="flex:1 1 100%;">공식 사이트 바로가기 →</a>
     </div>
     <div class="rel-title">함께 보면 좋은 대회</div>
     <div class="rel-list" id="mRelated"></div>
@@ -1262,6 +1263,8 @@ function openCrewModal(idx) {
   }
   const saveBtn = document.getElementById("mSaveBtn");
   if (saveBtn) saveBtn.style.display = "none";
+  const calBtn = document.getElementById("mCalBtn");
+  if (calBtn) calBtn.style.display = "none";
   document.getElementById("modalBg").classList.add("open");
 }
 
@@ -1297,6 +1300,8 @@ function openEditorialModal(kind, idx) {
   }
   const saveBtn = document.getElementById("mSaveBtn");
   if (saveBtn) saveBtn.style.display = "none";
+  const calBtn = document.getElementById("mCalBtn");
+  if (calBtn) calBtn.style.display = "none";
   document.getElementById("modalBg").classList.add("open");
 }
 
@@ -1452,6 +1457,8 @@ function openModal(id) {
   modalRaceId = id;
   const saveBtn = document.getElementById("mSaveBtn");
   if (saveBtn) saveBtn.style.display = "";
+  const calBtn = document.getElementById("mCalBtn");
+  if (calBtn) calBtn.style.display = "";
   const mUrl = document.getElementById("mUrl");
   if (mUrl) mUrl.textContent = "공식 페이지 바로가기 ↗";
   const label = r.status === "open" ? "접수중" : r.status === "upcoming" ? "접수예정" : "접수미정";
@@ -1499,6 +1506,84 @@ function openModal(id) {
 
 function toggleModalSave() {
   if (modalRaceId) toggleSave(modalRaceId);
+}
+
+function downloadRaceIcs() {
+  const r = RACES.find(x => x.id === modalRaceId);
+  if (!r) return;
+  const escIcs = s => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const events = [];
+  const mm = /^(\d{4})\.(\d{2})$/.exec(r.month || "");
+  const md = /^(\d{2})\.(\d{2})/.exec(r.md || "");
+  if (mm && md) {
+    const dt = mm[1] + md[1] + md[2];
+    events.push([
+      "BEGIN:VEVENT",
+      `UID:race-${r.id}@rucl.kr`,
+      `DTSTART:${dt}T070000`,
+      `DTEND:${dt}T120000`,
+      `SUMMARY:[대회] ${escIcs(r.name)}`,
+      `LOCATION:${escIcs(r.region + " " + r.place)}`,
+      `DESCRIPTION:${escIcs(r.dist + " · " + r.url)}`,
+      "BEGIN:VALARM",
+      "TRIGGER:-P1D",
+      "ACTION:DISPLAY",
+      `DESCRIPTION:내일은 ${escIcs(r.name)} 대회일입니다!`,
+      "END:VALARM",
+      "BEGIN:VALARM",
+      "TRIGGER:-PT120M",
+      "ACTION:DISPLAY",
+      `DESCRIPTION:2시간 뒤 ${escIcs(r.name)} 시작!`,
+      "END:VALARM",
+      "END:VEVENT"
+    ].join("\r\n"));
+  }
+  const rm = /(\d{4})\.(\d{2})\.(\d{2})/.exec(r.reg || "");
+  if (rm) {
+    const rdt = rm[1] + rm[2] + rm[3];
+    const hm = /(\d{2}):(\d{2})/.exec(r.reg || "");
+    const st = hm ? (hm[1] + hm[2] + "00") : "100000";
+    const et = hm ? (String(Number(hm[1]) + 1).padStart(2, "0") + hm[2] + "00") : "110000";
+    events.push([
+      "BEGIN:VEVENT",
+      `UID:reg-${r.id}@rucl.kr`,
+      `DTSTART:${rdt}T${st}`,
+      `DTEND:${rdt}T${et}`,
+      `SUMMARY:[접수 오픈] ${escIcs(r.name)}`,
+      `LOCATION:${escIcs(r.url)}`,
+      `DESCRIPTION:접수 기간: ${escIcs(r.reg)} | ${escIcs(r.url)}`,
+      "BEGIN:VALARM",
+      "TRIGGER:-PT30M",
+      "ACTION:DISPLAY",
+      `DESCRIPTION:30분 뒤 ${escIcs(r.name)} 접수 오픈!`,
+      "END:VALARM",
+      "BEGIN:VALARM",
+      "TRIGGER:-P1D",
+      "ACTION:DISPLAY",
+      `DESCRIPTION:내일 ${escIcs(r.name)} 접수 시작!`,
+      "END:VALARM",
+      "END:VEVENT"
+    ].join("\r\n"));
+  }
+  if (!events.length) { showToast("아직 날짜가 확정되지 않은 대회입니다"); return; }
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//RUCL//Korea Running Calendar//KO",
+    "CALSCALE:GREGORIAN",
+    ...events,
+    "END:VCALENDAR"
+  ].join("\r\n") + "\r\n";
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `rucl-${r.id}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+  showToast("캘린더 · 알람 파일이 준비됐어요!");
 }
 
 function copyCalUrl() {
