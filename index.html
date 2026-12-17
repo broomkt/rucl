@@ -458,6 +458,65 @@
 
   .hidden { display: none !important; }
   .empty { padding: 36px 16px; text-align: center; color: var(--ink-3); font-size: 14px; }
+  .promo-banner {
+    margin: 22px 0 6px; padding: 26px 20px; border-radius: 20px;
+    text-align: center; border: 1px solid var(--line);
+    background: radial-gradient(circle at 20% 20%, rgba(29,40,244,0.08), transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(255,90,31,0.08), transparent 60%),
+                var(--surface);
+  }
+  .promo-banner.warm {
+    background: radial-gradient(circle at 15% 20%, rgba(255,90,31,0.11), transparent 60%),
+                radial-gradient(circle at 85% 85%, rgba(245,158,11,0.10), transparent 60%),
+                var(--surface);
+  }
+  .promo-banner.mint {
+    background: radial-gradient(circle at 20% 20%, rgba(16,185,129,0.11), transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(29,40,244,0.08), transparent 60%),
+                var(--surface);
+  }
+  .promo-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+    background: var(--surface); border: 1px solid var(--line); color: var(--ink-2);
+    margin-bottom: 10px;
+  }
+  .promo-banner h3 {
+    margin: 0 0 12px; font-size: 21px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25;
+  }
+  .promo-tags {
+    display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .promo-tag {
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--ink-2);
+  }
+  .promo-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--brand); color: #fff; text-decoration: none;
+    padding: 13px 22px; border-radius: 999px; font-size: 14.5px; font-weight: 800;
+    border: 0; cursor: pointer;
+  }
+  .promo-cta.blue { background: var(--blue); }
+  .promo-cta.dark { background: var(--ink); color: var(--bg); }
+  .site-footer {
+    margin-top: 34px; padding: 26px 4px 12px; border-top: 1px solid var(--line);
+  }
+  .footer-brand { font-size: 22px; font-weight: 900; color: var(--brand); margin-bottom: 10px; }
+  .footer-lines { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--ink-2); margin-bottom: 22px; }
+  .footer-cols {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 16px;
+  }
+  @media (min-width: 720px) { .footer-cols { grid-template-columns: repeat(4, 1fr); } }
+  .footer-col h4 {
+    margin: 0 0 10px; font-size: 12px; font-weight: 800; color: var(--brand); letter-spacing: 0.06em;
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 9px; }
+  .footer-link {
+    background: transparent; border: 0; padding: 0; text-align: left; font-family: inherit;
+    font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; text-decoration: none;
+  }
+  .footer-link:hover { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -545,6 +604,16 @@
       </div>
     </section>
 
+    <div class="promo-banner warm">
+      <div class="promo-pill">📸 RUCL INSTAGRAM</div>
+      <h3>인스타그램에서도 만나요!</h3>
+      <div class="promo-tags">
+        <span class="promo-tag">📢 새로운 대회 소식</span>
+        <span class="promo-tag">📅 접수 오픈 일정</span>
+      </div>
+      <a class="promo-cta" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">인스타그램 보러 가기 →</a>
+    </div>
+
     <section class="section-block">
       <span class="sec-badge up">접수예정</span>
       <h2 class="sec-h2">접수 임박! 알람 필수 대회</h2>
@@ -554,6 +623,16 @@
       </div>
     </section>
 
+    <div class="promo-banner mint">
+      <div class="promo-pill">📅 RUCL CALENDAR</div>
+      <h3>대회 일정을 내 캘린더에 담으세요!</h3>
+      <div class="promo-tags">
+        <span class="promo-tag">📆 대회 날짜·장소</span>
+        <span class="promo-tag">⏰ 접수 시작일</span>
+      </div>
+      <a class="promo-cta blue" href="/rucl-races.ics" download="rucl-races.ics">내 캘린더에 일정 추가 (.ics) →</a>
+    </div>
+
     <section class="section-block">
       <span class="sec-badge tba">접수미정</span>
       <h2 class="sec-h2">오픈 날짜 기다리는 대회</h2>
@@ -562,6 +641,72 @@
         <div class="race-grid" id="homeTbaGrid"></div>
       </div>
     </section>
+
+    <section class="section-block">
+      <span class="sec-badge open" style="background:var(--ink);">12월</span>
+      <h2 class="sec-h2">이번 달에 열리는 마라톤</h2>
+      <div class="list-box">
+        <div class="list-bar"><span>2026년 12월 개최 <strong id="homeDecCnt">0개</strong></span><button class="list-more" onclick="goTab('monthly')">전체보기 →</button></div>
+        <div class="race-grid" id="homeDecGrid"></div>
+      </div>
+    </section>
+
+    <div class="promo-banner">
+      <div class="promo-pill">🏃 RUNPLEE MAGAZINE</div>
+      <h3>러닝 뉴스·신제품 소식도 놓치지 마세요!</h3>
+      <div class="promo-tags">
+        <span class="promo-tag">👟 러닝화 신작</span>
+        <span class="promo-tag">🔥 러너 트렌드</span>
+      </div>
+      <a class="promo-cta dark" href="https://www.instagram.com/run_playlist" target="_blank" rel="noopener">런플리 매거진 보러 가기 →</a>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-brand">RUCL</div>
+      <div class="footer-lines">
+        <span>🏃 대회 찾는 건 러클이, 달리는 건 여러분이!</span>
+        <span>📅 대회 날 까먹기 전에, 내 캘린더에 쏙!</span>
+        <span>🔔 인기 대회 접수 오픈, @rucl.kr에서 가장 먼저!</span>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>MONTHLY</h4>
+          <div class="footer-links">
+            <button class="footer-link" onclick="goMonth('2027.01')">2027년 1월</button>
+            <button class="footer-link" onclick="goMonth('2027.02')">2027년 2월</button>
+            <button class="footer-link" onclick="goMonth('2027.03')">2027년 3월</button>
+            <button class="footer-link" onclick="goMonth('2027.04')">2027년 4월</button>
+            <button class="footer-link" onclick="goMonth('2027.05')">2027년 5월</button>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>EXPLORE</h4>
+          <div class="footer-links">
+            <button class="footer-link" onclick="goTab('all')">대회일정</button>
+            <button class="footer-link" onclick="goTab('open')">접수중</button>
+            <button class="footer-link" onclick="goTab('upcoming')">접수예정</button>
+            <button class="footer-link" onclick="goTab('tba')">접수미정</button>
+            <button class="footer-link" onclick="goTab('monthly')">월별보기</button>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>SUBSCRIBE</h4>
+          <div class="footer-links">
+            <a class="footer-link" href="/rucl-races.ics" download="rucl-races.ics">캘린더 (.ics)</a>
+            <button class="footer-link" onclick="goTab('calendar')">구독 링크 복사</button>
+            <button class="footer-link" onclick="goTab('bio')">바이오 링크</button>
+            <button class="footer-link" onclick="goTab('saved')">내 북마크</button>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>SOCIAL</h4>
+          <div class="footer-links">
+            <a class="footer-link" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">@rucl.kr 인스타그램</a>
+            <a class="footer-link" href="https://www.instagram.com/run_playlist" target="_blank" rel="noopener">@run_playlist 런플리</a>
+          </div>
+        </div>
+      </div>
+    </footer>
   </div>
 
   <!-- LIST TAB (all / open / upcoming / tba / monthly / saved) -->
@@ -3260,6 +3405,15 @@ function renderHome() {
   document.getElementById("homeOpenGrid").innerHTML = openR.slice(0, 6).map(renderCard).join("");
   document.getElementById("homeUpGrid").innerHTML = upR.slice(0, 6).map(renderCard).join("");
   document.getElementById("homeTbaGrid").innerHTML = tbaR.slice(0, 4).map(renderCard).join("");
+  const decR = RACES.filter(r => r.month === "2026.12" && r.status !== "closed");
+  document.getElementById("homeDecCnt").textContent = `${decR.length}개`;
+  document.getElementById("homeDecGrid").innerHTML = decR.slice(0, 4).map(renderCard).join("");
+}
+
+function goMonth(m) {
+  currentChip = m;
+  goTab("monthly");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderChips() {
