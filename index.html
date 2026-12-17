@@ -208,7 +208,7 @@
   }
   .live-cell.brand-cell { background: var(--brand); color: #fff; }
   .live-cell-top { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; }
-  .live-cell-num { font-family: 'Barlow Condensed', monospace; font-size: 56px; font-weight: 900; line-height: 0.96; margin-top: 8px; letter-spacing: -0.02em; }
+  .live-cell-num { font-family: 'Barlow Condensed', monospace; font-size: 46px; font-weight: 900; line-height: 0.96; margin-top: 8px; letter-spacing: -0.02em; }
   .live-cell-num small { font-size: 16px; font-weight: 600; margin-left: 3px; opacity: 0.78; }
   .live-subrow {
     display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
@@ -536,14 +536,18 @@
   <div id="viewCalendar" class="hidden" style="padding-top:18px;">
     <h2 class="sec-h2">마라톤 일정, 캘린더로 받아보세요</h2>
     <div class="cal-card">
-      <h3>📅 네이버 공유 캘린더 자동 구독</h3>
-      <p>러클(RUCL)이 매일 새로 올라오는 국내 대회의 <strong>접수 시작일</strong>과 <strong>대회일</strong>을 자동으로 넣어 두는 공유 캘린더를 연결할 수 있어요.</p>
-      <a class="cal-btn" href="prompt:Rucl용 네이버 공유 캘린더 세팅 방법 안내해 줘.">네이버 캘린더 세팅하기</a>
+      <h3>📅 내 캘린더에 대회 일정 추가</h3>
+      <p>러클(RUCL)에 올라온 전국 마라톤의 <strong>접수 시작일</strong>과 <strong>대회일</strong>을 아이폰 애플 캘린더·구글 캘린더·네이버 캘린더에 바로 추가할 수 있어요.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <a class="cal-btn" href="/rucl-races.ics" download="rucl-races.ics">📥 일정 파일 받기 (.ics)</a>
+        <button type="button" class="cal-btn" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); cursor:pointer;" onclick="copyCalUrl()">🔗 구독 링크 복사</button>
+      </div>
+      <p id="calCopyMsg" style="margin:8px 0 0; font-size:12.5px; color:var(--brand); display:none;"></p>
     </div>
     <div class="cal-card">
-      <h3>🔔 토스 미니앱(앱인토스) 푸시 알림</h3>
-      <p>접수 시작 전날 저녁 7시, 당일 아침 8시에 토스 푸시 알림을 보내는 구조예요. 브루마케팅 사업자로 <code>rucl.kr</code> 웹 배포 후 입점 신청하면 바로 연동할 수 있어요.</p>
-      <a class="cal-btn" style="background:var(--blue);" href="prompt:rucl.kr 도메인 연결하고 실제 Vercel 웹으로 배포 진행하자.">rucl.kr 실제 배포 진행</a>
+      <h3>🔔 접수 오픈 실시간 알림</h3>
+      <p>인기 마라톤 접수 오픈과 마감 임박 소식을 가장 빠르게 받아보세요. (카카오·토스 푸시 알림 연동 준비 중)</p>
+      <a class="cal-btn" style="background:var(--blue);" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">📸 @rucl.kr 팔로우 &amp; 알림 켜기</a>
     </div>
   </div>
 
@@ -3293,9 +3297,24 @@ function openModal(id) {
     <div class="m-row"><span class="m-k">참가비</span><span class="m-v">${r.fee}</span></div>
     <div class="m-row"><span class="m-k">규모 / 기념품</span><span class="m-v">${r.scale} · ${r.gift}</span></div>
   `;
-  const q = encodeURIComponent(r.place);
-  document.getElementById("mNaverMap").href = `https://map.naver.com/p/search/${q}`;
-  document.getElementById("mKakaoMap").href = `https://map.kakao.com/link/search/${q}`;
+  const cleanPlace = (p) => {
+    if (!p) return "";
+    if (/온라인|어디서나|미정/.test(p)) return "";
+    let s = p.replace(/\([^)]*\)/g, " ").replace(/\[[^\]]*\]/g, " ");
+    s = s.split(/[·\/,]/)[0];
+    s = s.replace(/출발|도착|골인|집결|개회식/g, " ").replace(/\s+/g, " ").trim();
+    return s;
+  };
+  const mapQuery = cleanPlace(r.place);
+  const mapRow = document.querySelector("#modalBg .map-row");
+  if (mapQuery) {
+    const q = encodeURIComponent(mapQuery);
+    document.getElementById("mNaverMap").href = `https://m.map.naver.com/search2/search.naver?query=${q}`;
+    document.getElementById("mKakaoMap").href = `https://m.map.kakao.com/actions/searchView?q=${q}`;
+    mapRow.style.display = "grid";
+  } else {
+    mapRow.style.display = "none";
+  }
   document.getElementById("mUrl").href = r.url;
   document.getElementById("mSaveBtn").textContent = isSaved(id) ? "★ 북마크됨" : "☆ 북마크";
 
@@ -3311,6 +3330,19 @@ function openModal(id) {
 
 function toggleModalSave() {
   if (modalRaceId) toggleSave(modalRaceId);
+}
+
+function copyCalUrl() {
+  const url = "https://rucl.kr/rucl-races.ics";
+  const msgEl = document.getElementById("calCopyMsg");
+  const show = (t) => { msgEl.textContent = t; msgEl.style.display = "block"; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      show("구독 링크를 복사했어요! 캘린더 앱의 '구독 캘린더 추가'에 붙여넣으세요.");
+    }).catch(() => show("복사 주소: " + url));
+  } else {
+    show("구독 주소: " + url);
+  }
 }
 function closeModal(e) {
   if (!e || e.target.id === "modalBg") {
