@@ -335,8 +335,8 @@
   .sec-badge.tba { background: var(--green); color: #fff; }
   .sec-h2 {
     font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(34px, 8.2vw, 48px); font-weight: 800;
-    line-height: 1.15; letter-spacing: -0.03em; margin: 4px 0 14px;
+    font-size: clamp(26px, 6.8vw, 44px); font-weight: 800;
+    line-height: 1.18; letter-spacing: -0.03em; margin: 4px 0 14px;
   }
 
   .list-box {
@@ -3609,11 +3609,11 @@ function renderHome() {
     ...openR
   ].slice(0, 2);
   document.getElementById("homeFeatured").innerHTML = featList.map(r => `
-    <div class="feat-card" onclick="openModal(${r.id})">
+    <div class="feat-card" onclick="openModal('${r.id}')">
       <div style="min-width:0;">
         <span class="feat-badge">${r.status === 'upcoming' ? '오픈 임박' : '접수중'} · ${r.dday}</span>
-        <h3 class="feat-title">${esc(r.name)}</h3>
-        <div class="feat-meta">${r.month.slice(2)}.${r.md.slice(3)}(${r.day}) · ${esc(r.region)} · ${esc(r.dist)}</div>
+        <h3 class="feat-title">${r.name}</h3>
+        <div class="feat-meta">${r.month.slice(2)}.${r.md.slice(3)}(${r.day}) · ${r.region} · ${r.dist}</div>
       </div>
       <span style="color:var(--brand);font-weight:800;font-size:18px;flex-shrink:0;">→</span>
     </div>
