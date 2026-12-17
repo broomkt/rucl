@@ -3823,7 +3823,16 @@ function openEditorialModal(kind, idx) {
     mUrl.textContent = "공식 페이지 / 기사 보기 ↗";
   }
   const rel = document.getElementById("mRelated");
-  if (rel) rel.innerHTML = "";
+  if (rel) {
+    const key = /트레일|살로몬|북촌|호카/.test(it.title + it.meta) ? "트레일" : /서울|성수|서촌|강남/.test(it.place) ? "서울" : "";
+    let list = RACES.filter(x => x.status !== "closed" && (!key || x.region === key || x.dist.includes(key) || x.name.includes(key))).slice(0, 2);
+    if (list.length < 2) list = RACES.filter(x => x.status === "open").slice(0, 2);
+    rel.innerHTML = list.map(x => `
+      <div class="rel-item" onclick="openModal('${x.id}')">
+        <span>${x.name}</span><span style="color:var(--ink-3)">${x.md}</span>
+      </div>
+    `).join("");
+  }
   const saveBtn = document.getElementById("mSaveBtn");
   if (saveBtn) saveBtn.style.display = "none";
   document.getElementById("modalBg").classList.add("open");
