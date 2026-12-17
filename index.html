@@ -496,21 +496,73 @@
   .hidden { display: none !important; }
   .empty { padding: 36px 16px; text-align: center; color: var(--ink-3); font-size: 14px; }
   .promo-banner {
-    margin: 22px 0 6px; padding: 26px 20px; border-radius: 20px;
-    text-align: center; border: 1px solid var(--line);
-    background: radial-gradient(circle at 20% 20%, rgba(29,40,244,0.08), transparent 60%),
-                radial-gradient(circle at 80% 80%, rgba(255,90,31,0.08), transparent 60%),
-                var(--surface);
+    margin: 0 calc(50% - 50vw); padding: 42px max(16px, calc(50vw - 50%));
+    text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: radial-gradient(circle at 18% 20%, rgba(29,40,244,0.12), transparent 55%),
+                radial-gradient(circle at 82% 80%, rgba(16,185,129,0.10), transparent 55%),
+                #f8fafc;
+  }
+  .promo-banner.bold-blue {
+    border: 0; color: #fff;
+    background-color: #1d28f4;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px),
+      linear-gradient(135deg, #1d28f4 0%, #2541fc 55%, #4338ca 100%);
+    background-size: 28px 28px, 28px 28px, 100% 100%;
+  }
+  .promo-banner.bold-blue .promo-pill {
+    background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.28); color: #fff;
+  }
+  .promo-banner.bold-blue .promo-tag {
+    background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); color: #fff;
+  }
+  .promo-banner.bold-blue .promo-cta {
+    background: #fff; color: #1d28f4;
   }
   .promo-banner.warm {
-    background: radial-gradient(circle at 15% 20%, rgba(255,90,31,0.11), transparent 60%),
-                radial-gradient(circle at 85% 85%, rgba(245,158,11,0.10), transparent 60%),
-                var(--surface);
+    background: radial-gradient(circle at 80% 15%, rgba(255,90,31,0.12), transparent 52%),
+                radial-gradient(circle at 15% 85%, rgba(245,158,11,0.14), transparent 52%),
+                #fffaf5;
   }
   .promo-banner.mint {
-    background: radial-gradient(circle at 20% 20%, rgba(16,185,129,0.11), transparent 60%),
-                radial-gradient(circle at 80% 80%, rgba(29,40,244,0.08), transparent 60%),
-                var(--surface);
+    background: radial-gradient(circle at 20% 20%, rgba(0,200,150,0.14), transparent 55%),
+                radial-gradient(circle at 85% 80%, rgba(59,130,246,0.10), transparent 55%),
+                #f2fcf9;
+  }
+  .promo-banner.dark-mag {
+    border: 0; color: #fff;
+    background: radial-gradient(circle at 20% 20%, rgba(29,40,244,0.28), transparent 55%),
+                linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  }
+  .promo-banner.dark-mag .promo-pill {
+    background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); color: #fff;
+  }
+  .promo-banner.dark-mag .promo-tag {
+    background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.18); color: #e2e8f0;
+  }
+  .promo-banner.dark-mag .promo-cta {
+    background: #fff; color: #0f172a;
+  }
+  .sec-tint-blue {
+    margin: 0 calc(50% - 50vw); padding: 32px max(16px, calc(50vw - 50%));
+    background: linear-gradient(180deg, #f3f6ff 0%, #ffffff 100%);
+    border-top: 1px solid var(--line);
+  }
+  .sec-tint-mint {
+    margin: 0 calc(50% - 50vw); padding: 32px max(16px, calc(50vw - 50%));
+    background: linear-gradient(180deg, #ecfdf7 0%, #f9fefc 100%);
+    border-top: 1px solid var(--line);
+  }
+  .sec-tint-slate {
+    margin: 0 calc(50% - 50vw); padding: 32px max(16px, calc(50vw - 50%));
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border-top: 1px solid var(--line);
+  }
+  .sec-tint-indigo {
+    margin: 0 calc(50% - 50vw); padding: 32px max(16px, calc(50vw - 50%));
+    background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
+    border-top: 1px solid var(--line);
   }
   .promo-pill {
     display: inline-flex; align-items: center; gap: 5px;
@@ -654,7 +706,7 @@
       </div>
     </section>
 
-    <section class="section-block" style="margin-top:20px;">
+    <section class="section-block sec-tint-blue" style="margin-top:20px;">
       <span class="sec-badge open" style="background:var(--ink);">하이브리드</span>
       <h2 class="sec-h2">요즘 러너들이 열광하는,<br>하이록스 · 하이브리드 레이스</h2>
       <form class="hero-search" style="margin-bottom:14px;" onsubmit="onHyroxSearch(event)">
@@ -668,7 +720,7 @@
       </div>
     </section>
 
-    <section class="section-block" style="margin-top:24px;">
+    <section class="section-block sec-tint-mint">
       <span class="sec-badge upcoming" style="background:#00C896;color:#fff;">세션 · 팝업</span>
       <h2 class="sec-h2">이번 주 달려볼 만한,<br>러닝 세션 · 팝업 행사</h2>
       <div class="list-box">
@@ -677,7 +729,7 @@
       </div>
     </section>
 
-    <section class="section-block" style="margin-top:24px;">
+    <section class="section-block sec-tint-slate">
       <span class="sec-badge open" style="background:var(--brand);">러닝 기어</span>
       <h2 class="sec-h2">러너들이 주목하는,<br>러닝화 · 신상 제품 이슈</h2>
       <div class="list-box">
@@ -686,7 +738,7 @@
       </div>
     </section>
 
-    <section class="section-block" id="crewSection" style="margin-top:24px;">
+    <section class="section-block sec-tint-indigo" id="crewSection">
       <span class="sec-badge open" style="background:#4f46e5;">러닝 크루</span>
       <h2 class="sec-h2">내 동네에서 함께 뛰는,<br>지역별 러닝 크루 · 인스타</h2>
       <div class="chips" id="crewRegionChips" style="padding:0 0 12px;"></div>
@@ -713,7 +765,7 @@
       </div>
     </section>
 
-    <div class="promo-banner warm">
+    <div class="promo-banner bold-blue">
       <div class="promo-pill">📸 RUCL INSTAGRAM</div>
       <h3>인스타그램에서도 만나요!</h3>
       <div class="promo-tags">
@@ -760,14 +812,14 @@
       </div>
     </section>
 
-    <div class="promo-banner warm">
+    <div class="promo-banner dark-mag">
       <div class="promo-pill">🔔 RUCL MAGAZINE</div>
       <h3>러닝 소식을 놓치지 마세요!</h3>
       <div class="promo-tags">
         <span class="promo-tag">📅 새로운 대회 일정</span>
         <span class="promo-tag">👟 러닝화·트렌드</span>
       </div>
-      <a class="promo-cta dark" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">러클 매거진 보기 →</a>
+      <a class="promo-cta" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">러클 매거진 보기 →</a>
     </div>
 
     <footer class="site-footer">
