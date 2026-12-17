@@ -201,63 +201,73 @@
   }
   .hero-badge {
     display: inline-flex; align-items: center; gap: 6px;
-    border: 1px solid var(--brand); background: var(--brand-soft);
+    border: 1px solid var(--line); background: var(--surface);
     padding: 6px 13px; border-radius: 999px;
-    font-size: 13px; font-weight: 700; color: var(--brand);
-    margin-bottom: 12px;
+    font-size: 13px; font-weight: 600; color: var(--ink-2);
+    margin-bottom: 14px;
   }
   .hero-title {
     font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(32px, 7.6vw, 64px);
-    line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.03em; font-weight: 700;
-  }
-  .hero-subcopy {
-    font-size: 15px; color: var(--ink-2); margin: 0 0 18px; line-height: 1.45;
+    font-size: clamp(36px, 8.8vw, 68px);
+    line-height: 1.12; margin: 0 0 22px; letter-spacing: -0.03em; font-weight: 700;
   }
   .hero-search {
-    display: flex; align-items: center; gap: 8px;
-    border: 2px solid var(--brand); background: var(--surface);
-    border-radius: 999px; padding: 6px 6px 6px 16px;
-    max-width: 500px;
+    display: flex; align-items: center; gap: 10px;
+    border: 1.5px solid var(--brand); background: var(--surface);
+    border-radius: 999px; padding: 6px 6px 6px 18px;
+    max-width: 500px; box-shadow: 0 4px 16px rgba(29,40,244,0.08);
   }
   .hero-search input {
     border: 0; outline: 0; background: transparent; color: var(--ink);
-    font-family: inherit; font-size: 15.5px; flex: 1; min-width: 0;
+    font-family: inherit; font-size: 15px; flex: 1; min-width: 0;
   }
   .hero-search button {
     border: 0; background: var(--brand); color: #fff;
-    border-radius: 999px; padding: 10px 18px; font-family: inherit;
-    font-size: 14px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    border-radius: 50%; width: 42px; height: 42px; font-family: inherit;
+    font-size: 18px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
   }
 
   /* Live Dashboard Card (Runzoa exact layout) */
   .live-card {
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: 20px;
     overflow: hidden;
     background: var(--surface);
     box-shadow: var(--shadow);
   }
   .live-head {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 16px; border-bottom: 1px solid var(--line);
+    padding: 14px 18px; border-bottom: 1px solid var(--line);
   }
   .live-brand {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 800; font-size: 18px; color: var(--brand); letter-spacing: 0.03em;
+    font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-weight: 800; font-size: 17px; color: var(--brand); letter-spacing: 0.01em;
   }
-  .live-date { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-3); }
+  .live-date { font-family: 'Pretendard Variable', sans-serif; font-size: 13px; color: var(--ink-3); font-weight: 500; }
   .live-grid2 {
     display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line);
   }
   .live-cell {
     background: var(--surface); padding: 16px; cursor: pointer;
-    display: flex; flex-direction: column; justify-content: space-between; min-height: 112px;
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 142px;
   }
   .live-cell.brand-cell { background: var(--brand); color: #fff; }
-  .live-cell-top { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; }
-  .live-cell-num { font-family: 'Barlow Condensed', monospace; font-size: 46px; font-weight: 900; line-height: 0.96; margin-top: 8px; letter-spacing: -0.02em; }
-  .live-cell-num small { font-size: 16px; font-weight: 600; margin-left: 3px; opacity: 0.78; }
+  .live-cell-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .live-ico {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--brand-soft); color: var(--brand); font-size: 15px;
+  }
+  .brand-cell .live-ico { background: rgba(255,255,255,0.22); color: #fff; }
+  .live-pill {
+    background: #fff; color: var(--brand); font-size: 11.5px; font-weight: 800;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .live-cell-label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .brand-cell .live-cell-label { color: rgba(255,255,255,0.88); }
+  .live-cell-num { font-family: 'Pretendard Variable', sans-serif; font-size: 44px; font-weight: 700; line-height: 1.05; margin-top: 4px; letter-spacing: -0.03em; }
+  .live-cell-num small { font-size: 15px; font-weight: 600; margin-left: 3px; opacity: 0.78; }
   .live-subrow {
     display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
     background: var(--line); border-top: 1px solid var(--line);
@@ -265,16 +275,22 @@
   .live-subcell {
     background: var(--surface); padding: 13px 12px; cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 6px;
-    font-size: 14px; font-weight: 600; color: var(--ink-2);
+    font-size: 13.5px; font-weight: 600; color: var(--ink-2);
   }
-  .live-subcell strong { color: var(--ink); font-family: 'Barlow Condensed', 'JetBrains Mono', monospace; font-size: 22px; font-weight: 800; margin-left: 4px; }
+  .live-subcell strong { color: var(--ink); font-family: 'Pretendard Variable', sans-serif; font-size: 16px; font-weight: 800; margin-left: 2px; }
   .live-banner {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 13px 16px; border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 16px; border-top: 1px solid var(--line);
     text-decoration: none; color: var(--ink); font-size: 14px; cursor: pointer;
   }
-  .live-banner b { display: block; font-size: 14.5px; }
-  .live-banner span { display: block; font-size: 12.5px; color: var(--ink-3); }
+  .live-banner-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .live-banner-ico {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--brand-soft); font-size: 16px;
+  }
+  .live-banner b { display: block; font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .live-banner span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
 
   /* Section Blocks */
   .section-block { padding: 20px 0 8px; }
@@ -554,12 +570,12 @@
   <div id="viewHome">
     <section class="hero">
       <div>
-        <div class="hero-badge">🔥 3분 컷 인기 마라톤, 또 놓치셨나요?</div>
+        <div class="hero-badge">✨ 마라톤 여정을 위한 완벽한 캘린더</div>
         <h1 class="hero-title">접수 3분 컷 마라톤,<br>오픈 전 가장 먼저<br>여기서 확인하세요.</h1>
-        <p class="hero-subcopy">접수 중·오픈 임박·추가접수까지, 러너들이 매일 먼저 켜는 전국 마라톤 캘린더</p>
         <form class="hero-search" onsubmit="onHeroSearch(event)">
+          <span style="color:var(--ink-3);font-size:16px;flex-shrink:0;">🔍</span>
           <input id="heroQuery" type="search" placeholder="대회명, 지역(서울·부산), 10KM 검색">
-          <button type="submit">대회 찾기</button>
+          <button type="submit" aria-label="대회 찾기">→</button>
         </form>
       </div>
 
@@ -570,24 +586,36 @@
         </div>
         <div class="live-grid2">
           <div class="live-cell" onclick="goTab('all')">
-            <div class="live-cell-top"><span>현재 확인 가능한 대회</span><span>→</span></div>
-            <div class="live-cell-num" id="liveAll">0<small>개</small></div>
+            <div class="live-cell-top"><span class="live-ico">🚩</span><span style="color:var(--ink-3);font-weight:700;">→</span></div>
+            <div>
+              <div class="live-cell-label">현재 확인 가능한 대회</div>
+              <div class="live-cell-num" id="liveAll">0<small>개</small></div>
+            </div>
           </div>
           <div class="live-cell brand-cell" onclick="goTab('open')">
-            <div class="live-cell-top"><span>지금 접수 중인 대회</span><span>접수중 →</span></div>
-            <div class="live-cell-num" id="liveOpen">0<small>개</small></div>
+            <div class="live-cell-top"><span class="live-ico">📅</span><span class="live-pill">접수중 →</span></div>
+            <div>
+              <div class="live-cell-label">지금 접수 중인 대회</div>
+              <div class="live-cell-num" id="liveOpen">0<small>개</small></div>
+            </div>
           </div>
         </div>
         <div class="live-subrow">
-          <div class="live-subcell" onclick="goTab('upcoming')"><span>접수 예정</span><strong id="liveUp">0</strong></div>
-          <div class="live-subcell" onclick="goTab('tba')"><span>접수 미정</span><strong id="liveTba">0</strong></div>
+          <div class="live-subcell" onclick="goTab('upcoming')"><span>⏰ 접수 예정</span><strong id="liveUp">0</strong></div>
+          <div class="live-subcell" onclick="goTab('tba')"><span>🗓️ 접수 미정</span><strong id="liveTba">0</strong></div>
         </div>
         <a class="live-banner" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">
-          <div><b>새로운 대회 소식, 러클 인스타그램에서 만나요</b><span>@rucl.kr · 접수 오픈 알림 &amp; 러닝 소식</span></div>
-          <span>→</span>
+          <div class="live-banner-left">
+            <span class="live-banner-ico">📸</span>
+            <div><b>새로운 대회 소식, 인스타그램에서 만나요</b><span>@rucl.kr · 접수 오픈 알림 &amp; 러닝 소식</span></div>
+          </div>
+          <span style="color:var(--ink-3);">→</span>
         </a>
-        <div class="live-banner" onclick="goTab('calendar')" style="background:var(--blue-soft);">
-          <div><b style="color:var(--blue);">접수일 놓치지 않게 캘린더·알림 받기</b><span>네이버 공유 캘린더 &amp; 카카오·토스 연동 안내</span></div>
+        <div class="live-banner" onclick="goTab('calendar')">
+          <div class="live-banner-left">
+            <span class="live-banner-ico" style="background:var(--blue-soft);">📅</span>
+            <div><b>대회 일정을 내 캘린더에 바로 담으세요</b><span>아이폰·구글·네이버 캘린더(.ics) 지원</span></div>
+          </div>
           <span style="color:var(--blue);">→</span>
         </div>
       </div>
