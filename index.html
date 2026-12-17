@@ -363,20 +363,21 @@
     display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line);
   }
   .race-item {
-    background: var(--surface); padding: 14px 16px;
-    display: flex; align-items: center; gap: 14px; cursor: pointer;
-    min-width: 0;
+    background: var(--surface); padding: 14px 14px;
+    display: flex; align-items: center; gap: 12px; cursor: pointer;
+    min-width: 0; overflow: hidden;
   }
   .race-item:active { background: var(--surface-2); }
   .r-date {
-    width: 60px; flex-shrink: 0; text-align: center;
-    border-right: 1px solid var(--line); padding-right: 14px;
+    width: 82px; flex-shrink: 0; text-align: center;
+    border-right: 1px solid var(--line); padding-right: 12px;
+    overflow: hidden;
   }
-  .r-md { font-family: 'Pretendard Variable', 'Pretendard', sans-serif; font-size: 21px; font-weight: 700; display: block; line-height: 1.2; letter-spacing: -0.02em; }
+  .r-md { font-family: 'Pretendard Variable', 'Pretendard', sans-serif; font-size: 17px; font-weight: 700; display: block; line-height: 1.25; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .r-md.open { color: var(--brand); }
   .r-md.upcoming { color: var(--blue); }
   .r-md.tba { color: var(--green); }
-  .r-day { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+  .r-day { font-size: 11.5px; color: var(--ink-3); font-weight: 500; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
   .r-body { flex: 1; min-width: 0; }
   .r-top { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; min-width: 0; }
   .tag {
@@ -1210,7 +1211,7 @@ function renderHomeCrews() {
     return `
       <div class="race-item" onclick="openCrewModal(${idx})">
         <div class="r-date">
-          <span class="r-md" style="font-size:18px;white-space:nowrap;color:#4f46e5;">${c.region}</span>
+          <span class="r-md" style="font-size:15.5px;color:#4f46e5;">${c.region}</span>
           <span class="r-day" style="white-space:nowrap;">${c.day}</span>
         </div>
         <div class="r-body">
