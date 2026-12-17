@@ -586,9 +586,13 @@
         <h1 class="hero-title">인기 마라톤 접수,<br>오픈 전에 가장 먼저<br>챙겨주는 러클.</h1>
         <form class="hero-search" onsubmit="onHeroSearch(event)">
           <span style="color:var(--ink-3);font-size:16px;flex-shrink:0;">🔍</span>
-          <input id="heroQuery" type="search" placeholder="대회명, 하이록스, 지역(서울·부산), 10KM 검색">
+          <input id="heroQuery" type="search" placeholder="대회명, 하이록스, 지역(서울·부산), 10KM 검색" oninput="renderHeroLiveSearch()">
           <button type="submit" aria-label="대회 찾기">→</button>
         </form>
+        <div id="heroLiveResult" class="list-box hidden" style="margin-top:12px;">
+          <div class="list-bar"><span>검색 결과 <strong id="heroLiveCnt">0개</strong></span><button type="button" class="list-more" onclick="onHeroSearch(new Event('submit'))">전체 화면으로 →</button></div>
+          <div class="race-grid" id="heroLiveGrid"></div>
+        </div>
         <div class="hero-quick">
           <button type="button" class="qchip hyrox" onclick="goQuick('all','하이록스')">🏋️ 하이록스 · 로어그릿</button>
           <button type="button" class="qchip" onclick="goQuick('서울','all')">서울</button>
@@ -645,7 +649,7 @@
       <h2 class="sec-h2">이제는 하이브리드!<br>하이록스</h2>
       <form class="hero-search" style="margin-bottom:14px;" onsubmit="onHyroxSearch(event)">
         <span style="color:var(--ink-3);font-size:16px;flex-shrink:0;">🔍</span>
-        <input id="hyroxQuery" type="search" placeholder="하이록스, 로어그릿, 인천, 홍콩, 오사카 검색">
+        <input id="hyroxQuery" type="search" placeholder="하이록스, 로어그릿, 인천, 홍콩, 오사카 검색" oninput="renderHomeHyrox()">
         <button type="submit" aria-label="하이록스 검색">→</button>
       </form>
       <div class="list-box">
@@ -3618,12 +3622,43 @@ function renderHome() {
   document.getElementById("homeOpenGrid").innerHTML = openR.slice(0, 6).map(renderCard).join("");
   document.getElementById("homeUpGrid").innerHTML = upR.slice(0, 6).map(renderCard).join("");
   document.getElementById("homeTbaGrid").innerHTML = tbaR.slice(0, 4).map(renderCard).join("");
-  const hyroxR = RACES.filter(r => /하이록스|hyrox|로어그릿|ror grit|어반웨이브|urban wave|하이브리드/i.test(`${r.dist} ${r.name}`));
-  document.getElementById("homeHyroxCnt").textContent = `${hyroxR.length}개`;
-  document.getElementById("homeHyroxGrid").innerHTML = hyroxR.slice(0, 4).map(renderCard).join("");
+  renderHomeHyrox();
   const decR = RACES.filter(r => r.month === "2026.12" && r.status !== "closed");
   document.getElementById("homeDecCnt").textContent = `${decR.length}개`;
   document.getElementById("homeDecGrid").innerHTML = decR.slice(0, 4).map(renderCard).join("");
+}
+
+function renderHeroLiveSearch() {
+  const q = document.getElementById("heroQuery").value.trim().toLowerCase();
+  const box = document.getElementById("heroLiveResult");
+  if (!q) { box.classList.add("hidden"); return; }
+  const tokens = q.split(/\s+/);
+  const found = RACES.filter(r => {
+    const hay = `${r.name} ${r.region} ${r.place} ${r.dist} ${r.reg}`.toLowerCase();
+    return tokens.every(t => hay.includes(t));
+  });
+  document.getElementById("heroLiveCnt").textContent = `${found.length}개`;
+  document.getElementById("heroLiveGrid").innerHTML = found.length
+    ? found.slice(0, 6).map(renderCard).join("")
+    : `<div class="empty">검색 결과가 없어요.</div>`;
+  box.classList.remove("hidden");
+}
+
+function renderHomeHyrox() {
+  const q = (document.getElementById("hyroxQuery")?.value || "").trim().toLowerCase();
+  const tokens = q ? q.split(/\s+/) : [];
+  const hyroxR = RACES.filter(r => {
+    if (!/하이록스|hyrox|로어그릿|ror grit|어반웨이브|urban wave|하이브리드/i.test(`${r.dist} ${r.name}`)) return false;
+    if (tokens.length) {
+      const hay = `${r.name} ${r.region} ${r.place} ${r.dist} ${r.reg}`.toLowerCase();
+      if (!tokens.every(t => hay.includes(t))) return false;
+    }
+    return true;
+  });
+  document.getElementById("homeHyroxCnt").textContent = `${hyroxR.length}개`;
+  document.getElementById("homeHyroxGrid").innerHTML = hyroxR.length
+    ? (q ? hyroxR : hyroxR.slice(0, 4)).map(renderCard).join("")
+    : `<div class="empty">일치하는 하이록스·로어그릿 대회가 없어요.</div>`;
 }
 
 function goQuick(region, dist) {
