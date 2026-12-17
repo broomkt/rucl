@@ -3657,8 +3657,8 @@ function renderHome() {
 const SESSIONS = [
   {
     badge: "팝업 · ~12.23",
-    date: "12.03~23",
-    sub: "매일 11~21시",
+    date: "~12.23",
+    sub: "11~21시",
     title: "무신사 런 서울숲 '윈터 러닝 세일' 팝업",
     place: "서울 성수 서울숲2길 22-1",
     meta: "나이키·아디다스·호카·노말 최대 70% 할인",
@@ -3667,8 +3667,8 @@ const SESSIONS = [
   },
   {
     badge: "무료 시착",
-    date: "12월 상시",
-    sub: "11~18시",
+    date: "12월",
+    sub: "상시 11~18시",
     title: "아디다스 퍼포먼스 서촌 '러닝화 렌탈'",
     place: "서울 종로구 자하문로 10길 7",
     meta: "아디오스 프로 5 · 하이퍼부스트 2시간 대여",
@@ -3677,7 +3677,7 @@ const SESSIONS = [
   },
   {
     badge: "신규 오픈",
-    date: "12월 오픈",
+    date: "12월",
     sub: "국내 1호",
     title: "온(On) 도산 플래그십 스토어",
     place: "서울 강남구 압구정 도산공원",
@@ -3687,7 +3687,7 @@ const SESSIONS = [
   },
   {
     badge: "팝업",
-    date: "12월 진행",
+    date: "12월",
     sub: "강남점",
     title: "나이키 × 갸쿠소우 2025 윈터 컬렉션 팝업",
     place: "서울 강남구 나이키 강남점",
@@ -3697,7 +3697,7 @@ const SESSIONS = [
   },
   {
     badge: "트레일 거점",
-    date: "상시 운영",
+    date: "상시",
     sub: "북촌·서촌",
     title: "나이키 ACG 북촌 마루 & 살로몬 인왕산 세션",
     place: "서울 종로구 북촌 · 서촌",
@@ -3731,7 +3731,7 @@ const GEAR_ISSUES = [
   {
     badge: "국내 출시",
     date: "12월",
-    sub: "199,000원대",
+    sub: "199,000원",
     title: "아디다스 아디제로 EVO SL 2",
     place: "국내 온·오프라인",
     meta: "데일리 템포·경량 트레이너 후속작",
@@ -3740,7 +3740,7 @@ const GEAR_ISSUES = [
   },
   {
     badge: "2027 신작",
-    date: "TRE 2026",
+    date: "2027",
     sub: "14종 공개",
     title: "호카(HOKA) 2027 신제품 14종 라인업",
     place: "글로벌 러닝 박람회 공개",
@@ -3750,7 +3750,7 @@ const GEAR_ISSUES = [
   },
   {
     badge: "차세대 레이서",
-    date: "TRE 2026",
+    date: "2027",
     sub: "라이트스프레이",
     title: "온(On) LightSpray Cloudboom Volt",
     place: "온 차세대 레이싱화",
@@ -3768,8 +3768,8 @@ function renderHomeEditorial() {
     sGrid.innerHTML = SESSIONS.map((it, i) => `
       <div class="race-item" onclick="openEditorialModal('session', ${i})">
         <div class="r-date">
-          <span class="r-md upcoming" style="font-size:18px;">${it.date}</span>
-          <span class="r-day">${it.sub}</span>
+          <span class="r-md upcoming" style="font-size:21px;white-space:nowrap;">${it.date}</span>
+          <span class="r-day" style="white-space:nowrap;">${it.sub}</span>
         </div>
         <div class="r-body">
           <div class="r-top">
@@ -3778,7 +3778,7 @@ function renderHomeEditorial() {
           </div>
           <div class="r-meta"><span>📍 ${it.place}</span><span style="overflow:hidden;text-overflow:ellipsis;">✨ ${it.meta}</span></div>
         </div>
-        <span style="color:var(--ink-3);font-weight:700;font-size:16px;">→</span>
+        <span style="color:var(--ink-3);font-weight:700;font-size:16px;flex-shrink:0;">→</span>
       </div>
     `).join("");
   }
@@ -3787,8 +3787,8 @@ function renderHomeEditorial() {
     gGrid.innerHTML = GEAR_ISSUES.map((it, i) => `
       <div class="race-item" onclick="openEditorialModal('gear', ${i})">
         <div class="r-date">
-          <span class="r-md open" style="font-size:18px;">${it.date}</span>
-          <span class="r-day">${it.sub}</span>
+          <span class="r-md open" style="font-size:21px;white-space:nowrap;">${it.date}</span>
+          <span class="r-day" style="white-space:nowrap;">${it.sub}</span>
         </div>
         <div class="r-body">
           <div class="r-top">
@@ -3797,7 +3797,7 @@ function renderHomeEditorial() {
           </div>
           <div class="r-meta"><span>🏷️ ${it.place}</span><span style="overflow:hidden;text-overflow:ellipsis;">👟 ${it.meta}</span></div>
         </div>
-        <span style="color:var(--ink-3);font-weight:700;font-size:16px;">→</span>
+        <span style="color:var(--ink-3);font-weight:700;font-size:16px;flex-shrink:0;">→</span>
       </div>
     `).join("");
   }
