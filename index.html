@@ -93,6 +93,49 @@
     border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700;
     cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
   }
+  .header-actions { display: inline-flex; align-items: center; gap: 6px; }
+  .menu-btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 999px; width: 34px; height: 32px;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px; font-weight: 700;
+  }
+  .drawer-bg {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(3px);
+    display: none; justify-content: flex-end;
+  }
+  .drawer-bg.open { display: flex; }
+  .drawer-panel {
+    width: min(300px, 82vw); height: 100%;
+    background: var(--surface); color: var(--ink);
+    padding: calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 6px;
+    overflow-y: auto; box-shadow: -8px 0 28px rgba(0,0,0,0.16);
+  }
+  .drawer-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 12px; margin-bottom: 6px; border-bottom: 1px solid var(--line);
+  }
+  .drawer-title { font-size: 17px; font-weight: 900; color: var(--brand); letter-spacing: -0.02em; }
+  .drawer-close {
+    border: 0; background: var(--surface-2); color: var(--ink);
+    width: 32px; height: 32px; border-radius: 999px; font-size: 16px; cursor: pointer;
+  }
+  .drawer-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 12px; border-radius: 12px; border: 0;
+    background: transparent; color: var(--ink); font-family: inherit;
+    font-size: 15px; font-weight: 700; cursor: pointer; text-align: left; text-decoration: none;
+  }
+  .drawer-item:hover, .drawer-item.active { background: var(--brand-soft); color: var(--brand); }
+  .drawer-cnt {
+    font-size: 12px; font-weight: 800; color: var(--ink-2);
+    background: var(--surface-2); padding: 2px 8px; border-radius: 999px;
+  }
+  .drawer-item.active .drawer-cnt { background: var(--brand); color: #fff; }
+  .drawer-div { height: 1px; background: var(--line); margin: 6px 0; }
   .nav-tabs {
     display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
     padding-bottom: 8px; min-width: 0;
@@ -423,7 +466,10 @@
   <div class="header-inner">
     <div class="header-top">
       <div class="logo" onclick="goTab('home')">RUCL</div>
-      <button class="saved-pill" onclick="goTab('saved')">★ 북마크 <span id="topSavedCnt">0</span></button>
+      <div class="header-actions">
+        <button class="saved-pill" onclick="goTab('saved')">★ 북마크 <span id="topSavedCnt">0</span></button>
+        <button class="menu-btn" aria-label="목차 열기" onclick="openDrawer()">☰</button>
+      </div>
     </div>
     <nav class="nav-tabs" id="navTabs">
       <button class="nav-tab active" data-tab="home" onclick="goTab('home')">홈</button>
@@ -3357,8 +3403,59 @@ function refreshAll() {
   if (!document.getElementById("viewList").classList.contains("hidden")) renderList();
 }
 
+function openDrawer() {
+  const counts = {
+    all: RACES.length,
+    open: RACES.filter(r => r.status === "open").length,
+    upcoming: RACES.filter(r => r.status === "upcoming").length,
+    tba: RACES.filter(r => r.status === "tba").length,
+    saved: RACES.filter(r => isSaved(r.id)).length,
+  };
+  document.getElementById("dCntAll").textContent = counts.all;
+  document.getElementById("dCntOpen").textContent = counts.open;
+  document.getElementById("dCntUp").textContent = counts.upcoming;
+  document.getElementById("dCntTba").textContent = counts.tba;
+  document.getElementById("dCntSaved").textContent = counts.saved;
+  document.querySelectorAll(".drawer-item[data-tab]").forEach(el => {
+    el.classList.toggle("active", el.dataset.tab === currentTab);
+  });
+  document.getElementById("drawerBg").classList.add("open");
+}
+
+function closeDrawer(e) {
+  if (!e || e.target.id === "drawerBg") {
+    document.getElementById("drawerBg").classList.remove("open");
+  }
+}
+
+function drawerGo(tab) {
+  closeDrawer();
+  goTab(tab);
+}
+
 refreshAll();
 renderBio();
 </script>
+
+<div class="drawer-bg" id="drawerBg" onclick="closeDrawer(event)">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <span class="drawer-title">RUCL 목차</span>
+      <button class="drawer-close" aria-label="닫기" onclick="closeDrawer()">✕</button>
+    </div>
+    <button class="drawer-item" data-tab="home" onclick="drawerGo('home')"><span>🏠 홈</span></button>
+    <button class="drawer-item" data-tab="all" onclick="drawerGo('all')"><span>📋 전체 대회일정</span><span class="drawer-cnt" id="dCntAll">0</span></button>
+    <button class="drawer-item" data-tab="open" onclick="drawerGo('open')"><span>🔥 지금 접수중</span><span class="drawer-cnt" id="dCntOpen">0</span></button>
+    <button class="drawer-item" data-tab="upcoming" onclick="drawerGo('upcoming')"><span>⏰ 접수 예정</span><span class="drawer-cnt" id="dCntUp">0</span></button>
+    <button class="drawer-item" data-tab="tba" onclick="drawerGo('tba')"><span>🗓️ 접수 미정</span><span class="drawer-cnt" id="dCntTba">0</span></button>
+    <button class="drawer-item" data-tab="monthly" onclick="drawerGo('monthly')"><span>📆 월별 보기</span></button>
+    <div class="drawer-div"></div>
+    <button class="drawer-item" data-tab="calendar" onclick="drawerGo('calendar')"><span>📥 내 캘린더 추가 (.ics)</span></button>
+    <button class="drawer-item" data-tab="bio" onclick="drawerGo('bio')"><span>🔗 바이오 링크</span></button>
+    <button class="drawer-item" data-tab="saved" onclick="drawerGo('saved')"><span>★ 내 북마크</span><span class="drawer-cnt" id="dCntSaved">0</span></button>
+    <div class="drawer-div"></div>
+    <a class="drawer-item" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener"><span>📸 @rucl.kr 인스타그램</span><span style="font-size:12px; color:var(--ink-3);">↗</span></a>
+  </div>
+</div>
 </body>
 </html>
