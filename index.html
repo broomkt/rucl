@@ -3815,11 +3815,17 @@ function openEditorialModal(kind, idx) {
     <div class="m-row"><span class="m-k">장소 / 채널</span><span class="m-v">${it.place}</span></div>
     <div class="m-row"><span class="m-k">핵심 포인트</span><span class="m-v">${it.meta}</span></div>
   `;
-  const mapRow = document.getElementById("mMapRow");
-  if (mapRow) mapRow.classList.add("hidden");
-  document.getElementById("mLink").href = it.url;
-  document.getElementById("mLink").textContent = "공식 페이지 / 기사 보기 ↗";
-  document.getElementById("mSaveBtn").classList.add("hidden");
+  const mapRow = document.querySelector("#modalBg .map-row");
+  if (mapRow) mapRow.style.display = "none";
+  const mUrl = document.getElementById("mUrl");
+  if (mUrl) {
+    mUrl.href = it.url;
+    mUrl.textContent = "공식 페이지 / 기사 보기 ↗";
+  }
+  const rel = document.getElementById("mRelated");
+  if (rel) rel.innerHTML = "";
+  const saveBtn = document.getElementById("mSaveBtn");
+  if (saveBtn) saveBtn.style.display = "none";
   document.getElementById("modalBg").classList.add("open");
 }
 
@@ -3973,8 +3979,10 @@ function openModal(id) {
   const r = RACES.find(x => x.id === id);
   if (!r) return;
   modalRaceId = id;
-  document.getElementById("mSaveBtn").classList.remove("hidden");
-  document.getElementById("mLink").textContent = "공식 페이지 바로가기 ↗";
+  const saveBtn = document.getElementById("mSaveBtn");
+  if (saveBtn) saveBtn.style.display = "";
+  const mUrl = document.getElementById("mUrl");
+  if (mUrl) mUrl.textContent = "공식 페이지 바로가기 ↗";
   const label = r.status === "open" ? "접수중" : r.status === "upcoming" ? "접수예정" : "접수미정";
   document.getElementById("mBadges").innerHTML = `<span class="tag ${r.status}">${label}</span><span class="tag dday">${r.dday}</span>`;
   document.getElementById("mTitle").textContent = r.name;
