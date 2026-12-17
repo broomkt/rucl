@@ -715,20 +715,6 @@
       </div>
     </section>
 
-    <section class="section-block sec-tint-blue">
-      <span class="sec-badge open" style="background:var(--ink);">하이브리드</span>
-      <h2 class="sec-h2">요즘 러너들이 열광하는,<br>하이록스 · 하이브리드 레이스</h2>
-      <form class="hero-search" style="margin-bottom:14px;" onsubmit="onHyroxSearch(event)">
-        <span style="color:var(--ink-3);font-size:16px;flex-shrink:0;">🔍</span>
-        <input id="hyroxQuery" type="search" placeholder="하이록스, 로어그릿, 인천, 홍콩, 오사카 검색" oninput="renderHomeHyrox()">
-        <button type="submit" aria-label="하이록스 검색">→</button>
-      </form>
-      <div class="list-box">
-        <div class="list-bar"><span>국내·아시아 하이록스 &amp; 로어그릿 <strong id="homeHyroxCnt">0개</strong></span><button class="list-more" onclick="goQuick('all','하이록스')">전체보기 →</button></div>
-        <div class="race-grid" id="homeHyroxGrid"></div>
-      </div>
-    </section>
-
     <section class="section-block">
       <span class="sec-badge open">접수중</span>
       <h2 class="sec-h2">지금 접수 중인<br>마라톤 대회를 확인하세요!</h2>
@@ -736,42 +722,6 @@
         <div class="list-bar"><span>2026.12.17 기준 접수 중 <strong id="homeOpenCnt">0개</strong></span><button class="list-more" onclick="goTab('open')">전체보기 →</button></div>
         <div class="race-grid" id="homeOpenGrid"></div>
       </div>
-    </section>
-
-    <section class="section-block sec-tint-mint">
-      <span class="sec-badge upcoming" style="background:#00C896;color:#fff;">세션 · 팝업</span>
-      <h2 class="sec-h2">이번 주 달려볼 만한,<br>러닝 세션 · 팝업 행사</h2>
-      <div class="list-box">
-        <div class="list-bar"><span>서울·성수·서촌 러닝 스팟 &amp; 체험 <strong id="homeSessionCnt">0건</strong></span></div>
-        <div class="race-grid" id="homeSessionGrid"></div>
-      </div>
-    </section>
-
-    <section class="section-block sec-tint-slate">
-      <span class="sec-badge open" style="background:var(--brand);">러닝 기어</span>
-      <h2 class="sec-h2">러너들이 주목하는,<br>러닝화 · 신상 제품 이슈</h2>
-      <div class="list-box">
-        <div class="list-bar"><span>2026.12 최신 발매 &amp; 신작 <strong id="homeGearCnt">0건</strong></span></div>
-        <div class="race-grid" id="homeGearGrid"></div>
-      </div>
-    </section>
-
-    <section class="section-block sec-tint-indigo" id="crewSection">
-      <span class="sec-badge open" style="background:#4f46e5;">러닝 크루</span>
-      <h2 class="sec-h2">내 동네에서 함께 뛰는,<br>지역별 러닝 크루 · 인스타</h2>
-      <div class="chips" id="crewRegionChips" style="padding:0 0 12px;"></div>
-      <div class="list-box">
-        <div class="list-bar"><span>공식 인스타 연동 크루 <strong id="homeCrewCnt">0곳</strong></span><span style="font-size:11.5px;color:var(--ink-3);">누르면 인스타로 연결</span></div>
-        <div class="race-grid" id="homeCrewGrid"></div>
-      </div>
-    </section>
-
-    <section class="section-block" style="margin-top:16px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <span style="font-size:13px;font-weight:800;color:var(--brand);">📌 RUCL PICK · 주목해야 할 대회</span>
-        <span style="font-size:11.5px;color:var(--ink-3);">상단 고정 슬롯</span>
-      </div>
-      <div class="featured-strip" id="homeFeatured"></div>
     </section>
 
     <div class="promo-banner bold-blue">
@@ -809,6 +759,56 @@
       <div class="list-box">
         <div class="list-bar tba"><span>2026.12.17 기준 접수 미정 <strong id="homeTbaCnt">0개</strong></span><button class="list-more" style="color:var(--green)" onclick="goTab('tba')">전체보기 →</button></div>
         <div class="race-grid" id="homeTbaGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-block" style="margin-top:16px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span style="font-size:13px;font-weight:800;color:var(--brand);">📌 RUCL PICK · 주목해야 할 대회</span>
+        <span style="font-size:11.5px;color:var(--ink-3);">상단 고정 슬롯</span>
+      </div>
+      <div class="featured-strip" id="homeFeatured"></div>
+    </section>
+
+    <section class="section-block sec-tint-blue">
+      <span class="sec-badge open" style="background:var(--ink);">하이브리드</span>
+      <h2 class="sec-h2">요즘 러너들이 열광하는,<br>하이록스 · 하이브리드 레이스</h2>
+      <form class="hero-search" style="margin-bottom:14px;" onsubmit="onHyroxSearch(event)">
+        <span style="color:var(--ink-3);font-size:16px;flex-shrink:0;">🔍</span>
+        <input id="hyroxQuery" type="search" placeholder="하이록스, 로어그릿, 인천, 홍콩, 오사카 검색" oninput="renderHomeHyrox()">
+        <button type="submit" aria-label="하이록스 검색">→</button>
+      </form>
+      <div class="list-box">
+        <div class="list-bar"><span>국내·아시아 하이록스 &amp; 로어그릿 <strong id="homeHyroxCnt">0개</strong></span><button class="list-more" onclick="goQuick('all','하이록스')">전체보기 →</button></div>
+        <div class="race-grid" id="homeHyroxGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-block sec-tint-mint">
+      <span class="sec-badge upcoming" style="background:#00C896;color:#fff;">세션 · 팝업</span>
+      <h2 class="sec-h2">이번 주 달려볼 만한,<br>러닝 세션 · 팝업 행사</h2>
+      <div class="list-box">
+        <div class="list-bar"><span>서울·성수·서촌 러닝 스팟 &amp; 체험 <strong id="homeSessionCnt">0건</strong></span></div>
+        <div class="race-grid" id="homeSessionGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-block sec-tint-slate">
+      <span class="sec-badge open" style="background:var(--brand);">러닝 기어</span>
+      <h2 class="sec-h2">러너들이 주목하는,<br>러닝화 · 신상 제품 이슈</h2>
+      <div class="list-box">
+        <div class="list-bar"><span>2026.12 최신 발매 &amp; 신작 <strong id="homeGearCnt">0건</strong></span></div>
+        <div class="race-grid" id="homeGearGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-block sec-tint-indigo" id="crewSection">
+      <span class="sec-badge open" style="background:#4f46e5;">러닝 크루</span>
+      <h2 class="sec-h2">내 동네에서 함께 뛰는,<br>지역별 러닝 크루 · 인스타</h2>
+      <div class="chips" id="crewRegionChips" style="padding:0 0 12px;"></div>
+      <div class="list-box">
+        <div class="list-bar"><span>공식 인스타 연동 크루 <strong id="homeCrewCnt">0곳</strong></span><span style="font-size:11.5px;color:var(--ink-3);">누르면 인스타로 연결</span></div>
+        <div class="race-grid" id="homeCrewGrid"></div>
       </div>
     </section>
 
