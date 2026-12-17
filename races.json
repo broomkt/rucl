@@ -829,12 +829,12 @@
   },
   {
     "id": "daegu-marathon-2027",
-    "status": "closed",
+    "status": "upcoming",
     "month": "2027.02",
     "md": "02.28",
     "day": "일",
     "dday": "마감",
-    "reg": "2026.11.30~2026.12.01",
+    "reg": "2026.12.22 10:00~18:00 (3차 추가)",
     "name": "2027 대구마라톤",
     "region": "대구",
     "place": "국채보상공원 및 시내 일원",
@@ -842,7 +842,7 @@
     "fee": "30,000~90,000원",
     "scale": "약 32,000명",
     "gift": "미정",
-    "desc": "대구 국채보상공원 및 시내 일원에서 열리는 FULL, 10KM, 5KM 마라톤 대회. 참가비 30,000~90,000원.",
+    "desc": "국채보상운동기념공원 출발 도심 코스 개편! 12월 22일(화) 10:00~18:00 전 종목 3차 추가접수(풀 1,640·10km 630·건강 30명, 결제 12.23~24, 취소·환불 불가).",
     "url": "https://daegumarathon.daegu.go.kr/"
   },
   {
@@ -2626,5 +2626,111 @@
     "gift": "미정",
     "desc": "대전 보문산야외음악당(출발) · 으능정이 스카이로드(도착)에서 열리는 100KM, 50KM, 25KM 등 트레일러닝 대회.",
     "url": "https://dtrail.co.kr"
+  },
+  {
+    "id": "pohang-beach-marathon-2027",
+    "status": "open",
+    "month": "2027.04",
+    "md": "04.미정",
+    "day": "미정",
+    "dday": "접수중",
+    "reg": "2026.12.17 10:00~선착순",
+    "name": "제25회 포항해변마라톤",
+    "region": "경북",
+    "place": "경북 포항 해변 일대",
+    "dist": [
+      "하프",
+      "10km",
+      "5km"
+    ],
+    "fee": "공식 요강 확인",
+    "scale": "선착순 마감",
+    "gift": "완주 메달·기념품",
+    "desc": "2026년 12월 17일 오전 10시부터 제25회 대회 선착순 참가 접수 오픈.",
+    "url": "https://pohangmarathon.com/"
+  },
+  {
+    "id": "paris-marathon-2027",
+    "status": "open",
+    "month": "2027.04",
+    "md": "04.04",
+    "day": "일",
+    "dday": "접수중",
+    "reg": "공식 접수 중",
+    "name": "2027 슈나이더 일렉트릭 파리 마라톤",
+    "region": "해외",
+    "place": "프랑스 파리 샹젤리제~에펠탑",
+    "dist": [
+      "풀"
+    ],
+    "fee": "약 20만 원대",
+    "scale": "5만 명+",
+    "gift": "완주 메달·티셔츠",
+    "desc": "샹젤리제에서 출발해 루브르·에펠탑을 지나 달리는 유럽 대표 메이저급 도심 풀코스.",
+    "url": "https://www.schneiderelectricparismarathon.com/en"
+  },
+  {
+    "id": "capetown-marathon-2027",
+    "status": "upcoming",
+    "month": "2027.05",
+    "md": "05.22",
+    "day": "토~일",
+    "dday": "메이저",
+    "reg": "공식 일정 확인",
+    "name": "2027 샌람 케이프타운 마라톤 (WMM 8대 메이저)",
+    "region": "해외",
+    "place": "남아공 케이프타운",
+    "dist": [
+      "풀",
+      "10km",
+      "트레일"
+    ],
+    "fee": "공식 요강 확인",
+    "scale": "메이저 8",
+    "gift": "애벗 8대 메이저 스타",
+    "desc": "애벗 월드 마라톤 메이저스(WMM) 여덟 번째 공식 메이저로 합류한 2027년 첫 대회.",
+    "url": "https://capetownmarathon.com/"
+  },
+  {
+    "id": "amsterdam-marathon-2027",
+    "status": "upcoming",
+    "month": "2027.10",
+    "md": "10.31",
+    "day": "일",
+    "dday": "12.19 오픈",
+    "reg": "2026.12.19 접수 시작",
+    "name": "2027 TCS 암스테르담 마라톤",
+    "region": "해외",
+    "place": "네덜란드 암스테르담 올림픽 스타디움",
+    "dist": [
+      "풀",
+      "하프",
+      "8km"
+    ],
+    "fee": "약 21.7만 원",
+    "scale": "플래티넘",
+    "gift": "완주 메달",
+    "desc": "평탄한 코스로 PB 달성률이 높은 유럽 플래티넘 라벨 대회. 12월 19일(토) 일반 접수 시작.",
+    "url": "https://www.tcsamsterdammarathon.eu/en"
+  },
+  {
+    "id": "valencia-marathon-2027",
+    "status": "open",
+    "month": "2027.12",
+    "md": "12.05",
+    "day": "일",
+    "dday": "추첨 D-4",
+    "reg": "2026.12.15~12.21 18:59 KST",
+    "name": "2027 발렌시아 마라톤",
+    "region": "해외",
+    "place": "스페인 발렌시아",
+    "dist": [
+      "풀"
+    ],
+    "fee": "약 26.1만 원",
+    "scale": "플래티넘",
+    "gift": "완주 메달",
+    "desc": "세계 최고속 기록 코스로 꼽히는 발렌시아 풀코스. 일반 추첨(19,913석) 12월 21일 18:59 마감.",
+    "url": "https://www.valenciaciudaddelrunning.com/en/marathon/marathon/"
   }
 ]
