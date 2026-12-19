@@ -602,6 +602,28 @@
     background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
     border-top: 1px solid var(--line);
   }
+  /* Today Section (오늘 열리는 대회) */
+  .today-box { border: 1.5px solid var(--brand); box-shadow: 0 6px 20px rgba(29,40,244,0.08); }
+  .today-box .list-bar { background: var(--brand-soft); color: var(--brand); }
+  .today-box .list-bar strong { color: var(--brand); }
+  .r-md.today { font-size: 21px; }
+  .tag.today-held { background: var(--ink); color: var(--bg); }
+  .tag.today-open { background: var(--brand); color: #fff; }
+  .today-empty {
+    display: flex; align-items: center; gap: 12px;
+    border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
+    padding: 12px 16px; box-shadow: var(--shadow); min-width: 0;
+  }
+  .today-empty-ico {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--brand-soft); font-size: 17px; line-height: 1;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  .today-empty-body { flex: 1; min-width: 0; }
+  .today-empty-main { display: block; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .today-empty-next { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .today-empty-next b { color: var(--brand); font-weight: 800; }
   .promo-pill {
     display: inline-flex; align-items: center; gap: 5px;
     padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
@@ -740,6 +762,25 @@
             <div><b>매번 링크 누르기 귀찮다면? 앱으로 꺼내두세요</b><span>홈 화면에 RUCL 아이콘 추가 방법 보기</span></div>
           </div>
           <span style="color:var(--brand);font-weight:700;">→</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TODAY SECTION: KST 오늘 개최 / 오늘 접수 오픈 -->
+    <section class="section-block today-sec" id="todaySection">
+      <div id="todayHead">
+        <span class="sec-badge open" id="todayBadge">오늘</span>
+        <h2 class="sec-h2">오늘 열리는<br>마라톤 대회를 확인하세요!</h2>
+        <div class="list-box today-box" id="todayBox">
+          <div class="list-bar"><span id="todayBarLabel">오늘 개최 <strong id="todayHeldCnt">0개</strong> · 접수 오픈 <strong id="todayOpenCnt">0개</strong></span></div>
+          <div class="race-grid" id="todayGrid"></div>
+        </div>
+      </div>
+      <div class="today-empty hidden" id="todayEmpty">
+        <span class="today-empty-ico" aria-hidden="true">📅</span>
+        <div class="today-empty-body">
+          <span class="today-empty-main" id="todayEmptyTitle"></span>
+          <span class="today-empty-next" id="todayEmptyNext"></span>
         </div>
       </div>
     </section>
@@ -1078,6 +1119,130 @@ function onHeroSearch(e) {
   goTab("all");
 }
 
+/* TODAY SECTION (KST 기준 오늘 개최 / 오늘 접수 오픈) */
+function kstTodayStr() {
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+    const o = {};
+    parts.forEach(p => { o[p.type] = p.value; });
+    return `${o.year}-${o.month}-${o.day}`;
+  } catch (e) {
+    const d = new Date(Date.now() + 9 * 3600 * 1000);
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+  }
+}
+function addDaysStr(iso, n) {
+  const p = iso.split("-").map(Number);
+  const t = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n));
+  return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
+}
+const KO_WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+function isoWeekday(iso) { return KO_WEEKDAYS[new Date(iso + "T00:00:00Z").getUTCDay()]; }
+function todayShort(iso) { const p = iso.split("-"); return `${Number(p[1])}.${p[2]}`; }
+function raceHeldDate(r) {
+  if (!r || !/^\d{4}\.\d{2}$/.test(r.month || "") || !/^\d{2}\.\d{2}$/.test(r.md || "")) return null;
+  return `${r.month.replace(".", "-")}-${r.md.split(".")[1]}`;
+}
+function raceRegStart(r) {
+  const m = /^\s*(\d{4})\.(\d{2})\.(\d{2})/.exec((r && r.reg) || "");
+  return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
+}
+function raceRegTime(r) {
+  const m = /^\s*\d{4}\.\d{2}\.\d{2}\s+(\d{1,2}):(\d{2})/.exec((r && r.reg) || "");
+  return m ? `${m[1].padStart(2, "0")}:${m[2]}` : null;
+}
+function todayEvents(iso) {
+  const out = [];
+  RACES.forEach(r => {
+    const held = raceHeldDate(r) === iso;
+    const open = raceRegStart(r) === iso && r.status !== "closed";
+    if (held || open) out.push({ r, held, open });
+  });
+  out.sort((a, b) => (Number(b.held) - Number(a.held)) || String(a.r.month + a.r.md).localeCompare(String(b.r.month + b.r.md)));
+  return out;
+}
+function renderTodayCard(r, ev) {
+  const saved = isSaved(r.id);
+  let badge;
+  if (ev.held && ev.open) badge = `<span class="tag today-held">오늘 개최 · 접수</span>`;
+  else if (ev.held) badge = `<span class="tag today-held">오늘 개최</span>`;
+  else badge = `<span class="tag today-open">오늘 접수 오픈</span>`;
+  const meta = [];
+  if (!ev.held) meta.push(`<span>📅 대회 ${r.month.slice(2)}.${r.md.slice(3)} (${r.day})</span>`);
+  if (ev.open) {
+    const t = raceRegTime(r);
+    meta.push(`<span class="tag dday">${t ? "접수 " + t + " 오픈" : "오늘 접수 시작"}</span>`);
+  }
+  meta.push(`<span>📍 ${r.region}</span>`);
+  meta.push(`<span style="overflow:hidden;text-overflow:ellipsis;">🏷️ ${r.dist}</span>`);
+  return `
+    <div class="race-item" onclick="openModal('${r.id}')">
+      <div class="r-date">
+        <span class="r-md open today">오늘</span>
+        <span class="r-day">${ev.held ? "대회 당일" : "접수 시작"}</span>
+      </div>
+      <div class="r-body">
+        <div class="r-top">
+          ${badge}
+          <h3 class="r-title">${r.name}</h3>
+        </div>
+        <div class="r-meta">${meta.join("")}</div>
+      </div>
+      <button class="star-btn ${saved ? 'saved' : ''}" onclick="toggleSave('${r.id}', event)">${saved ? '★' : '☆'}</button>
+    </div>
+  `;
+}
+function renderTodaySection() {
+  const head = document.getElementById("todayHead");
+  const empty = document.getElementById("todayEmpty");
+  if (!head || !empty) return;
+  const today = kstTodayStr();
+  const shortToday = todayShort(today);
+  const wd = isoWeekday(today);
+  const evs = todayEvents(today);
+  const heldCnt = evs.filter(e => e.held).length;
+  const openCnt = evs.filter(e => e.open).length;
+  const badge = document.getElementById("todayBadge");
+  if (badge) badge.textContent = `오늘 · ${shortToday} (${wd})`;
+  const dCnt = document.getElementById("dCntToday");
+  if (dCnt) dCnt.textContent = evs.length;
+  if (evs.length) {
+    head.classList.remove("hidden");
+    empty.classList.add("hidden");
+    document.getElementById("todayBarLabel").innerHTML = `오늘(${shortToday} ${wd}) 개최 <strong id="todayHeldCnt">${heldCnt}개</strong> · 접수 오픈 <strong id="todayOpenCnt">${openCnt}개</strong>`;
+    document.getElementById("todayGrid").innerHTML = evs.map(e => renderTodayCard(e.r, e)).join("");
+    return;
+  }
+  head.classList.add("hidden");
+  empty.classList.remove("hidden");
+  document.getElementById("todayEmptyTitle").textContent = `오늘(${shortToday} ${wd})은 열리는 대회·접수 오픈이 없어요`;
+  const nextEl = document.getElementById("todayEmptyNext");
+  let next = null, nextEvs = null;
+  for (let i = 1; i <= 90; i++) {
+    const d = addDaysStr(today, i);
+    const e = todayEvents(d);
+    if (e.length) { next = d; nextEvs = e; break; }
+  }
+  if (next && nextEl) {
+    const h = nextEvs.filter(x => x.held).length;
+    const o = nextEvs.filter(x => x.open).length;
+    const bits = [];
+    if (h) bits.push(`개최 ${h}건`);
+    if (o) bits.push(`접수 오픈 ${o}건`);
+    const when = next === addDaysStr(today, 1) ? `내일 ${todayShort(next)}(${isoWeekday(next)})` : `${todayShort(next)}(${isoWeekday(next)})`;
+    nextEl.innerHTML = `${when} <b>${bits.join(" · ")}</b> 예정`;
+    nextEl.classList.remove("hidden");
+  } else if (nextEl) {
+    nextEl.classList.add("hidden");
+  }
+}
+function goToday() {
+  closeDrawer();
+  if (currentTab !== "home") goTab("home");
+  const sec = document.getElementById("todaySection");
+  if (sec) setTimeout(() => sec.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+}
+
 function renderCard(r) {
   const saved = isSaved(r.id);
   const label = r.status === "open" ? "접수중" : r.status === "upcoming" ? "접수예정" : "접수미정";
@@ -1100,6 +1265,7 @@ function renderCard(r) {
 }
 
 function renderHome() {
+  renderTodaySection();
   const openR = RACES.filter(r => r.status === "open");
   const upR = RACES.filter(r => r.status === "upcoming");
   const tbaR = RACES.filter(r => r.status === "tba");
@@ -1717,12 +1883,14 @@ function openDrawer() {
     upcoming: RACES.filter(r => r.status === "upcoming").length,
     tba: RACES.filter(r => r.status === "tba").length,
     saved: RACES.filter(r => isSaved(r.id)).length,
+    today: todayEvents(kstTodayStr()).length,
   };
   document.getElementById("dCntAll").textContent = counts.all;
   document.getElementById("dCntOpen").textContent = counts.open;
   document.getElementById("dCntUp").textContent = counts.upcoming;
   document.getElementById("dCntTba").textContent = counts.tba;
   document.getElementById("dCntSaved").textContent = counts.saved;
+  document.getElementById("dCntToday").textContent = counts.today;
   document.querySelectorAll(".drawer-item[data-tab]").forEach(el => {
     el.classList.toggle("active", el.dataset.tab === currentTab);
   });
@@ -1751,6 +1919,7 @@ renderBio();
       <button class="drawer-close" aria-label="닫기" onclick="closeDrawer()">✕</button>
     </div>
     <button class="drawer-item" data-tab="home" onclick="drawerGo('home')"><span>🏠 홈</span></button>
+    <button class="drawer-item" onclick="goToday()"><span>📅 오늘 열리는 대회</span><span class="drawer-cnt" id="dCntToday">0</span></button>
     <button class="drawer-item" data-tab="all" onclick="drawerGo('all')"><span>📋 전체 대회일정</span><span class="drawer-cnt" id="dCntAll">0</span></button>
     <button class="drawer-item" data-tab="open" onclick="drawerGo('open')"><span>🔥 지금 접수중</span><span class="drawer-cnt" id="dCntOpen">0</span></button>
     <button class="drawer-item" data-tab="upcoming" onclick="drawerGo('upcoming')"><span>⏰ 접수 예정</span><span class="drawer-cnt" id="dCntUp">0</span></button>
