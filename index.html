@@ -609,6 +609,7 @@
   .r-md.today { font-size: 21px; }
   .tag.today-held { background: var(--ink); color: var(--bg); }
   .tag.today-open { background: var(--brand); color: #fff; }
+  @media (max-width: 520px) { .today-box .tag-wide { display: none; } }
   .today-empty {
     display: flex; align-items: center; gap: 12px;
     border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
@@ -1164,9 +1165,9 @@ function todayEvents(iso) {
 function renderTodayCard(r, ev) {
   const saved = isSaved(r.id);
   let badge;
-  if (ev.held && ev.open) badge = `<span class="tag today-held">오늘 개최 · 접수</span>`;
+  if (ev.held && ev.open) badge = `<span class="tag today-held">오늘 개최<span class="tag-wide"> · 접수</span></span>`;
   else if (ev.held) badge = `<span class="tag today-held">오늘 개최</span>`;
-  else badge = `<span class="tag today-open">오늘 접수 오픈</span>`;
+  else badge = `<span class="tag today-open"><span class="tag-wide">오늘 </span>접수 오픈</span>`;
   const meta = [];
   if (!ev.held) meta.push(`<span>📅 대회 ${r.month.slice(2)}.${r.md.slice(3)} (${r.day})</span>`);
   if (ev.open) {
