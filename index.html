@@ -1138,7 +1138,7 @@ function addDaysStr(iso, n) {
 }
 const KO_WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 function isoWeekday(iso) { return KO_WEEKDAYS[new Date(iso + "T00:00:00Z").getUTCDay()]; }
-function todayShort(iso) { const p = iso.split("-"); return `${Number(p[1])}.${p[2]}`; }
+function todayShort(iso) { const p = iso.split("-"); return `${p[1]}.${p[2]}`; }
 function raceHeldDate(r) {
   if (!r || !/^\d{4}\.\d{2}$/.test(r.month || "") || !/^\d{2}\.\d{2}$/.test(r.md || "")) return null;
   return `${r.month.replace(".", "-")}-${r.md.split(".")[1]}`;
@@ -1171,7 +1171,7 @@ function renderTodayCard(r, ev) {
   if (!ev.held) meta.push(`<span>📅 대회 ${r.month.slice(2)}.${r.md.slice(3)} (${r.day})</span>`);
   if (ev.open) {
     const t = raceRegTime(r);
-    meta.push(`<span class="tag dday">${t ? "접수 " + t + " 오픈" : "오늘 접수 시작"}</span>`);
+    if (t) meta.push(`<span class="tag dday">접수 ${t} 오픈</span>`);
   }
   meta.push(`<span>📍 ${r.region}</span>`);
   meta.push(`<span style="overflow:hidden;text-overflow:ellipsis;">🏷️ ${r.dist}</span>`);
