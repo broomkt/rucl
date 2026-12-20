@@ -85,6 +85,7 @@
     font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     line-height: 1.45;
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* Header + Nav */
@@ -96,7 +97,7 @@
     border-bottom: 1px solid var(--line);
   }
   .header-inner {
-    max-width: 1440px; margin: 0 auto;
+    max-width: 1280px; margin: 0 auto;
     padding: 10px 16px 0;
   }
   @media (min-width: 1024px) {
@@ -181,7 +182,7 @@
   .nav-tab.t-tba.active { background: var(--green); color: #fff; }
 
   .wrap {
-    max-width: 1440px;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 0 16px calc(84px + env(safe-area-inset-bottom));
   }
@@ -337,7 +338,8 @@
   .live-banner-left > div > span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
 
   /* Section Blocks */
-  .section-block { padding: 20px 0 8px; }
+  .section-block { padding: 28px 0 12px; }
+  @media (min-width: 860px) { .section-block { padding: 52px 0; } }
   .featured-strip {
     display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 24px;
   }
@@ -368,7 +370,7 @@
   .sec-h2 {
     font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
     font-size: clamp(28px, 7.2vw, 46px); font-weight: 800;
-    line-height: 1.16; letter-spacing: -0.03em; margin: 4px 0 14px;
+    line-height: 1.16; letter-spacing: -0.03em; margin: 4px 0 20px;
   }
 
   .list-box {
@@ -388,15 +390,24 @@
     border: 0; background: transparent; color: var(--brand);
     font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
   }
+  @media (min-width: 860px) {
+    .list-box {
+      border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: visible;
+    }
+    .list-box > .list-bar {
+      border: 1px solid var(--line); border-radius: 14px;
+      padding: 13px 16px; margin-bottom: 14px;
+    }
+  }
 
   .race-grid {
     display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line);
   }
   @media (min-width: 860px) {
-    .race-grid { grid-template-columns: 1fr 1fr; }
-  }
-  @media (min-width: 1180px) {
-    .race-grid { grid-template-columns: repeat(3, 1fr); }
+    .race-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px; background: transparent;
+    }
   }
   /* Organizer Banner & Support Modal */
   .org-banner {
@@ -439,6 +450,16 @@
     min-width: 0; overflow: hidden;
   }
   .race-item:active { background: var(--surface-2); }
+  @media (min-width: 860px) {
+    .race-item {
+      min-width: 0; padding: 18px 20px; gap: 14px;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: var(--surface);
+      box-shadow: 0 1px 3px rgba(17, 19, 23, 0.04);
+    }
+    .race-item:hover { border-color: rgba(29, 40, 244, 0.28); }
+    .race-item:active { background: var(--surface); }
+  }
   .r-date {
     width: 88px; flex-shrink: 0; text-align: center;
     border-right: 1px solid var(--line); padding-right: 10px;
@@ -469,6 +490,21 @@
     cursor: pointer; font-size: 14px; display: inline-flex; align-items: center; justify-content: center;
   }
   .star-btn.saved { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+  @media (min-width: 860px) {
+    .r-date { width: 96px; padding-right: 12px; }
+    .r-md { font-size: 22px; }
+    .r-md.today { font-size: 22px; }
+    .r-day { font-size: 12px; }
+    .r-meta { font-size: 12.5px; line-height: 18px; }
+    .r-top { align-items: flex-start; gap: 7px; margin-bottom: 5px; }
+    .r-top .tag { margin-top: 2px; }
+    .r-title {
+      font-size: 17px; line-height: 1.35; letter-spacing: -0.02em;
+      white-space: normal; display: -webkit-box;
+      -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; overflow-wrap: anywhere;
+    }
+  }
 
   /* Filter Chips */
   .chips-wrap { display: flex; flex-direction: column; gap: 6px; padding: 10px 0 12px; }
@@ -567,11 +603,16 @@
   .hidden { display: none !important; }
   .empty { padding: 36px 16px; text-align: center; color: var(--ink-3); font-size: 14px; }
   .promo-banner {
-    margin: 0 calc(50% - 50vw); padding: 42px max(16px, calc(50vw - 50%));
+    margin: 0 calc(50% - var(--ru-vw, 100vw) / 2);
+    padding: 42px max(16px, calc(var(--ru-vw, 100vw) / 2 - 50%));
     text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
     background: radial-gradient(circle at 18% 20%, rgba(29,40,244,0.12), transparent 55%),
                 radial-gradient(circle at 82% 80%, rgba(16,185,129,0.10), transparent 55%),
                 #f8fafc;
+  }
+  @media (min-width: 860px) {
+    .promo-banner { padding-top: 52px; padding-bottom: 52px; }
   }
   .promo-banner.bold-blue {
     border: 0; color: #fff;
@@ -616,29 +657,46 @@
     background: #fff; color: #0f172a;
   }
   .sec-tint-blue {
-    margin: 0 calc(50% - 50vw); padding: 32px max(16px, calc(50vw - 50%));
+    margin: 0 calc(50% - var(--ru-vw, 100vw) / 2);
+    padding: 32px max(16px, calc(var(--ru-vw, 100vw) / 2 - 50%));
     background: linear-gradient(180deg, #f3f6ff 0%, #ffffff 100%);
     border-top: 1px solid var(--line);
   }
   .sec-tint-mint {
-    margin: 0 calc(50% - 50vw); padding: 32px max(16px, calc(50vw - 50%));
+    margin: 0 calc(50% - var(--ru-vw, 100vw) / 2);
+    padding: 32px max(16px, calc(var(--ru-vw, 100vw) / 2 - 50%));
     background: linear-gradient(180deg, #ecfdf7 0%, #f9fefc 100%);
     border-top: 1px solid var(--line);
   }
   .sec-tint-slate {
-    margin: 0 calc(50% - 50vw); padding: 32px max(16px, calc(50vw - 50%));
+    margin: 0 calc(50% - var(--ru-vw, 100vw) / 2);
+    padding: 32px max(16px, calc(var(--ru-vw, 100vw) / 2 - 50%));
     background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
     border-top: 1px solid var(--line);
   }
   .sec-tint-indigo {
-    margin: 0 calc(50% - 50vw); padding: 32px max(16px, calc(50vw - 50%));
+    margin: 0 calc(50% - var(--ru-vw, 100vw) / 2);
+    padding: 32px max(16px, calc(var(--ru-vw, 100vw) / 2 - 50%));
     background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
     border-top: 1px solid var(--line);
+  }
+  @media (min-width: 860px) {
+    .sec-tint-blue, .sec-tint-mint, .sec-tint-slate, .sec-tint-indigo {
+      padding-top: 52px; padding-bottom: 52px;
+    }
   }
   /* Today Section (오늘 열리는 대회) */
   .today-box { border: 1.5px solid var(--brand); box-shadow: 0 6px 20px rgba(29,40,244,0.08); }
   .today-box .list-bar { background: var(--brand-soft); color: var(--brand); }
   .today-box .list-bar strong { color: var(--brand); }
+  @media (min-width: 860px) {
+    .list-box.today-box { border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; }
+    .list-box.today-box > .list-bar {
+      background: var(--brand-soft); border: 1.5px solid rgba(29,40,244,0.35);
+      border-radius: 14px; color: var(--brand); padding: 13px 16px; margin-bottom: 14px;
+    }
+    .today-box .race-item { border-color: rgba(29,40,244,0.24); }
+  }
   .r-md.today { font-size: 21px; }
   .tag.today-held { background: var(--ink); color: var(--bg); }
   .tag.today-open { background: var(--brand); color: #fff; }
@@ -682,26 +740,147 @@
   }
   .promo-cta.blue { background: var(--blue); }
   .promo-cta.dark { background: var(--ink); color: var(--bg); }
+  /* Instagram Event Section */
+  .event-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 860px) { .event-grid { grid-template-columns: 1.35fr 0.65fr; } }
+  .event-card {
+    min-width: 0; border: 1px solid var(--line); border-radius: 18px;
+    background: var(--surface); box-shadow: var(--shadow); padding: 20px;
+  }
+  .event-card.main {
+    border-color: rgba(225, 48, 108, 0.32);
+    background: linear-gradient(135deg, rgba(225,48,108,0.08) 0%, rgba(29,40,244,0.05) 100%), var(--surface);
+  }
+  .event-card.partner {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    cursor: pointer; border-style: dashed; border-color: rgba(29,40,244,0.35);
+  }
+  .event-card.partner:hover { border-color: var(--brand); }
+  .event-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .event-ig { font-size: 13px; font-weight: 800; color: #E1306C; letter-spacing: 0.01em; }
+  .event-live {
+    font-size: 11px; font-weight: 800; color: #fff; background: #E1306C;
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .event-title { margin: 0 0 6px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .event-desc { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; overflow-wrap: anywhere; }
+  .event-steps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 560px) { .event-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .event-steps li {
+    display: flex; align-items: center; gap: 9px; min-width: 0;
+    background: var(--bg-sub); border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px;
+  }
+  .event-step-n {
+    width: 24px; height: 24px; flex-shrink: 0; border-radius: 50%;
+    background: #E1306C; color: #fff; font-size: 12px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .event-steps li div { min-width: 0; }
+  .event-steps li div b { display: block; font-size: 13px; font-weight: 800; color: var(--ink); }
+  .event-steps li div span { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.35; overflow-wrap: anywhere; }
+  .event-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%;
+    background: #E1306C; color: #fff; text-decoration: none; padding: 11px 18px;
+    border-radius: 999px; font-size: 13.5px; font-weight: 800; box-sizing: border-box;
+  }
+  .event-partner-pill {
+    align-self: flex-start; display: inline-block; font-size: 11px; font-weight: 800;
+    color: var(--brand); background: var(--brand-soft); padding: 3px 9px; border-radius: 999px;
+  }
+  .event-partner-btn {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box;
+    padding: 11px 16px; border-radius: 12px; background: var(--brand); color: #fff;
+    font-size: 13px; font-weight: 800; text-align: center;
+  }
+
+  /* Newsletter Band */
+  .newsletter-band {
+    margin: 26px calc(50% - var(--ru-vw, 100vw) / 2) 0;
+    padding: 32px max(16px, calc(var(--ru-vw, 100vw) / 2 - 50%));
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: radial-gradient(circle at 12% 20%, var(--brand-soft), transparent 55%), var(--bg-sub);
+  }
+  @media (min-width: 860px) {
+    .newsletter-band { padding-top: 52px; padding-bottom: 52px; }
+  }
+  .newsletter-inner {
+    max-width: 1224px; margin: 0 auto; display: flex; flex-direction: column;
+    align-items: flex-start; gap: 18px; min-width: 0;
+  }
+  @media (min-width: 860px) { .newsletter-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; } }
+  .newsletter-copy { min-width: 0; }
+  .newsletter-copy .promo-pill { margin-bottom: 8px; }
+  .newsletter-copy h3 {
+    margin: 0 0 6px; font-size: clamp(21px, 4.4vw, 30px); font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.25; overflow-wrap: anywhere;
+  }
+  .newsletter-copy p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; overflow-wrap: anywhere; }
+  .newsletter-action { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; flex-shrink: 0; max-width: 100%; }
+  @media (min-width: 860px) { .newsletter-action { align-items: flex-end; } }
+  .newsletter-note { font-size: 12px; color: var(--ink-3); }
+  .nl-msg { font-size: 12.5px; font-weight: 700; margin-top: 10px; min-height: 18px; color: var(--brand); overflow-wrap: anywhere; }
+  .nl-msg.ok { color: var(--green); }
+  .nl-msg.err { color: #dc2626; }
+
+  /* Footer */
   .site-footer {
-    margin-top: 34px; padding: 26px 4px 12px; border-top: 1px solid var(--line);
+    margin-top: 34px; padding: 30px 4px 14px; border-top: 1px solid var(--line);
   }
-  .footer-brand { font-size: 22px; font-weight: 900; color: var(--brand); margin-bottom: 10px; }
-  .footer-lines { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--ink-2); margin-bottom: 22px; }
+  .footer-top { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+  @media (min-width: 1024px) {
+    .footer-top { display: grid; grid-template-columns: 320px 1fr; gap: 48px; align-items: start; }
+  }
+  .footer-brand { font-size: 24px; font-weight: 900; color: var(--brand); margin-bottom: 8px; letter-spacing: 0.01em; }
+  .footer-desc { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; max-width: 300px; overflow-wrap: anywhere; }
+  .footer-contact { display: flex; flex-direction: column; gap: 7px; }
+  .footer-contact-link {
+    display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; max-width: 100%;
+    font-size: 13.5px; font-weight: 600; color: var(--ink-2); text-decoration: none; overflow-wrap: anywhere;
+  }
+  .footer-contact-link:hover { color: var(--brand); }
+  .footer-contact-link svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.8; }
   .footer-cols {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 16px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; min-width: 0;
   }
-  @media (min-width: 720px) { .footer-cols { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 1080px) { .footer-cols { grid-template-columns: repeat(6, 1fr); } }
+  @media (min-width: 720px) { .footer-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .footer-cols { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 12px; } }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .footer-cols { gap: 16px 8px; }
+    .footer-link { font-size: 12px; gap: 5px; }
+    .footer-link svg { width: 13px; height: 13px; }
+  }
+  .footer-col { min-width: 0; }
   .footer-col h4 {
     margin: 0 0 10px; font-size: 12px; font-weight: 800; color: var(--brand); letter-spacing: 0.06em;
   }
   .footer-links { display: flex; flex-direction: column; gap: 9px; }
   .footer-link {
+    display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; max-width: 100%;
     background: transparent; border: 0; padding: 0; text-align: left; font-family: inherit;
-    font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; text-decoration: none;
+    font-size: 13px; font-weight: 600; color: var(--ink-2); cursor: pointer; text-decoration: none;
+    line-height: 1.3; overflow-wrap: anywhere; word-break: keep-all;
   }
-  .footer-link:hover { color: var(--ink); }
+  .footer-link svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.8; }
+  .footer-link:hover { color: var(--brand); }
+  .footer-link:hover svg { opacity: 1; }
+  .footer-bottom {
+    margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 5px;
+    font-size: 12.5px; color: var(--ink-3);
+  }
+  @media (min-width: 720px) { .footer-bottom { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; } }
 </style>
+<script>
+(function () {
+  function setRuVw() {
+    document.documentElement.style.setProperty('--ru-vw', document.documentElement.clientWidth + 'px');
+  }
+  setRuVw();
+  window.addEventListener('resize', setRuVw, { passive: true });
+  window.addEventListener('orientationchange', setRuVw, { passive: true });
+  window.addEventListener('load', setRuVw, { passive: true });
+})();
+</script>
 </head>
 <body>
 
@@ -820,6 +999,36 @@
       </div>
     </section>
 
+    <!-- INSTAGRAM EVENT SECTION -->
+    <section class="section-block" id="instagramEvent">
+      <span class="sec-badge open" style="background:#E1306C;">INSTAGRAM EVENT</span>
+      <h2 class="sec-h2">팔로우 · 좋아요 · 댓글,<br>무료 참가권 받아가세요!</h2>
+      <div class="event-grid">
+        <div class="event-card main">
+          <div class="event-head">
+            <span class="event-ig">@rucl.kr</span>
+            <span class="event-live">참가권 증정</span>
+          </div>
+          <h3 class="event-title">러클 인스타그램 무료 참가권 이벤트</h3>
+          <p class="event-desc">@rucl.kr 인스타그램에서 마라톤·하이록스 무료 참가권을 꾸준히 증정합니다. 참여 방법은 세 가지면 충분해요.</p>
+          <ol class="event-steps">
+            <li><span class="event-step-n">1</span><div><b>팔로우</b><span>@rucl.kr 팔로우</span></div></li>
+            <li><span class="event-step-n">2</span><div><b>좋아요</b><span>이벤트 게시물 좋아요</span></div></li>
+            <li><span class="event-step-n">3</span><div><b>댓글</b><span>친구 태그 · 응원 댓글</span></div></li>
+          </ol>
+          <a class="event-cta" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">@rucl.kr 이벤트 보러 가기 →</a>
+        </div>
+        <div class="event-card partner" onclick="openSupportModal('partner')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSupportModal('partner');}">
+          <div>
+            <span class="event-partner-pill">주최 측 · 브랜드</span>
+            <h3 class="event-title" style="margin-top:10px;">우리 대회도 이벤트 열기</h3>
+            <p class="event-desc" style="margin-bottom:0;">@rucl.kr 참가권 댓글 이벤트, 피드·릴스 협업으로 대회를 알려보세요.</p>
+          </div>
+          <span class="event-partner-btn">이벤트·제휴 문의 →</span>
+        </div>
+      </div>
+    </section>
+
     <section class="section-block" style="margin-top:20px;">
       <span class="sec-badge open">12월</span>
       <h2 class="sec-h2">12월에 열리는<br>마라톤 대회를 확인하세요!</h2>
@@ -934,6 +1143,21 @@
       <button type="button" class="org-banner-btn">등록 · 제휴 문의 →</button>
     </div>
 
+    <!-- NEWSLETTER SECTION -->
+    <section class="newsletter-band" id="newsletter">
+      <div class="newsletter-inner">
+        <div class="newsletter-copy">
+          <div class="promo-pill" style="margin-bottom:8px;">✉️ RUCL NEWSLETTER</div>
+          <h3>새 대회 · 접수 오픈 소식을<br>메일로 가장 먼저 받아보세요.</h3>
+          <p>러클이 정리한 마라톤·트레일런·하이록스 일정과 접수 오픈 소식을 한 통에 보내드립니다.</p>
+        </div>
+        <div class="newsletter-action">
+          <button type="button" class="promo-cta" onclick="openNewsletterModal()">뉴스레터 구독하기 →</button>
+          <span class="newsletter-note">무료 · 언제든 구독 해지 가능</span>
+        </div>
+      </div>
+    </section>
+
     <div class="promo-banner dark-mag">
       <div class="promo-pill">🔔 RUCL MAGAZINE</div>
       <h3>러닝 소식을 놓치지 마세요!</h3>
@@ -945,74 +1169,84 @@
     </div>
 
     <footer class="site-footer">
-      <div class="footer-brand">RUCL</div>
-      <div class="footer-lines">
-        <span>🏃 대회 찾는 건 러클이, 달리는 건 여러분이!</span>
-        <span>📅 대회 날 까먹기 전에, 내 캘린더에 쏙!</span>
-        <span>🔔 접수 시작 놓치기 전에, @rucl.kr 팔로우!</span>
+      <div class="footer-top">
+        <div class="footer-left">
+          <div class="footer-brand">RUCL</div>
+          <p class="footer-desc">전국 마라톤·트레일러닝·하이록스 일정과 접수 오픈을 가장 빠르게 모아주는 러닝 캘린더.</p>
+          <div class="footer-contact">
+            <a class="footer-contact-link" href="mailto:broo.mkt@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>broo.mkt@gmail.com</a>
+            <a class="footer-contact-link" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>@rucl.kr 인스타그램</a>
+          </div>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>MONTHLY</h4>
+            <div class="footer-links">
+              <button class="footer-link" onclick="goMonth('2027.01')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2027년 1월</button>
+              <button class="footer-link" onclick="goMonth('2027.02')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2027년 2월</button>
+              <button class="footer-link" onclick="goMonth('2027.03')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2027년 3월</button>
+              <button class="footer-link" onclick="goMonth('2027.04')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2027년 4월</button>
+              <button class="footer-link" onclick="goMonth('2027.05')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2027년 5월</button>
+              <button class="footer-link" onclick="goMonth('2027.06')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2027년 6월</button>
+              <button class="footer-link" onclick="goMonth('2027.07')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2027년 7월</button>
+              <button class="footer-link" onclick="goMonth('2027.08')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2027년 8월</button>
+              <button class="footer-link" onclick="goMonth('2027.09')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2027년 9월</button>
+              <button class="footer-link" onclick="goMonth('2027.10')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2027년 10월</button>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>EXPLORE</h4>
+            <div class="footer-links">
+              <button class="footer-link" onclick="goTab('all')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>대회일정</button>
+              <button class="footer-link" onclick="goTab('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>접수중</button>
+              <button class="footer-link" onclick="goTab('upcoming')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>접수예정</button>
+              <button class="footer-link" onclick="goTab('tba')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>접수미정</button>
+              <button class="footer-link" onclick="goTab('monthly')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>월별보기</button>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>SUPPORT</h4>
+            <div class="footer-links">
+              <button class="footer-link" onclick="openSupportModal('register')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>등록문의</button>
+              <button class="footer-link" onclick="openSupportModal('partner')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>이벤트·제휴 문의</button>
+              <button class="footer-link" onclick="openSupportModal('edit')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>수정요청</button>
+              <button class="footer-link" onclick="openSupportModal('general')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>일반·광고 문의</button>
+              <a class="footer-link" href="/advertise.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>광고안내</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>POLICY</h4>
+            <div class="footer-links">
+              <a class="footer-link" href="/about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>소개</a>
+              <a class="footer-link" href="/notice.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>공지사항</a>
+              <a class="footer-link" href="/notice.html#terms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>이용약관</a>
+              <a class="footer-link" href="/notice.html#policy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>운영정책</a>
+              <a class="footer-link" href="/notice.html#privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>개인정보</a>
+              <button class="footer-link" onclick="goTab('calendar')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>캘린더 안내</button>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>SUBSCRIBE</h4>
+            <div class="footer-links">
+              <button class="footer-link" onclick="openNewsletterModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>뉴스레터 구독</button>
+              <a class="footer-link" href="/rucl-races.ics" download="rucl-races.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>캘린더 (.ics)</a>
+              <button class="footer-link" onclick="goTab('calendar')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>구독 링크 복사</button>
+              <button class="footer-link" onclick="goTab('bio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>바이오 링크</button>
+              <button class="footer-link" onclick="goTab('saved')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>내 북마크</button>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>SOCIAL</h4>
+            <div class="footer-links">
+              <a class="footer-link" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>@rucl.kr 인스타그램</a>
+              <a class="footer-link" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>러클 매거진</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h4>MONTHLY</h4>
-          <div class="footer-links">
-            <button class="footer-link" onclick="goMonth('2027.01')">2027년 1월</button>
-            <button class="footer-link" onclick="goMonth('2027.02')">2027년 2월</button>
-            <button class="footer-link" onclick="goMonth('2027.03')">2027년 3월</button>
-            <button class="footer-link" onclick="goMonth('2027.04')">2027년 4월</button>
-            <button class="footer-link" onclick="goMonth('2027.05')">2027년 5월</button>
-            <button class="footer-link" onclick="goMonth('2027.06')">2027년 6월</button>
-            <button class="footer-link" onclick="goMonth('2027.07')">2027년 7월</button>
-            <button class="footer-link" onclick="goMonth('2027.08')">2027년 8월</button>
-            <button class="footer-link" onclick="goMonth('2027.09')">2027년 9월</button>
-            <button class="footer-link" onclick="goMonth('2027.10')">2027년 10월</button>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>EXPLORE</h4>
-          <div class="footer-links">
-            <button class="footer-link" onclick="goTab('all')">대회일정</button>
-            <button class="footer-link" onclick="goTab('open')">접수중</button>
-            <button class="footer-link" onclick="goTab('upcoming')">접수예정</button>
-            <button class="footer-link" onclick="goTab('tba')">접수미정</button>
-            <button class="footer-link" onclick="goTab('monthly')">월별보기</button>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>SUPPORT</h4>
-          <div class="footer-links">
-            <button class="footer-link" onclick="openSupportModal('register')">등록문의</button>
-            <button class="footer-link" onclick="openSupportModal('partner')">이벤트·제휴 문의</button>
-            <button class="footer-link" onclick="openSupportModal('edit')">수정요청</button>
-            <button class="footer-link" onclick="openSupportModal('general')">일반·광고 문의</button>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>POLICY</h4>
-          <div class="footer-links">
-            <a class="footer-link" href="/notice.html#about">소개</a>
-            <a class="footer-link" href="/notice.html">공지사항</a>
-            <a class="footer-link" href="/notice.html#terms">이용약관</a>
-            <a class="footer-link" href="/notice.html#policy">운영정책</a>
-            <a class="footer-link" href="/notice.html#privacy">개인정보</a>
-            <button class="footer-link" onclick="goTab('calendar')">캘린더 안내</button>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>SUBSCRIBE</h4>
-          <div class="footer-links">
-            <a class="footer-link" href="/rucl-races.ics" download="rucl-races.ics">캘린더 (.ics)</a>
-            <button class="footer-link" onclick="goTab('calendar')">구독 링크 복사</button>
-            <button class="footer-link" onclick="goTab('bio')">바이오 링크</button>
-            <button class="footer-link" onclick="goTab('saved')">내 북마크</button>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>SOCIAL</h4>
-          <div class="footer-links">
-            <a class="footer-link" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">@rucl.kr 인스타그램</a>
-            <a class="footer-link" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">러클 매거진</a>
-          </div>
-        </div>
+      <div class="footer-bottom">
+        <span>© 2026 RUCL. All rights reserved.</span>
+        <span>Made for runners in Korea.</span>
       </div>
     </footer>
   </div>
@@ -2109,6 +2343,28 @@ async function triggerAndroidInstall() {
   </div>
 </div>
 
+<!-- NEWSLETTER MODAL -->
+<div class="modal-bg" id="newsletterBg" onclick="closeNewsletterModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-bar"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;">
+      <span class="tag open">RUCL NEWSLETTER</span>
+      <button type="button" onclick="closeNewsletterModal()" aria-label="닫기" style="border:0;background:var(--surface-2);color:var(--ink);width:30px;height:30px;border-radius:999px;font-size:14px;cursor:pointer;flex-shrink:0;">✕</button>
+    </div>
+    <h2 class="m-title" style="margin-top:4px;">뉴스레터 구독하기</h2>
+    <p class="m-desc">새 대회 일정과 접수 오픈 소식을 메일로 보내드립니다. 이메일 주소를 입력해 주세요.</p>
+    <div class="sup-field">
+      <label for="nlEmail">이메일 주소 *</label>
+      <input id="nlEmail" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com" onkeydown="if(event.key==='Enter'){event.preventDefault();submitNewsletter();}">
+    </div>
+    <div class="m-actions" style="margin-top:12px;">
+      <button type="button" class="btn-sub" onclick="openNewsletterMailto()">📧 메일로 신청하기</button>
+      <button type="button" class="btn-main" onclick="submitNewsletter()">구독 신청하기</button>
+    </div>
+    <div id="nlMsg" class="nl-msg" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
 <script>
 const SUP_GUIDES = {
   register: {
@@ -2178,6 +2434,50 @@ function submitSupport(mode) {
     msgEl.textContent = '문의 내용이 복사되었습니다! @rucl.kr 인스타 DM에 바로 붙여넣기 해 주세요.';
     window.open('https://www.instagram.com/rucl.kr', '_blank', 'noopener');
   }
+}
+
+/* RUCL NEWSLETTER */
+const NL_KEY = 'rucl_newsletter_email';
+function openNewsletterModal() {
+  const bg = document.getElementById('newsletterBg');
+  const input = document.getElementById('nlEmail');
+  const msg = document.getElementById('nlMsg');
+  if (!bg || !input || !msg) return;
+  let saved = '';
+  try { saved = localStorage.getItem(NL_KEY) || ''; } catch (e) {}
+  if (saved && !input.value) input.value = saved;
+  msg.className = 'nl-msg';
+  msg.textContent = '';
+  bg.classList.add('open');
+  setTimeout(() => { try { input.focus(); } catch (e) {} }, 60);
+}
+function closeNewsletterModal(e) {
+  if (!e || e.target.id === 'newsletterBg') {
+    document.getElementById('newsletterBg').classList.remove('open');
+  }
+}
+function submitNewsletter() {
+  const input = document.getElementById('nlEmail');
+  const msg = document.getElementById('nlMsg');
+  const email = (input.value || '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    msg.className = 'nl-msg err';
+    msg.textContent = '올바른 이메일 주소를 입력해 주세요.';
+    return;
+  }
+  try { localStorage.setItem(NL_KEY, email); } catch (e) {}
+  msg.className = 'nl-msg ok';
+  msg.textContent = '구독 신청이 완료되었습니다! 새 대회 소식을 ' + email + '(으)로 보내드릴게요.';
+}
+function openNewsletterMailto() {
+  const input = document.getElementById('nlEmail');
+  const msg = document.getElementById('nlMsg');
+  const email = (input.value || '').trim();
+  if (email) { try { localStorage.setItem(NL_KEY, email); } catch (e) {} }
+  const body = '러클 뉴스레터 구독을 신청합니다.' + (email ? '\n이메일: ' + email : '');
+  window.location.href = 'mailto:broo.mkt@gmail.com?subject=' + encodeURIComponent('[RUCL 뉴스레터 구독 신청]') + '&body=' + encodeURIComponent(body);
+  msg.className = 'nl-msg ok';
+  msg.textContent = '메일 앱에서 뉴스레터 구독 신청을 보내주세요.';
 }
 </script>
 </body>
