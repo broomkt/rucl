@@ -1475,6 +1475,20 @@ LOCATION:부산 오시리아 일원
 DESCRIPTION:정원 마감 | HALF, 10KM, 3KM 슬로조깅 | https://www.badarun.co.kr
 END:VEVENT
 BEGIN:VEVENT
+UID:race-holy-land-222-ultra-2027@rucl.kr
+DTSTART;VALUE=DATE:20270423
+SUMMARY:[대회] 2027 제18회 성지순례 222 울트라마라톤
+LOCATION:명동성당 가톨릭회관 (출발)
+DESCRIPTION:2027.01.10~2027.03.31 | 222K 성지코스, 103K 성인코스 | https://cprun222k.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-holy-land-222-ultra-2027@rucl.kr
+DTSTART;VALUE=DATE:20270110
+SUMMARY:[접수] 2027 제18회 성지순례 222 울트라마라톤
+LOCATION:명동성당 가톨릭회관 (출발)
+DESCRIPTION:2027.01.10~2027.03.31 | https://cprun222k.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:race-korea-50k-dongducheon-2027@rucl.kr
 DTSTART;VALUE=DATE:20270424
 SUMMARY:[대회] 2027 KOREA 50K 동두천(DDC)
