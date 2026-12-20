@@ -101,11 +101,11 @@
     padding: 10px 16px 0;
   }
   @media (min-width: 1024px) {
-    .header-inner { padding: 12px 28px 0; }
+    .header-inner { padding: 0 28px; }
   }
   .header-top {
     display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 8px;
+    flex-wrap: wrap; margin-bottom: 0;
   }
   .logo {
     font-family: 'Pretendard Variable', 'Pretendard', 'Barlow Condensed', sans-serif;
@@ -117,7 +117,7 @@
     border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700;
     cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
   }
-  .header-actions { display: inline-flex; align-items: center; gap: 6px; }
+  .header-actions { display: inline-flex; align-items: center; gap: 6px; order: 2; }
   .menu-btn {
     border: 1px solid var(--line); background: var(--surface); color: var(--ink);
     border-radius: 999px; width: 34px; height: 32px;
@@ -166,7 +166,7 @@
   @media (min-width: 760px) {
     .nav-tabs {
       display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
-      padding-bottom: 8px; min-width: 0;
+      padding-bottom: 8px; min-width: 0; order: 3; flex-basis: 100%; margin-top: 8px;
     }
   }
   .nav-tabs::-webkit-scrollbar { display: none; }
@@ -174,12 +174,50 @@
     flex-shrink: 0; border: 0; background: transparent; color: var(--ink-2);
     font-family: inherit; font-size: 14.5px; font-weight: 700;
     padding: 7px 12px; border-radius: 8px; cursor: pointer;
-    transition: all 0.12s;
+    transition: all 0.12s; display: inline-flex; align-items: center; gap: 7px;
   }
   .nav-tab.active { background: var(--ink); color: var(--bg); }
   .nav-tab.t-open.active { background: var(--brand); color: #fff; }
   .nav-tab.t-up.active { background: var(--blue); color: #fff; }
   .nav-tab.t-tba.active { background: var(--green); color: #fff; }
+  .nav-cnt { display: none; }
+  /* PC header: logo + main menu + count badges in one row */
+  @media (min-width: 1024px) {
+    .header-top { flex-wrap: nowrap; gap: 22px; min-height: 74px; }
+    .logo { font-size: 29px; font-weight: 900; flex-shrink: 0; }
+    .nav-tabs {
+      order: 2; flex: 1 1 auto; flex-basis: auto; margin-top: 0; padding-bottom: 0;
+      overflow: visible; gap: 2px; justify-content: flex-start; align-items: center;
+    }
+    .nav-tab {
+      font-size: clamp(15.5px, 1.3vw, 17.5px); font-weight: 800;
+      padding: 9px 12px; border-radius: 999px; white-space: nowrap;
+    }
+    .nav-tab:hover:not(.active) { background: var(--surface-2); color: var(--ink); }
+    .nav-tab.t-open { color: var(--brand); }
+    .nav-tab.t-up { color: var(--blue); }
+    .nav-tab.t-tba { color: var(--green); }
+    .nav-tab.t-open:hover:not(.active) { background: var(--brand-soft); color: var(--brand); }
+    .nav-tab.t-up:hover:not(.active) { background: var(--blue-soft); color: var(--blue); }
+    .nav-tab.t-tba:hover:not(.active) { background: var(--green-soft); color: var(--green); }
+    .nav-tab.t-open.active, .nav-tab.t-up.active, .nav-tab.t-tba.active { color: #fff; }
+    .nav-tab[data-tab="home"], .nav-tab[data-tab="bio"] { display: none; }
+    .nav-cnt {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 25px; height: 25px; padding: 0 7px; border-radius: 999px;
+      font-size: 13px; font-weight: 800; line-height: 1; letter-spacing: 0;
+      color: #fff; background: var(--brand); flex-shrink: 0;
+    }
+    .nav-tab.t-open .nav-cnt { background: var(--brand); }
+    .nav-tab.t-up .nav-cnt { background: var(--blue); }
+    .nav-tab.t-tba .nav-cnt { background: var(--green); }
+    .nav-tab.t-open.active .nav-cnt { background: #fff; color: var(--brand); }
+    .nav-tab.t-up.active .nav-cnt { background: #fff; color: var(--blue); }
+    .nav-tab.t-tba.active .nav-cnt { background: #fff; color: var(--green); }
+    .header-actions { order: 3; gap: 8px; flex-shrink: 0; }
+    .saved-pill { padding: 7px 13px; font-size: 13px; }
+    .menu-btn { width: 38px; height: 36px; font-size: 17px; }
+  }
 
   .wrap {
     max-width: 1280px;
@@ -269,6 +307,25 @@
   }
   .qchip.hyrox {
     border-color: var(--brand); background: var(--brand-soft); color: var(--brand);
+  }
+  .hero-search .hs-txt { display: none; }
+  @media (min-width: 1024px) {
+    .hero { padding: 56px 0 64px; }
+    .hero-badge { font-size: 14px; padding: 8px 16px; margin-bottom: 18px; }
+    .hero-title {
+      font-size: clamp(38px, 4.4vw, 56px); line-height: 1.16;
+      font-weight: 900; letter-spacing: -0.03em;
+    }
+    .hero-search { padding: 8px 8px 8px 22px; max-width: 640px; gap: 12px; }
+    .hero-search input { font-size: 16px; }
+    .hero-search button {
+      width: auto; height: auto; border-radius: 999px;
+      padding: 12px 24px; font-size: 15px; font-weight: 800; gap: 6px;
+    }
+    .hero-search .hs-txt { display: inline; }
+    .hero-search .hs-ico { display: none; }
+    .hero-quick { margin-top: 16px; gap: 8px; }
+    .qchip { font-size: 13.5px; padding: 8px 15px; }
   }
 
   /* Live Dashboard Card (Runzoa exact layout) */
@@ -371,6 +428,9 @@
     font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
     font-size: clamp(28px, 7.2vw, 46px); font-weight: 800;
     line-height: 1.16; letter-spacing: -0.03em; margin: 4px 0 20px;
+  }
+  @media (min-width: 860px) {
+    .sec-h2 { font-size: clamp(28px, 3vw, 38px); font-weight: 900; line-height: 1.22; }
   }
 
   .list-box {
@@ -740,9 +800,44 @@
   }
   .promo-cta.blue { background: var(--blue); }
   .promo-cta.dark { background: var(--ink); color: var(--bg); }
-  /* Instagram Event Section */
-  .event-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  @media (min-width: 860px) { .event-grid { grid-template-columns: 1.35fr 0.65fr; } }
+  /* Instagram Event Band (full-bleed blue) */
+  .event-band {
+    margin: 12px calc(50% - var(--ru-vw, 100vw) / 2) 0;
+    padding: 64px max(16px, calc(var(--ru-vw, 100vw) / 2 - 50%));
+    background: linear-gradient(135deg, #1d28f4 0%, #2541fc 100%);
+    color: #fff;
+  }
+  .event-band-inner {
+    max-width: 1224px; margin: 0 auto; min-width: 0;
+    display: grid; grid-template-columns: 1fr; gap: 26px;
+  }
+  @media (min-width: 960px) {
+    .event-band-inner { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 52px; align-items: center; }
+  }
+  .event-band-left { min-width: 0; }
+  .event-band-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.12);
+    color: #fff; font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em;
+  }
+  .event-band-title {
+    margin: 16px 0 14px; color: #fff;
+    font-size: clamp(28px, 3.2vw, 40px); font-weight: 900;
+    line-height: 1.18; letter-spacing: -0.03em; overflow-wrap: anywhere;
+  }
+  .event-band-desc {
+    margin: 0 0 18px; font-size: 15px; color: rgba(255,255,255,0.86);
+    line-height: 1.6; max-width: 480px; overflow-wrap: anywhere;
+  }
+  .event-band-tags { display: flex; flex-wrap: wrap; gap: 9px; }
+  .event-band-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.10);
+    color: #fff; font-size: 14px; font-weight: 800; white-space: nowrap;
+  }
+  .event-band-cards { display: grid; grid-template-columns: 1fr; gap: 14px; min-width: 0; }
   .event-card {
     min-width: 0; border: 1px solid var(--line); border-radius: 18px;
     background: var(--surface); box-shadow: var(--shadow); padding: 20px;
@@ -791,6 +886,43 @@
     display: inline-flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box;
     padding: 11px 16px; border-radius: 12px; background: var(--brand); color: #fff;
     font-size: 13px; font-weight: 800; text-align: center;
+  }
+  /* Event cards inside the blue band (always white cards, dark text) */
+  .event-band .event-card {
+    background: #fff; color: #111317; border: 0; border-radius: 20px;
+    padding: 22px; box-shadow: 0 18px 44px rgba(7, 13, 110, 0.28);
+  }
+  .event-band .event-card.main { background: #fff; border-color: transparent; }
+  .event-band .event-title { color: #111317; }
+  .event-band .event-desc { color: #4a4f5c; }
+  .event-band .event-steps li { background: #f4f5fb; border-color: rgba(17, 19, 23, 0.08); }
+  .event-band .event-steps li div b { color: #111317; }
+  .event-band .event-steps li div span { color: #525660; }
+  .event-band .event-card.partner {
+    background: rgba(255,255,255,0.12); border: 1.5px dashed rgba(255,255,255,0.55);
+    box-shadow: none; color: #fff;
+  }
+  .event-band .event-card.partner:hover { border-color: #fff; }
+  .event-band .event-card.partner .event-title { color: #fff; }
+  .event-band .event-card.partner .event-desc { color: rgba(255,255,255,0.86); }
+  .event-band .event-partner-pill { background: rgba(255,255,255,0.2); color: #fff; }
+  .event-band .event-partner-btn { background: #fff; color: var(--brand); }
+  @media (min-width: 960px) {
+    .event-band-desc { font-size: 16px; }
+    .event-band-tag { font-size: 15px; padding: 10px 18px; }
+    .event-band-cards { gap: 16px; }
+    .event-band .event-card { padding: 26px 28px; }
+    .event-band .event-head { margin-bottom: 12px; }
+    .event-band .event-ig { font-size: 14.5px; }
+    .event-band .event-live { font-size: 12px; padding: 4px 11px; }
+    .event-band .event-title { font-size: 21px; }
+    .event-band .event-desc { font-size: 14.5px; }
+    .event-band .event-steps li { padding: 12px 13px; }
+    .event-band .event-step-n { width: 27px; height: 27px; font-size: 13px; }
+    .event-band .event-steps li div b { font-size: 14.5px; }
+    .event-band .event-steps li div span { font-size: 12.5px; }
+    .event-band .event-cta { padding: 13px 24px; font-size: 14.5px; }
+    .event-band .event-partner-btn { padding: 14px 18px; font-size: 14.5px; border-radius: 14px; }
   }
 
   /* Newsletter Band */
@@ -888,21 +1020,21 @@
   <div class="header-inner">
     <div class="header-top">
       <div class="logo" onclick="goTab('home')">RUCL</div>
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="home" onclick="goTab('home')">홈</button>
+        <button class="nav-tab" data-tab="all" onclick="goTab('all')">대회일정</button>
+        <button class="nav-tab t-open" data-tab="open" onclick="goTab('open')">접수중<span class="nav-cnt" id="navCntOpen">0</span></button>
+        <button class="nav-tab t-up" data-tab="upcoming" onclick="goTab('upcoming')">접수예정<span class="nav-cnt" id="navCntUp">0</span></button>
+        <button class="nav-tab t-tba" data-tab="tba" onclick="goTab('tba')">접수미정<span class="nav-cnt" id="navCntTba">0</span></button>
+        <button class="nav-tab" data-tab="monthly" onclick="goTab('monthly')">월별보기</button>
+        <button class="nav-tab" data-tab="calendar" onclick="goTab('calendar')">캘린더</button>
+        <button class="nav-tab" data-tab="bio" onclick="goTab('bio')">바이오링크</button>
+      </nav>
       <div class="header-actions">
         <button class="saved-pill" onclick="goTab('saved')">★ 북마크 <span id="topSavedCnt">0</span></button>
         <button class="menu-btn" aria-label="목차 열기" onclick="openDrawer()">☰</button>
       </div>
     </div>
-    <nav class="nav-tabs" id="navTabs">
-      <button class="nav-tab active" data-tab="home" onclick="goTab('home')">홈</button>
-      <button class="nav-tab" data-tab="all" onclick="goTab('all')">대회일정</button>
-      <button class="nav-tab t-open" data-tab="open" onclick="goTab('open')">접수중</button>
-      <button class="nav-tab t-up" data-tab="upcoming" onclick="goTab('upcoming')">접수예정</button>
-      <button class="nav-tab t-tba" data-tab="tba" onclick="goTab('tba')">접수미정</button>
-      <button class="nav-tab" data-tab="monthly" onclick="goTab('monthly')">월별보기</button>
-      <button class="nav-tab" data-tab="calendar" onclick="goTab('calendar')">캘린더</button>
-      <button class="nav-tab" data-tab="bio" onclick="goTab('bio')">바이오링크</button>
-    </nav>
   </div>
 </header>
 
@@ -916,7 +1048,7 @@
         <form class="hero-search" onsubmit="onHeroSearch(event)">
           <span style="color:var(--ink-3);font-size:16px;flex-shrink:0;">🔍</span>
           <input id="heroQuery" type="search" placeholder="대회명, 하이록스, 지역(서울·부산), 10KM 검색" oninput="renderHeroLiveSearch()">
-          <button type="submit" aria-label="대회 찾기">→</button>
+          <button type="submit" aria-label="대회 찾기"><span class="hs-txt">대회 찾아보기</span><span class="hs-ico">→</span></button>
         </form>
         <div id="heroLiveResult" class="list-box hidden" style="margin-top:12px;">
           <div class="list-bar"><span>검색 결과 <strong id="heroLiveCnt">0개</strong></span><button type="button" class="list-more" onclick="onHeroSearch(new Event('submit'))">전체 화면으로 →</button></div>
@@ -999,32 +1131,41 @@
       </div>
     </section>
 
-    <!-- INSTAGRAM EVENT SECTION -->
-    <section class="section-block" id="instagramEvent">
-      <span class="sec-badge open" style="background:#E1306C;">INSTAGRAM EVENT</span>
-      <h2 class="sec-h2">팔로우 · 좋아요 · 댓글,<br>무료 참가권 받아가세요!</h2>
-      <div class="event-grid">
-        <div class="event-card main">
-          <div class="event-head">
-            <span class="event-ig">@rucl.kr</span>
-            <span class="event-live">참가권 증정</span>
+    <!-- INSTAGRAM EVENT BAND (full-bleed blue) -->
+    <section class="event-band" id="instagramEvent">
+      <div class="event-band-inner">
+        <div class="event-band-left">
+          <span class="event-band-label">📸 INSTAGRAM EVENT</span>
+          <h2 class="event-band-title">팔로우 · 좋아요 · 댓글,<br>무료 참가권 받아가세요!</h2>
+          <p class="event-band-desc">이벤트 게시물에 좋아요를 누르고, 참가하고 싶은 종목을 댓글로 남겨 주세요. 추천으로 무료 참가권을 드려요.</p>
+          <div class="event-band-tags">
+            <span class="event-band-tag">♡ 좋아요 누르기</span>
+            <span class="event-band-tag">💬 종목 댓글 남기기</span>
           </div>
-          <h3 class="event-title">러클 인스타그램 무료 참가권 이벤트</h3>
-          <p class="event-desc">@rucl.kr 인스타그램에서 마라톤·하이록스 무료 참가권을 꾸준히 증정합니다. 참여 방법은 세 가지면 충분해요.</p>
-          <ol class="event-steps">
-            <li><span class="event-step-n">1</span><div><b>팔로우</b><span>@rucl.kr 팔로우</span></div></li>
-            <li><span class="event-step-n">2</span><div><b>좋아요</b><span>이벤트 게시물 좋아요</span></div></li>
-            <li><span class="event-step-n">3</span><div><b>댓글</b><span>친구 태그 · 응원 댓글</span></div></li>
-          </ol>
-          <a class="event-cta" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">@rucl.kr 이벤트 보러 가기 →</a>
         </div>
-        <div class="event-card partner" onclick="openSupportModal('partner')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSupportModal('partner');}">
-          <div>
-            <span class="event-partner-pill">주최 측 · 브랜드</span>
-            <h3 class="event-title" style="margin-top:10px;">우리 대회도 이벤트 열기</h3>
-            <p class="event-desc" style="margin-bottom:0;">@rucl.kr 참가권 댓글 이벤트, 피드·릴스 협업으로 대회를 알려보세요.</p>
+        <div class="event-band-cards">
+          <div class="event-card main">
+            <div class="event-head">
+              <span class="event-ig">@rucl.kr</span>
+              <span class="event-live">참가권 증정</span>
+            </div>
+            <h3 class="event-title">러클 인스타그램 무료 참가권 이벤트</h3>
+            <p class="event-desc">@rucl.kr 인스타그램에서 마라톤·하이록스 무료 참가권을 꾸준히 증정합니다. 참여 방법은 세 가지면 충분해요.</p>
+            <ol class="event-steps">
+              <li><span class="event-step-n">1</span><div><b>팔로우</b><span>@rucl.kr 팔로우</span></div></li>
+              <li><span class="event-step-n">2</span><div><b>좋아요</b><span>이벤트 게시물 좋아요</span></div></li>
+              <li><span class="event-step-n">3</span><div><b>댓글</b><span>친구 태그 · 응원 댓글</span></div></li>
+            </ol>
+            <a class="event-cta" href="https://www.instagram.com/rucl.kr" target="_blank" rel="noopener">@rucl.kr 이벤트 보러 가기 →</a>
           </div>
-          <span class="event-partner-btn">이벤트·제휴 문의 →</span>
+          <div class="event-card partner" onclick="openSupportModal('partner')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSupportModal('partner');}">
+            <div>
+              <span class="event-partner-pill">주최 측 · 브랜드</span>
+              <h3 class="event-title" style="margin-top:10px;">우리 대회도 이벤트 열기</h3>
+              <p class="event-desc" style="margin-bottom:0;">@rucl.kr 참가권 댓글 이벤트, 피드·릴스 협업으로 대회를 알려보세요.</p>
+            </div>
+            <span class="event-partner-btn">이벤트·제휴 문의 →</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1099,7 +1240,7 @@
       <form class="hero-search" style="margin-bottom:14px;" onsubmit="onHyroxSearch(event)">
         <span style="color:var(--ink-3);font-size:16px;flex-shrink:0;">🔍</span>
         <input id="hyroxQuery" type="search" placeholder="하이록스, 로어그릿, 인천, 홍콩, 오사카 검색" oninput="renderHomeHyrox()">
-        <button type="submit" aria-label="하이록스 검색">→</button>
+        <button type="submit" aria-label="하이록스 검색"><span class="hs-txt">검색</span><span class="hs-ico">→</span></button>
       </form>
       <div class="list-box">
         <div class="list-bar"><span>국내·아시아 하이록스 &amp; 로어그릿 <strong id="homeHyroxCnt">0개</strong></span><button class="list-more" onclick="goQuick('all','하이록스')">전체보기 →</button></div>
@@ -1547,6 +1688,9 @@ function renderHome() {
   document.getElementById("liveOpen").innerHTML = `${openR.length}<small>개</small>`;
   document.getElementById("liveUp").textContent = upR.length;
   document.getElementById("liveTba").textContent = tbaR.length;
+  document.getElementById("navCntOpen").textContent = openR.length;
+  document.getElementById("navCntUp").textContent = upR.length;
+  document.getElementById("navCntTba").textContent = tbaR.length;
 
   document.getElementById("homeOpenCnt").textContent = `${openR.length}개`;
   document.getElementById("homeUpCnt").textContent = `${upR.length}개`;
