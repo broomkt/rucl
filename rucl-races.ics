@@ -208,20 +208,6 @@ LOCATION:전국 어디서나(온라인)
 DESCRIPTION:2026.12.01~2027.01.30 | https://www.animallace.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:race-seoul-bulamsan-trail-2027@rucl.kr
-DTSTART;VALUE=DATE:20270109
-SUMMARY:[대회] 2027 서울 불암산트레일
-LOCATION:불암산관리사무소 주차장
-DESCRIPTION:~2027.01.08 | 12KM | http://www.mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=337
-END:VEVENT
-BEGIN:VEVENT
-UID:reg-seoul-bulamsan-trail-2027@rucl.kr
-DTSTART;VALUE=DATE:20270108
-SUMMARY:[접수] 2027 서울 불암산트레일
-LOCATION:불암산관리사무소 주차장
-DESCRIPTION:~2027.01.08 | http://www.mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=337
-END:VEVENT
-BEGIN:VEVENT
 UID:race-animalrun-sheep-2027-01@rucl.kr
 DTSTART;VALUE=DATE:20270109
 SUMMARY:[대회] 2027 애니멀런 1월 양런 (버추얼)
@@ -1164,14 +1150,14 @@ UID:race-taehwagang-international-marathon-2027@rucl.kr
 DTSTART;VALUE=DATE:20270327
 SUMMARY:[대회] 제24회 태화강 국제마라톤대회
 LOCATION:태화강국가정원 야외공연장
-DESCRIPTION:2027.01.01~2027.02.21 | FULL, HALF, 10KM, 5KM | https://www.ulsanmaeilmara.com/
+DESCRIPTION:2027.01.11~2027.02.04 | FULL, HALF, 10KM, 5KM | https://www.ulsanmaeilmara.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-taehwagang-international-marathon-2027@rucl.kr
-DTSTART;VALUE=DATE:20270101
+DTSTART;VALUE=DATE:20270111
 SUMMARY:[접수] 제24회 태화강 국제마라톤대회
 LOCATION:태화강국가정원 야외공연장
-DESCRIPTION:2027.01.01~2027.02.21 | https://www.ulsanmaeilmara.com/
+DESCRIPTION:2027.01.11~2027.02.04 | https://www.ulsanmaeilmara.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-chuncheon-soyanggang-spring-2027@rucl.kr
