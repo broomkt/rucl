@@ -75,20 +75,6 @@ LOCATION:킨텍스 제2전시장 7·8홀
 DESCRIPTION:2026.10.06~2026.12.23 | https://www.beatempokorea.com/home/
 END:VEVENT
 BEGIN:VEVENT
-UID:race-osk-seoul-dulle-100mile-winter-2026@rucl.kr
-DTSTART;VALUE=DATE:20261225
-SUMMARY:[대회] OSK 서울 둘레길 100마일 트레일워커 (겨울버전)
-LOCATION:상암 월드컵경기장 앞
-DESCRIPTION:2026.07.28~2026.12.05 | 100마일 | https://osk.run/
-END:VEVENT
-BEGIN:VEVENT
-UID:reg-osk-seoul-dulle-100mile-winter-2026@rucl.kr
-DTSTART;VALUE=DATE:20260728
-SUMMARY:[접수] OSK 서울 둘레길 100마일 트레일워커 (겨울버전)
-LOCATION:상암 월드컵경기장 앞
-DESCRIPTION:2026.07.28~2026.12.05 | https://osk.run/
-END:VEVENT
-BEGIN:VEVENT
 UID:race-gyeongju-namsan-tongpo-trail-2026@rucl.kr
 DTSTART;VALUE=DATE:20261227
 SUMMARY:[대회] 경주남산-통포트레일런
@@ -282,14 +268,14 @@ UID:race-jeonmahyeop-newyear-free-10k-2027@rucl.kr
 DTSTART;VALUE=DATE:20270116
 SUMMARY:[대회] 2027 전마협 새해 맞이 무료 초청 10km 런
 LOCATION:금산세계인삼엑스포 주차장
-DESCRIPTION:2026.12.23~2027.01.10 | 10KM, 5KM | https://mara1080.com/event/a78b48b3-2703-4fda-bdc7-5598f5154fc5
+DESCRIPTION:2026.12.23~2027.01.07 | 10KM, 5KM | https://mara1080.com/event/a78b48b3-2703-4fda-bdc7-5598f5154fc5
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-jeonmahyeop-newyear-free-10k-2027@rucl.kr
 DTSTART;VALUE=DATE:20261223
 SUMMARY:[접수] 2027 전마협 새해 맞이 무료 초청 10km 런
 LOCATION:금산세계인삼엑스포 주차장
-DESCRIPTION:2026.12.23~2027.01.10 | https://mara1080.com/event/a78b48b3-2703-4fda-bdc7-5598f5154fc5
+DESCRIPTION:2026.12.23~2027.01.07 | https://mara1080.com/event/a78b48b3-2703-4fda-bdc7-5598f5154fc5
 END:VEVENT
 BEGIN:VEVENT
 UID:race-ror-grit-songdo-2027@rucl.kr
@@ -464,14 +450,14 @@ UID:race-goheung-nuriho-2027@rucl.kr
 DTSTART;VALUE=DATE:20270213
 SUMMARY:[대회] 2027 전마협 고흥 누리호 마라톤대회
 LOCATION:고흥만 수변노을공원
-DESCRIPTION:2026.10.16~선착순 마감 | HALF, 10KM, 5KM | https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168
+DESCRIPTION:2026.10.16~2027.01.01 | HALF, 10KM, 5KM | https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-goheung-nuriho-2027@rucl.kr
 DTSTART;VALUE=DATE:20261016
 SUMMARY:[접수] 2027 전마협 고흥 누리호 마라톤대회
 LOCATION:고흥만 수변노을공원
-DESCRIPTION:2026.10.16~선착순 마감 | https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168
+DESCRIPTION:2026.10.16~2027.01.01 | https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168
 END:VEVENT
 BEGIN:VEVENT
 UID:race-daegu-bungeoppang-trail-2027@rucl.kr
@@ -541,14 +527,14 @@ UID:race-cheongju-musimcheon-sat-2027@rucl.kr
 DTSTART;VALUE=DATE:20270220
 SUMMARY:[대회] 2027 전마협 청주 무심천 투데이 마라톤대회 (토)
 LOCATION:청주 무심천 롤러스케이트장
-DESCRIPTION:2026.09.16~선착순 마감 | HALF, 10KM, 5KM | https://mara1080.com/event/3a1225a6-b473-4fb7-8f26-cda304cff617
+DESCRIPTION:2026.09.16~2026.12.30 | HALF, 10KM, 5KM | https://mara1080.com/event/3a1225a6-b473-4fb7-8f26-cda304cff617
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-cheongju-musimcheon-sat-2027@rucl.kr
 DTSTART;VALUE=DATE:20260916
 SUMMARY:[접수] 2027 전마협 청주 무심천 투데이 마라톤대회 (토)
 LOCATION:청주 무심천 롤러스케이트장
-DESCRIPTION:2026.09.16~선착순 마감 | https://mara1080.com/event/3a1225a6-b473-4fb7-8f26-cda304cff617
+DESCRIPTION:2026.09.16~2026.12.30 | https://mara1080.com/event/3a1225a6-b473-4fb7-8f26-cda304cff617
 END:VEVENT
 BEGIN:VEVENT
 UID:race-miryang-arirang-marathon-2027@rucl.kr
@@ -583,14 +569,14 @@ UID:race-cheongju-musimcheon-sun-2027@rucl.kr
 DTSTART;VALUE=DATE:20270221
 SUMMARY:[대회] 2027 전마협 청주 무심천 투데이 마라톤대회 (일)
 LOCATION:청주 무심천 롤러스케이트장
-DESCRIPTION:2026.09.17~선착순 마감 | FULL, HALF, 10KM, 5KM | https://mara1080.com/event/b1aef378-cf4a-43b9-b2fd-a2d1ae33bc15
+DESCRIPTION:2026.09.17~2026.12.30 | FULL, HALF, 10KM, 5KM | https://mara1080.com/event/b1aef378-cf4a-43b9-b2fd-a2d1ae33bc15
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-cheongju-musimcheon-sun-2027@rucl.kr
 DTSTART;VALUE=DATE:20260917
 SUMMARY:[접수] 2027 전마협 청주 무심천 투데이 마라톤대회 (일)
 LOCATION:청주 무심천 롤러스케이트장
-DESCRIPTION:2026.09.17~선착순 마감 | https://mara1080.com/event/b1aef378-cf4a-43b9-b2fd-a2d1ae33bc15
+DESCRIPTION:2026.09.17~2026.12.30 | https://mara1080.com/event/b1aef378-cf4a-43b9-b2fd-a2d1ae33bc15
 END:VEVENT
 BEGIN:VEVENT
 UID:race-surisan-backyard-ultra-2027@rucl.kr
@@ -1115,7 +1101,14 @@ UID:race-asan-hope-sharing-marathon-2027@rucl.kr
 DTSTART;VALUE=DATE:20270321
 SUMMARY:[대회] 2027 아산희망나눔 마라톤
 LOCATION:아산 은행나무길
-DESCRIPTION:접수 일정 미정 | 10KM, 5KM, 걷기 | https://asanhope2027.imweb.me/
+DESCRIPTION:2026.12.04~2027.03.20 | 10KM, 5KM, 걷기 | https://asanhope2027.imweb.me/
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-asan-hope-sharing-marathon-2027@rucl.kr
+DTSTART;VALUE=DATE:20261204
+SUMMARY:[접수] 2027 아산희망나눔 마라톤
+LOCATION:아산 은행나무길
+DESCRIPTION:2026.12.04~2027.03.20 | https://asanhope2027.imweb.me/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-urunning-festa-spring-2027@rucl.kr
@@ -1150,14 +1143,14 @@ UID:race-taehwagang-international-marathon-2027@rucl.kr
 DTSTART;VALUE=DATE:20270327
 SUMMARY:[대회] 제24회 태화강 국제마라톤대회
 LOCATION:태화강국가정원 야외공연장
-DESCRIPTION:2027.01.11~2027.02.04 | FULL, HALF, 10KM, 5KM | https://www.ulsanmaeilmara.com/
+DESCRIPTION:2027.01.11~2027.02.04 | FULL, HALF, 10KM, 5KM | https://ulsanmaeilmara.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-taehwagang-international-marathon-2027@rucl.kr
 DTSTART;VALUE=DATE:20270111
 SUMMARY:[접수] 제24회 태화강 국제마라톤대회
 LOCATION:태화강국가정원 야외공연장
-DESCRIPTION:2027.01.11~2027.02.04 | https://www.ulsanmaeilmara.com/
+DESCRIPTION:2027.01.11~2027.02.04 | https://ulsanmaeilmara.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-chuncheon-soyanggang-spring-2027@rucl.kr
@@ -1220,7 +1213,7 @@ UID:race-jeju-mbc-peace-marathon-2027@rucl.kr
 DTSTART;VALUE=DATE:20270328
 SUMMARY:[대회] 2027 제주MBC 국제평화마라톤
 LOCATION:한림종합운동장
-DESCRIPTION:2027.01.11~선착순 마감 | 추후 공지 | http://43marathon.jejumbc.com/
+DESCRIPTION:2027.01.11~선착순 마감 | HALF, 10KM | http://43marathon.jejumbc.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-jeju-mbc-peace-marathon-2027@rucl.kr
@@ -1815,14 +1808,14 @@ UID:race-muuido-hidden-trails-2027@rucl.kr
 DTSTART;VALUE=DATE:20270509
 SUMMARY:[대회] 2027 무의도 구석구석 국제트레일런
 LOCATION:무의도 하나개해수욕장
-DESCRIPTION:2026.12.22~2027.04.09 | 25KM, 12KM | https://cafe.naver.com/matrailrun
+DESCRIPTION:2026.12.22~2027.04.19 | 25KM, 12KM | https://cafe.naver.com/matrailrun
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-muuido-hidden-trails-2027@rucl.kr
 DTSTART;VALUE=DATE:20261222
 SUMMARY:[접수] 2027 무의도 구석구석 국제트레일런
 LOCATION:무의도 하나개해수욕장
-DESCRIPTION:2026.12.22~2027.04.09 | https://cafe.naver.com/matrailrun
+DESCRIPTION:2026.12.22~2027.04.19 | https://cafe.naver.com/matrailrun
 END:VEVENT
 BEGIN:VEVENT
 UID:race-wings-for-life-world-run-bucheon-2027@rucl.kr
