@@ -61,34 +61,6 @@ LOCATION:전국 어디서나(온라인)
 DESCRIPTION:2026.12.14~2027.01.31 | https://jgmrun.com/1231run.html
 END:VEVENT
 BEGIN:VEVENT
-UID:race-beatempo-korea-2026@rucl.kr
-DTSTART;VALUE=DATE:20261225
-SUMMARY:[대회] BEATEMPO KOREA 2026 X F45 (비트템포 코리아)
-LOCATION:킨텍스 제2전시장 7·8홀
-DESCRIPTION:2026.10.06~2026.12.23 | 10KM (실내 트랙), 5KM (실내 트랙) | https://www.beatempokorea.com/home/
-END:VEVENT
-BEGIN:VEVENT
-UID:reg-beatempo-korea-2026@rucl.kr
-DTSTART;VALUE=DATE:20261006
-SUMMARY:[접수] BEATEMPO KOREA 2026 X F45 (비트템포 코리아)
-LOCATION:킨텍스 제2전시장 7·8홀
-DESCRIPTION:2026.10.06~2026.12.23 | https://www.beatempokorea.com/home/
-END:VEVENT
-BEGIN:VEVENT
-UID:race-gyeongju-namsan-tongpo-trail-2026@rucl.kr
-DTSTART;VALUE=DATE:20261227
-SUMMARY:[대회] 경주남산-통포트레일런
-LOCATION:경주 남산 통일전 주차장
-DESCRIPTION:~2026.12.26 | 18KM, 10KM | http://www.mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=336
-END:VEVENT
-BEGIN:VEVENT
-UID:reg-gyeongju-namsan-tongpo-trail-2026@rucl.kr
-DTSTART;VALUE=DATE:20261226
-SUMMARY:[접수] 경주남산-통포트레일런
-LOCATION:경주 남산 통일전 주차장
-DESCRIPTION:~2026.12.26 | http://www.mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=336
-END:VEVENT
-BEGIN:VEVENT
 UID:race-geoje-santago-p200-2027@rucl.kr
 DTSTART;VALUE=DATE:20270101
 SUMMARY:[대회] 2027 거제산타고 P200 (GEOJE SANTAGO STAGE 4 P200)
@@ -1612,14 +1584,14 @@ UID:race-mudeungsan-trail-2027@rucl.kr
 DTSTART;VALUE=DATE:20270418
 SUMMARY:[대회] 제4회 무등산 더블하트 국제트레일런대회
 LOCATION:조선대학교 대운동장·무등산 일대
-DESCRIPTION:2026.12.04~2027.03.30 | 마스터 50KM, 챌린지 40KM, 힐링 16KM | https://www.cuk-sports.com/
+DESCRIPTION:2027.01.01~2027.03.30 | 마스터 50KM, 챌린지 40KM, 힐링 16KM | https://www.cuk-sports.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-mudeungsan-trail-2027@rucl.kr
-DTSTART;VALUE=DATE:20261204
+DTSTART;VALUE=DATE:20270101
 SUMMARY:[접수] 제4회 무등산 더블하트 국제트레일런대회
 LOCATION:조선대학교 대운동장·무등산 일대
-DESCRIPTION:2026.12.04~2027.03.30 | https://www.cuk-sports.com/
+DESCRIPTION:2027.01.01~2027.03.30 | https://www.cuk-sports.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-gijang-oceanview-marathon-2027@rucl.kr
