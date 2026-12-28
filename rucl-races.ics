@@ -92,14 +92,14 @@ BEGIN:VEVENT
 UID:race-sunyang-maenmom-marathon-2027@rucl.kr
 DTSTART;VALUE=DATE:20270101
 SUMMARY:[대회] 2027 선양 맨몸마라톤
-LOCATION:대전컨벤션센터(DCC) 앞 잔디광장
+LOCATION:대전컨벤션센터(DCC) 제2전시장 앞 갑천변 잔디광장
 DESCRIPTION:2026.11.09~2026.11.22 | 7KM | https://www.djmmrun.co.kr/
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-sunyang-maenmom-marathon-2027@rucl.kr
 DTSTART;VALUE=DATE:20261109
 SUMMARY:[접수] 2027 선양 맨몸마라톤
-LOCATION:대전컨벤션센터(DCC) 앞 잔디광장
+LOCATION:대전컨벤션센터(DCC) 제2전시장 앞 갑천변 잔디광장
 DESCRIPTION:2026.11.09~2026.11.22 | https://www.djmmrun.co.kr/
 END:VEVENT
 BEGIN:VEVENT
@@ -1020,6 +1020,20 @@ LOCATION:우이천 다목적광장
 DESCRIPTION:2026.11.24~2027.03.07 | https://youngrace.kr/
 END:VEVENT
 BEGIN:VEVENT
+UID:race-kis-trail-jeju-2027@rucl.kr
+DTSTART;VALUE=DATE:20270320
+SUMMARY:[대회] 2027 KIS 트레일 제주 (KIS TRAIL JEJU OREUM)
+LOCATION:제주당 복합문화공간 주차장
+DESCRIPTION:2026.12.29~선착순 마감 | 31K, 12K, 5K (체험코스), 키즈레이스 | https://kistrail.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-kis-trail-jeju-2027@rucl.kr
+DTSTART;VALUE=DATE:20261229
+SUMMARY:[접수] 2027 KIS 트레일 제주 (KIS TRAIL JEJU OREUM)
+LOCATION:제주당 복합문화공간 주차장
+DESCRIPTION:2026.12.29~선착순 마감 | https://kistrail.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:race-pohang-steel-marathon-2027@rucl.kr
 DTSTART;VALUE=DATE:20270320
 SUMMARY:[대회] 2027 제11회 포항철강마라톤
@@ -1724,14 +1738,14 @@ UID:race-deogyusan-yukgu-trail-2027@rucl.kr
 DTSTART;VALUE=DATE:20270502
 SUMMARY:[대회] 2027 덕유산 육구종주 Trail Running
 LOCATION:육십령휴게소
-DESCRIPTION:2027.01.01~선착순 마감 | 33KM | http://koreatrail.net/home/main.php?link=event&einc=eindex&opp=20260126184956&csno=20191202161310
+DESCRIPTION:2026.01.01~2027.05.31 | 33KM | http://koreatrail.net/home/main.php?link=event&einc=eindex&opp=20260126184956&csno=20191202161310
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-deogyusan-yukgu-trail-2027@rucl.kr
-DTSTART;VALUE=DATE:20270101
+DTSTART;VALUE=DATE:20260101
 SUMMARY:[접수] 2027 덕유산 육구종주 Trail Running
 LOCATION:육십령휴게소
-DESCRIPTION:2027.01.01~선착순 마감 | http://koreatrail.net/home/main.php?link=event&einc=eindex&opp=20260126184956&csno=20191202161310
+DESCRIPTION:2026.01.01~2027.05.31 | http://koreatrail.net/home/main.php?link=event&einc=eindex&opp=20260126184956&csno=20191202161310
 END:VEVENT
 BEGIN:VEVENT
 UID:race-dtrail-spring-daedeok-2027@rucl.kr
