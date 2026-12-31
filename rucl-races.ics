@@ -5,48 +5,6 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:RUCL 전국 마라톤 일정
 X-WR-TIMEZONE:Asia/Seoul
 BEGIN:VEVENT
-UID:race-dangdang-chihuahua-virtual-2026-12@rucl.kr
-DTSTART;VALUE=DATE:20261210
-SUMMARY:[대회] 2026 댕댕이레이스 12월 치와와런 (버추얼)
-LOCATION:전국 어디서나(온라인)
-DESCRIPTION:2026.11.03~2026.12.30 | 2.3KM, 4.2KM | https://www.animallace.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:reg-dangdang-chihuahua-virtual-2026-12@rucl.kr
-DTSTART;VALUE=DATE:20261103
-SUMMARY:[접수] 2026 댕댕이레이스 12월 치와와런 (버추얼)
-LOCATION:전국 어디서나(온라인)
-DESCRIPTION:2026.11.03~2026.12.30 | https://www.animallace.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:race-animalrun-panda-2026-12@rucl.kr
-DTSTART;VALUE=DATE:20261210
-SUMMARY:[대회] 2026 애니멀런 12월 판다런 (버추얼)
-LOCATION:전국 어디서나(온라인)
-DESCRIPTION:2026.11.03~2026.12.30 | 6.3KM, 10.3KM | https://www.animallace.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:reg-animalrun-panda-2026-12@rucl.kr
-DTSTART;VALUE=DATE:20261103
-SUMMARY:[접수] 2026 애니멀런 12월 판다런 (버추얼)
-LOCATION:전국 어디서나(온라인)
-DESCRIPTION:2026.11.03~2026.12.30 | https://www.animallace.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:race-christmas-run-virtual-2026@rucl.kr
-DTSTART;VALUE=DATE:20261210
-SUMMARY:[대회] 2026 크리스마스런 (버추얼)
-LOCATION:전국 어디서나(온라인)
-DESCRIPTION:2026.10.16~2026.12.29 | 3.5KM, 8KM | https://www.animallace.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:reg-christmas-run-virtual-2026@rucl.kr
-DTSTART;VALUE=DATE:20261016
-SUMMARY:[접수] 2026 크리스마스런 (버추얼)
-LOCATION:전국 어디서나(온라인)
-DESCRIPTION:2026.10.16~2026.12.29 | https://www.animallace.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:race-jgmrun-1231-run-2026@rucl.kr
 DTSTART;VALUE=DATE:20261214
 SUMMARY:[대회] 1231 RUN 연말 나눔런 (버추얼)
@@ -65,14 +23,14 @@ UID:race-geoje-santago-p200-2027@rucl.kr
 DTSTART;VALUE=DATE:20270101
 SUMMARY:[대회] 2027 거제산타고 P200 (GEOJE SANTAGO STAGE 4 P200)
 LOCATION:거제파노라마케이블카 출발·골인 (거제 11대 명산 200km, 숙박 장평 오아시스호텔)
-DESCRIPTION:2026.11.03~선착순 마감 | DAY 1 (케이블카→동부마을), DAY 2 (동부마을→장평), DAY 3 (장평→명재쉼터), DAY 4 (명재쉼터→케이블카), 외 1개 | https://santago200.creatorlink.net/
+DESCRIPTION:2026.11.03~접수 마감 | DAY 1 (케이블카→동부마을), DAY 2 (동부마을→장평), DAY 3 (장평→명재쉼터), DAY 4 (명재쉼터→케이블카), 외 1개 | https://santago200.creatorlink.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-geoje-santago-p200-2027@rucl.kr
 DTSTART;VALUE=DATE:20261103
 SUMMARY:[접수] 2027 거제산타고 P200 (GEOJE SANTAGO STAGE 4 P200)
 LOCATION:거제파노라마케이블카 출발·골인 (거제 11대 명산 200km, 숙박 장평 오아시스호텔)
-DESCRIPTION:2026.11.03~선착순 마감 | https://santago200.creatorlink.net/
+DESCRIPTION:2026.11.03~접수 마감 | https://santago200.creatorlink.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-saehae-ilchulrun-2027@rucl.kr
@@ -432,6 +390,13 @@ LOCATION:고흥만 수변노을공원
 DESCRIPTION:2026.10.16~2027.01.26 | https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168
 END:VEVENT
 BEGIN:VEVENT
+UID:race-boseong-greentea-marathon-2027@rucl.kr
+DTSTART;VALUE=DATE:20270213
+SUMMARY:[대회] 2027 제22회 보성 녹차 마라톤대회
+LOCATION:추후 공지
+DESCRIPTION:접수 일정 미정 | 추후 공지 | https://mara1080.com/schedule
+END:VEVENT
+BEGIN:VEVENT
 UID:race-daegu-bungeoppang-trail-2027@rucl.kr
 DTSTART;VALUE=DATE:20270214
 SUMMARY:[대회] 2027 대구 붕어빵트레일
@@ -684,6 +649,13 @@ LOCATION:정읍체육트레이닝센터
 DESCRIPTION:2026.11.17~2027.01.20 | https://jp.myrunup.kr
 END:VEVENT
 BEGIN:VEVENT
+UID:race-busan-k-run-2027@rucl.kr
+DTSTART;VALUE=DATE:20270228
+SUMMARY:[대회] 2027 환경사랑 부산 K-런
+LOCATION:추후 공지
+DESCRIPTION:접수 일정 미정 | 추후 공지 | https://k-player.or.kr/
+END:VEVENT
+BEGIN:VEVENT
 UID:race-wildfire-prevention-seoul-2027@rucl.kr
 DTSTART;VALUE=DATE:20270228
 SUMMARY:[대회] 제11회 산불조심 한국서울마라톤대회
@@ -696,6 +668,13 @@ DTSTART;VALUE=DATE:20261110
 SUMMARY:[접수] 제11회 산불조심 한국서울마라톤대회
 LOCATION:광평교 운동장
 DESCRIPTION:2026.11.10~2027.01.31 | https://nobulrun.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-gwangju-ilbo-samiljeol-marathon-2027@rucl.kr
+DTSTART;VALUE=DATE:20270228
+SUMMARY:[대회] 제62회 광주일보 3.1절 전국마라톤대회
+LOCATION:추후 공지
+DESCRIPTION:접수 일정 미정 | 추후 공지 | https://mara.kjmedia.co.kr/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-incheon-samiljeol-108-marathon-2027@rucl.kr
@@ -758,14 +737,14 @@ UID:race-chuncheon-samiljeol-health-run-2027@rucl.kr
 DTSTART;VALUE=DATE:20270301
 SUMMARY:[대회] 2027 춘천 3·1절 건강달리기 (제28회 강원특별자치도민 건강달리기대회)
 LOCATION:강원일보 본사 앞 특설행사장
-DESCRIPTION:2027.01.02~2027.02.19 | 10KM, 5KM | https://www.kw-marathon.com/
+DESCRIPTION:2027.01.01~2027.02.19 | 10KM, 5KM | https://www.kw-marathon.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-chuncheon-samiljeol-health-run-2027@rucl.kr
-DTSTART;VALUE=DATE:20270102
+DTSTART;VALUE=DATE:20270101
 SUMMARY:[접수] 2027 춘천 3·1절 건강달리기 (제28회 강원특별자치도민 건강달리기대회)
 LOCATION:강원일보 본사 앞 특설행사장
-DESCRIPTION:2027.01.02~2027.02.19 | https://www.kw-marathon.com/
+DESCRIPTION:2027.01.01~2027.02.19 | https://www.kw-marathon.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-qaja-samiljeol-run-2027@rucl.kr
@@ -815,6 +794,13 @@ DTSTART;VALUE=DATE:20270306
 SUMMARY:[대회] HYROX 하노이 2027
 LOCATION:베트남 하노이
 DESCRIPTION:선착순 판매 중 | 하이브리드 · Open/Pro · Doubles · Relay | https://hyrox.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-seoul-gyeonggi-athletics-half-2027@rucl.kr
+DTSTART;VALUE=DATE:20270306
+SUMMARY:[대회] 제3회 서울경기육상연합 하프마라톤대회
+LOCATION:추후 공지
+DESCRIPTION:접수 일정 미정 | 추후 공지 | https://sgrun.kr/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-daejeon-trail-speedrun-2027@rucl.kr
@@ -929,6 +915,13 @@ LOCATION:금산인삼엑스포주차장
 DESCRIPTION:~2027.01.31 | https://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29
 END:VEVENT
 BEGIN:VEVENT
+UID:race-bulls-race-2027@rucl.kr
+DTSTART;VALUE=DATE:20270313
+SUMMARY:[대회] 2027 불스레이스 (제18회 금융투자인 마라톤대회)
+LOCATION:추후 공지
+DESCRIPTION:접수 일정 미정 | 10KM, 5KM | https://runningon.co.kr/races/bulls-race-2027
+END:VEVENT
+BEGIN:VEVENT
 UID:race-korea-open-race-2027@rucl.kr
 DTSTART;VALUE=DATE:20270313
 SUMMARY:[대회] 2027 제5회 코리아오픈레이스
@@ -968,14 +961,14 @@ UID:race-busan-dadaepo-marathon-2027@rucl.kr
 DTSTART;VALUE=DATE:20270314
 SUMMARY:[대회] 2027 부산 다대포 마라톤 대회
 LOCATION:다대포해수욕장 일원
-DESCRIPTION:2026.11.17~선착순 마감 | HALF, 10KM, 5KM | https://dadaeporun.kr
+DESCRIPTION:2026.11.17~2026.12.31 | HALF, 10KM, 5KM | https://dadaeporun.kr
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-busan-dadaepo-marathon-2027@rucl.kr
 DTSTART;VALUE=DATE:20261117
 SUMMARY:[접수] 2027 부산 다대포 마라톤 대회
 LOCATION:다대포해수욕장 일원
-DESCRIPTION:2026.11.17~선착순 마감 | https://dadaeporun.kr
+DESCRIPTION:2026.11.17~2026.12.31 | https://dadaeporun.kr
 END:VEVENT
 BEGIN:VEVENT
 UID:race-namsan-ujeong-2027@rucl.kr
@@ -1046,6 +1039,13 @@ DTSTART;VALUE=DATE:20261229
 SUMMARY:[접수] 2027 KIS 트레일 제주 (KIS TRAIL JEJU OREUM)
 LOCATION:제주당 복합문화공간 주차장
 DESCRIPTION:2026.12.29~선착순 마감 | https://kistrail.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-naepo-marathon-2027@rucl.kr
+DTSTART;VALUE=DATE:20270320
+SUMMARY:[대회] 2027 내포마라톤대회
+LOCATION:추후 공지
+DESCRIPTION:접수 일정 미정 | 추후 공지 | http://www.nprace.co.kr/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-pohang-steel-marathon-2027@rucl.kr
@@ -1144,6 +1144,20 @@ DTSTART;VALUE=DATE:20261201
 SUMMARY:[접수] 제12회 김대중 평화 마라톤 대회
 LOCATION:뚝섬한강공원 수변무대
 DESCRIPTION:2026.12.01~2027.03.21 | https://kdjrun.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-gwangyang-citizen-marathon-2027@rucl.kr
+DTSTART;VALUE=DATE:20270327
+SUMMARY:[대회] 제1회 광양시민마라톤
+LOCATION:광양서천체육공원
+DESCRIPTION:2026.12.30~선착순 마감 | HALF, 10KM, 5KM | https://gyrun.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-gwangyang-citizen-marathon-2027@rucl.kr
+DTSTART;VALUE=DATE:20261230
+SUMMARY:[접수] 제1회 광양시민마라톤
+LOCATION:광양서천체육공원
+DESCRIPTION:2026.12.30~선착순 마감 | https://gyrun.co.kr/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-taehwagang-international-marathon-2027@rucl.kr
@@ -1255,14 +1269,14 @@ UID:race-yeonggwang-gwangpung-2027@rucl.kr
 DTSTART;VALUE=DATE:20270328
 SUMMARY:[대회] 제3회 영광 광풍 마라톤대회
 LOCATION:영광스포티움
-DESCRIPTION:2026.09.17~2026.12.31 | HALF, 10KM, 5KM, 5KM (영광군민) | https://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a
+DESCRIPTION:2026.09.17~2027.02.28 | HALF, 10KM, 5KM, 5KM (영광군민) | https://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-yeonggwang-gwangpung-2027@rucl.kr
 DTSTART;VALUE=DATE:20260917
 SUMMARY:[접수] 제3회 영광 광풍 마라톤대회
 LOCATION:영광스포티움
-DESCRIPTION:2026.09.17~2026.12.31 | https://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a
+DESCRIPTION:2026.09.17~2027.02.28 | https://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a
 END:VEVENT
 BEGIN:VEVENT
 UID:race-jangsu-trail-spring-2027@rucl.kr
@@ -1279,18 +1293,39 @@ LOCATION:장수종합경기장 일원
 DESCRIPTION:2026.12.02~선착순 마감 | https://rocknrun.kr/
 END:VEVENT
 BEGIN:VEVENT
-UID:race-jeonmahyeop-daejeon-marathon-2027@rucl.kr
+UID:race-jeonmahyeop-anniversary-daejeon-2027@rucl.kr
 DTSTART;VALUE=DATE:20270403
 SUMMARY:[대회] 2027 전마협 창단 26주년 기념 대전 마라톤대회
-LOCATION:대전 엑스포 시민광장
-DESCRIPTION:~2027.03.31 06:00 | HALF, 10KM, 5KM, 10KM 짝꿍런 | https://mara1080.com/event/b3b9b3fb-676e-427e-9934-9f4c1f144a4c
+LOCATION:대전엑스포시민광장
+DESCRIPTION:2026.12.30~2027.03.31 06:00 | HALF, 10KM, 5KM, 10KM 짝꿍런 | https://mara1080.com/event/b3b9b3fb-676e-427e-9934-9f4c1f144a4c
 END:VEVENT
 BEGIN:VEVENT
-UID:reg-jeonmahyeop-daejeon-marathon-2027@rucl.kr
-DTSTART;VALUE=DATE:20270331
+UID:reg-jeonmahyeop-anniversary-daejeon-2027@rucl.kr
+DTSTART;VALUE=DATE:20261230
 SUMMARY:[접수] 2027 전마협 창단 26주년 기념 대전 마라톤대회
-LOCATION:대전 엑스포 시민광장
-DESCRIPTION:~2027.03.31 06:00 | https://mara1080.com/event/b3b9b3fb-676e-427e-9934-9f4c1f144a4c
+LOCATION:대전엑스포시민광장
+DESCRIPTION:2026.12.30~2027.03.31 06:00 | https://mara1080.com/event/b3b9b3fb-676e-427e-9934-9f4c1f144a4c
+END:VEVENT
+BEGIN:VEVENT
+UID:race-pyeongtaek-citizen-walk-2027@rucl.kr
+DTSTART;VALUE=DATE:20270403
+SUMMARY:[대회] 2027 평택시민 건강걷기대회
+LOCATION:추후 공지
+DESCRIPTION:접수 일정 미정 | 추후 공지 | https://ptwk.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-hoedongho-trail-s1-2027@rucl.kr
+DTSTART;VALUE=DATE:20270403
+SUMMARY:[대회] 2027 회동호 트레일런 25K 시즌1
+LOCATION:스포원파크 한물교 하단
+DESCRIPTION:2027.01.11~2027.01.24 | 25KM | https://korearun01.imweb.me/
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-hoedongho-trail-s1-2027@rucl.kr
+DTSTART;VALUE=DATE:20270111
+SUMMARY:[접수] 2027 회동호 트레일런 25K 시즌1
+LOCATION:스포원파크 한물교 하단
+DESCRIPTION:2027.01.11~2027.01.24 | https://korearun01.imweb.me/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-burning-run-2027@rucl.kr
@@ -1340,13 +1375,6 @@ DTSTART;VALUE=DATE:20270404
 SUMMARY:[대회] 2027 군산 새만금 마라톤대회
 LOCATION:추후 공지
 DESCRIPTION:접수 일정 미정 | 추후 공지 | https://www.gunsanmarathon.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:race-nanum-race-goyang-2027@rucl.kr
-DTSTART;VALUE=DATE:20270404
-SUMMARY:[대회] 2027 나눔레이스 in 고양
-LOCATION:고양종합운동장 일원 (출발·도착 예정)
-DESCRIPTION:접수 일정 미정 | HALF, 10KM | https://k-player.or.kr/goyang2027
 END:VEVENT
 BEGIN:VEVENT
 UID:race-paris-marathon-2027@rucl.kr
@@ -1529,6 +1557,13 @@ DTSTART;VALUE=DATE:20270411
 SUMMARY:[대회] 2027 제25회 경기마라톤대회
 LOCATION:추후 공지
 DESCRIPTION:접수 일정 미정 | 추후 공지 | https://www.kyeonggi.com/article/20261210580183
+END:VEVENT
+BEGIN:VEVENT
+UID:race-yesan-yunbonggil-marathon-2027@rucl.kr
+DTSTART;VALUE=DATE:20270411
+SUMMARY:[대회] 제23회 예산윤봉길 전국마라톤대회
+LOCATION:예산종합운동장
+DESCRIPTION:접수 일정 미정 | HALF, 10KM, 5.7KM | https://yesanmarathon.co.kr/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-anyangcheon-cherry-2027@rucl.kr
@@ -1773,14 +1808,14 @@ UID:race-pohang-tongil-marathon-2027@rucl.kr
 DTSTART;VALUE=DATE:20270425
 SUMMARY:[대회] 2027 통일기원포항마라톤
 LOCATION:포항종합운동장
-DESCRIPTION:2026.12.17~2026.12.17 | HALF, 10KM, 5KM, 장애인 5KM | https://www.phrun.co.kr/
+DESCRIPTION:2027.01.04~선착순 마감 | HALF, 10KM, 5KM, 장애인 5KM | https://www.phrun.co.kr/
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-pohang-tongil-marathon-2027@rucl.kr
-DTSTART;VALUE=DATE:20261217
+DTSTART;VALUE=DATE:20270104
 SUMMARY:[접수] 2027 통일기원포항마라톤
 LOCATION:포항종합운동장
-DESCRIPTION:2026.12.17~2026.12.17 | https://www.phrun.co.kr/
+DESCRIPTION:2027.01.04~선착순 마감 | https://www.phrun.co.kr/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-andong-nakdonggang-marathon-2027@rucl.kr
@@ -1818,6 +1853,27 @@ LOCATION:경북 포항 해변 일대
 DESCRIPTION:2026.12.17 10:00~선착순 | https://pohangmarathon.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:race-gurye-jirisan-bomgil-marathon-2027@rucl.kr
+DTSTART;VALUE=DATE:20270501
+SUMMARY:[대회] 2027 구례지리산봄길마라톤대회
+LOCATION:구례공설운동장
+DESCRIPTION:2026.12.30~선착순 마감 | HALF, 10KM, 5KM | https://grrun.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-gurye-jirisan-bomgil-marathon-2027@rucl.kr
+DTSTART;VALUE=DATE:20261230
+SUMMARY:[접수] 2027 구례지리산봄길마라톤대회
+LOCATION:구례공설운동장
+DESCRIPTION:2026.12.30~선착순 마감 | https://grrun.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-nanum-race-goyang-2027@rucl.kr
+DTSTART;VALUE=DATE:20270502
+SUMMARY:[대회] 2027 나눔레이스 in 고양
+LOCATION:고양종합운동장 일원 (출발·도착 예정)
+DESCRIPTION:접수중(선착순) | HALF, 10KM | https://k-player.or.kr/goyang2027
+END:VEVENT
+BEGIN:VEVENT
 UID:race-deogyusan-yukgu-trail-2027@rucl.kr
 DTSTART;VALUE=DATE:20270502
 SUMMARY:[대회] 2027 덕유산 육구종주 Trail Running
@@ -1836,14 +1892,14 @@ UID:race-dtrail-spring-daedeok-2027@rucl.kr
 DTSTART;VALUE=DATE:20270508
 SUMMARY:[대회] 2027 디트레일 스프링 인 대덕
 LOCATION:장동 계족산 황토길 입구
-DESCRIPTION:2027.01.01~2027.04.17 | 65KM (실제 61.9KM), 50KM (실제 47.0KM), 20KM (실제 23.2KM), 10KM (실제 10.3KM), 외 1개 | https://dtrail.co.kr/daedeok
+DESCRIPTION:2027.01.01~2027.04.10 | 65KM (실제 61.9KM), 50KM (실제 47.0KM), 20KM (실제 23.2KM), 10KM (실제 10.3KM), 외 1개 | https://dtrail.co.kr/daedeok
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-dtrail-spring-daedeok-2027@rucl.kr
 DTSTART;VALUE=DATE:20270101
 SUMMARY:[접수] 2027 디트레일 스프링 인 대덕
 LOCATION:장동 계족산 황토길 입구
-DESCRIPTION:2027.01.01~2027.04.17 | https://dtrail.co.kr/daedeok
+DESCRIPTION:2027.01.01~2027.04.10 | https://dtrail.co.kr/daedeok
 END:VEVENT
 BEGIN:VEVENT
 UID:race-daejeon-hanbat-ultra-2027@rucl.kr
@@ -1863,15 +1919,15 @@ BEGIN:VEVENT
 UID:race-mudeungsan-mudolgil-2027@rucl.kr
 DTSTART;VALUE=DATE:20270508
 SUMMARY:[대회] 제6회 전국무등산무돌길완주대회
-LOCATION:광주역 광장(출발·개회식) · 5.18민주광장·각화대교상징탑(도착)
-DESCRIPTION:2027.01.01~2027.03.15 | 51.8KM, 13KM (동구), 23KM (화순), 33KM (담양), 외 2개 | http://www.mudolgil518.or.kr/
+LOCATION:광주역 광장(출발·개회식) · 5.18민주광장·각화중학교(도착)
+DESCRIPTION:2027.01.04~2027.03.09 18:00 | 51.8KM, 13KM (동구), 23KM (화순), 33KM (담양), 외 2개 | http://www.mudolgil518.or.kr/
 END:VEVENT
 BEGIN:VEVENT
 UID:reg-mudeungsan-mudolgil-2027@rucl.kr
-DTSTART;VALUE=DATE:20270101
+DTSTART;VALUE=DATE:20270104
 SUMMARY:[접수] 제6회 전국무등산무돌길완주대회
-LOCATION:광주역 광장(출발·개회식) · 5.18민주광장·각화대교상징탑(도착)
-DESCRIPTION:2027.01.01~2027.03.15 | http://www.mudolgil518.or.kr/
+LOCATION:광주역 광장(출발·개회식) · 5.18민주광장·각화중학교(도착)
+DESCRIPTION:2027.01.04~2027.03.09 18:00 | http://www.mudolgil518.or.kr/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-muuido-hidden-trails-2027@rucl.kr
@@ -1916,11 +1972,25 @@ LOCATION:강원 홍천군 (세부 장소 추후 공지)
 DESCRIPTION:접수 일정 미정 | FULL, HALF, 10KM, 5KM | https://mara1080.com/event/ccf77de8-1b14-4170-afcb-c2eeaee1a78d
 END:VEVENT
 BEGIN:VEVENT
+UID:race-faab-hangang-bridge-run-2027@rucl.kr
+DTSTART;VALUE=DATE:20270515
+SUMMARY:[대회] 제3회 FAAB 한강 브릿지런
+LOCATION:구리한강시민공원
+DESCRIPTION:2026.12.30~2027.05.14 | 65KM | http://www.mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=337
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-faab-hangang-bridge-run-2027@rucl.kr
+DTSTART;VALUE=DATE:20261230
+SUMMARY:[접수] 제3회 FAAB 한강 브릿지런
+LOCATION:구리한강시민공원
+DESCRIPTION:2026.12.30~2027.05.14 | http://www.mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=337
+END:VEVENT
+BEGIN:VEVENT
 UID:race-asan-leebongju-hope-sharing-2027@rucl.kr
 DTSTART;VALUE=DATE:20270516
 SUMMARY:[대회] 2027 아산 이봉주 희망나눔 마라톤
 LOCATION:선문대학교 아산캠퍼스
-DESCRIPTION:접수 일정 미정 | 10KM, 5KM | https://sunmoonrun2027.imweb.me/
+DESCRIPTION:접수중(선착순) | 10KM, 5KM | https://sunmoonrun2027.imweb.me/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-ulsan-runfesta-urun-2027@rucl.kr
@@ -1963,6 +2033,13 @@ DTSTART;VALUE=DATE:20270118
 SUMMARY:[접수] 소아암환우돕기 제24회 서울시민마라톤대회
 LOCATION:여의도 한강공원 물빛광장
 DESCRIPTION:2027.01.18~2027.02.22 | https://soaam.runningdr.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-busan-50k-2027@rucl.kr
+DTSTART;VALUE=DATE:20270522
+SUMMARY:[대회] 2027 BUSAN 50K
+LOCATION:추후 공지
+DESCRIPTION:접수 일정 미정 | 추후 공지 | https://www.busan-50k.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-geumgang-ultra-marathon-2027@rucl.kr
@@ -2185,8 +2262,15 @@ BEGIN:VEVENT
 UID:race-jangsu-coolvalley-trail-2027@rucl.kr
 DTSTART;VALUE=DATE:20270717
 SUMMARY:[대회] 2027 쿨밸리트레일레이스
-LOCATION:전북 장수군 (장소 추후 공지)
-DESCRIPTION:접수 일정 미정 | 18K | https://rocknrun.kr/
+LOCATION:장수종합경기장
+DESCRIPTION:2027.03.01~2027.05.31 | 18K | https://rocknrun.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-jangsu-coolvalley-trail-2027@rucl.kr
+DTSTART;VALUE=DATE:20270301
+SUMMARY:[접수] 2027 쿨밸리트레일레이스
+LOCATION:장수종합경기장
+DESCRIPTION:2027.03.01~2027.05.31 | https://rocknrun.kr/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-baengnyeonsan-ansan-trail-2027@rucl.kr
@@ -2241,8 +2325,15 @@ BEGIN:VEVENT
 UID:race-jangsu-night-trail-2027@rucl.kr
 DTSTART;VALUE=DATE:20270814
 SUMMARY:[대회] 2027 장수 나이트 트레일
-LOCATION:전북 장수군 (장소 추후 공지)
-DESCRIPTION:접수 일정 미정 | 38K, 14K | https://rocknrun.kr/
+LOCATION:장수종합경기장
+DESCRIPTION:2027.04.27~선착순 마감 | 38K, 14K | https://rocknrun.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-jangsu-night-trail-2027@rucl.kr
+DTSTART;VALUE=DATE:20270427
+SUMMARY:[접수] 2027 장수 나이트 트레일
+LOCATION:장수종합경기장
+DESCRIPTION:2027.04.27~선착순 마감 | https://rocknrun.kr/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-jirisan-kimwangi-jongju-2027@rucl.kr
@@ -2283,8 +2374,15 @@ BEGIN:VEVENT
 UID:race-jangsu-trail-fall-2027@rucl.kr
 DTSTART;VALUE=DATE:20270924
 SUMMARY:[대회] 2027 장수트레일레이스 Fall (10회)
-LOCATION:전북 장수군 (장소 추후 공지)
-DESCRIPTION:접수 일정 미정 | 100Mile, 100K, 40K, 38K, 외 2개 | https://rocknrun.kr/
+LOCATION:장수종합경기장
+DESCRIPTION:2027.02.10~2027.06.10 | 100Mile, 100K, 40K, 38K, 외 2개 | https://rocknrun.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-jangsu-trail-fall-2027@rucl.kr
+DTSTART;VALUE=DATE:20270210
+SUMMARY:[접수] 2027 장수트레일레이스 Fall (10회)
+LOCATION:장수종합경기장
+DESCRIPTION:2027.02.10~2027.06.10 | https://rocknrun.kr/
 END:VEVENT
 BEGIN:VEVENT
 UID:race-ara-waterway-nightwalk-2027@rucl.kr
@@ -2311,8 +2409,29 @@ BEGIN:VEVENT
 UID:race-asan-yisunsin-trail-2027@rucl.kr
 DTSTART;VALUE=DATE:20270926
 SUMMARY:[대회] 2027 제3회 아산 이순신 트레일런
-LOCATION:장소 추후 공지
-DESCRIPTION:접수 일정 미정 | 60KM, 46KM, 30KM | http://isunshintrail.com/
+LOCATION:신정호 공원
+DESCRIPTION:2027.07.01~2027.08.31 | 60KM, 46KM, 30KM | http://isunshintrail.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-asan-yisunsin-trail-2027@rucl.kr
+DTSTART;VALUE=DATE:20270701
+SUMMARY:[접수] 2027 제3회 아산 이순신 트레일런
+LOCATION:신정호 공원
+DESCRIPTION:2027.07.01~2027.08.31 | http://isunshintrail.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-gapyeong-jaraseom-2027@rucl.kr
+DTSTART;VALUE=DATE:20270926
+SUMMARY:[대회] 제20회 가평자라섬 전국마라톤대회
+LOCATION:가평 자라섬 행사장
+DESCRIPTION:2027.03.08~2027.05.31 | HALF, 10KM, 5KM | https://gprun.com/index.asp
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-gapyeong-jaraseom-2027@rucl.kr
+DTSTART;VALUE=DATE:20270308
+SUMMARY:[접수] 제20회 가평자라섬 전국마라톤대회
+LOCATION:가평 자라섬 행사장
+DESCRIPTION:2027.03.08~2027.05.31 | https://gprun.com/index.asp
 END:VEVENT
 BEGIN:VEVENT
 UID:race-cheonan-ultra-2027@rucl.kr
@@ -2390,6 +2509,20 @@ DTSTART;VALUE=DATE:20261219
 SUMMARY:[접수] 2027 TCS 암스테르담 마라톤
 LOCATION:네덜란드 암스테르담 올림픽 스타디움
 DESCRIPTION:2026.12.19 18:00 KST~ (하프 매진) · 풀·7.5km 접수 중 | https://www.tcsamsterdammarathon.eu/en
+END:VEVENT
+BEGIN:VEVENT
+UID:race-daemosan-trail-2027@rucl.kr
+DTSTART;VALUE=DATE:20271114
+SUMMARY:[대회] 2027 대모산·구룡산 트레일런
+LOCATION:수서역 6번 출구
+DESCRIPTION:2026.12.20~2027.10.30 | 11KM | http://koreatrail.net/home/main.php?link=event&einc=eindex&opp=20261222201254&csno=20200702232740
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-daemosan-trail-2027@rucl.kr
+DTSTART;VALUE=DATE:20261220
+SUMMARY:[접수] 2027 대모산·구룡산 트레일런
+LOCATION:수서역 6번 출구
+DESCRIPTION:2026.12.20~2027.10.30 | http://koreatrail.net/home/main.php?link=event&einc=eindex&opp=20261222201254&csno=20200702232740
 END:VEVENT
 BEGIN:VEVENT
 UID:race-valencia-marathon-2027@rucl.kr
